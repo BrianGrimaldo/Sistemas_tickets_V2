@@ -1,0 +1,490 @@
+<?php
+
+class NotificationService {
+    
+    // Configuración para envío AUTOMÁTICO de WhatsApp en segundo plano (Opcional - Llena esto para probar en vivo)
+    // Para usar CallMeBot (100% Gratis): Registra tu número en https://www.callmebot.com/es/enviar-mensajes-de-whatsapp-gratis/
+    const CALLMEBOT_API_KEY = ""; // Inserta tu API Key de CallMeBot aquí
+    const CALLMEBOT_PHONE = "";   // Inserta tu número celular registrado con CallMeBot aquí (Ej: +5219991234567)
+    
+    // Correo de administración de Sistemas
+    const ADMIN_EMAIL = "sistemas@einsursupply.com";
+
+    // CONFIGURACIÓN SMTP (PHPMailer)
+    const SMTP_HOST = "mail.einsursupply.com";            // Servidor SMTP (Ej: smtp.gmail.com, mail.einsurglobal.com)
+    const SMTP_PORT = 465;                          // Puerto (587 para TLS, 465 para SSL)
+    const SMTP_USER = "sistemas@einsursupply.com";         // Tu correo del servidor SMTP
+    const SMTP_PASS = "FFuNUTSS@itk";                           // Tu contraseña (o contraseña de aplicación si usas Gmail/Outlook)
+    const SMTP_FROM_EMAIL = "sistemas@einsursupply.com";   // Correo desde el que se envía
+    const SMTP_FROM_NAME = "Einsur Global Soporte";  // Nombre del remitente
+    const SMTP_SECURE = "ssl";                      // Cifrado: 'tls' (puerto 587), 'ssl' (puerto 465)
+
+    /**
+     * Envía notificaciones cuando se crea un nuevo ticket.
+     */
+    public static function notifyTicketCreated($ticket) {
+        // Obtener todos los correos de los trabajadores registrados
+        require_once __DIR__ . '/../models/Usuario.php';
+        $usuarioModel = new Usuario();
+        $usuarios = $usuarioModel->getAll();
+        
+        $recipients = [self::ADMIN_EMAIL];
+        foreach ($usuarios as $u) {
+            if (!empty($u['correo'])) {
+                $recipients[] = $u['correo'];
+            }
+        }
+        $recipients = array_unique($recipients);
+
+        $subject = "Nuevo Ticket Registrado: " . $ticket['consecutivo'];
+        
+        $message = "
+        <html>
+        <head>
+            <title>Nuevo Ticket Creado</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #2b3a8e; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                .table th, .table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e6ed; }
+                .table th { color: #5a6580; font-weight: 600; width: 35%; }
+                .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>Nuevo Reporte de Soporte</h2>
+                </div>
+                <div class='content'>
+                    <p>Se ha registrado un nuevo ticket de soporte en la plataforma de <strong>Einsur Global</strong>.</p>
+                    <table class='table'>
+                        <tr>
+                            <th>Consecutivo:</th>
+                            <td style='font-family: monospace; font-weight: bold; color: #2b3a8e;'>{$ticket['consecutivo']}</td>
+                        </tr>
+                        <tr>
+                            <th>Solicitante:</th>
+                            <td>" . htmlspecialchars($ticket['nombre_solicitante'] ?? '') . " ({$ticket['correo_solicitante']})</td>
+                        </tr>
+                        " . (!empty($ticket['empresa']) ? "
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>" . htmlspecialchars($ticket['empresa']) . "</td>
+                        </tr>" : "") . "
+                        <tr>
+                            <th>Celular:</th>
+                            <td>" . htmlspecialchars($ticket['telefono_solicitante'] ?? 'No provisto') . "</td>
+                        </tr>
+                        <tr>
+                            <th>Área:</th>
+                            <td>{$ticket['area']}</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo Solicitud:</th>
+                            <td>{$ticket['tipo_solicitud']}</td>
+                        </tr>
+                        <tr>
+                            <th>Prioridad:</th>
+                            <td><span class='badge'>{$ticket['prioridad']}</span></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>" . nl2br(htmlspecialchars($ticket['descripcion_soporte'])) . "</td>
+                        </tr>
+                    </table>
+                    <p style='margin-top: 20px;'>Puedes gestionar este ticket ingresando al panel administrativo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; " . date('Y') . " Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        ";
+        
+        // Enviar correo a todos los destinatarios (administradores y trabajadores registrados)
+        foreach ($recipients as $to) {
+            self::sendEmail($to, $subject, $message);
+        }
+        
+        // 2. Notificación AUTOMÁTICA de WhatsApp para el equipo administrativo/Sistemas
+        $waAdminMsg = "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n";
+        $waAdminMsg .= "• *Ticket:* {$ticket['consecutivo']}\n";
+        if (!empty($ticket['empresa'])) {
+            $waAdminMsg .= "• *Empresa:* {$ticket['empresa']}\n";
+        }
+        $waAdminMsg .= "• *Área:* {$ticket['area']}\n";
+        $waAdminMsg .= "• *Prioridad:* {$ticket['prioridad']}\n";
+        $waAdminMsg .= "• *Solicitante:* " . ($ticket['nombre_solicitante'] ?? '') . " ({$ticket['correo_solicitante']})\n";
+        $waAdminMsg .= "• *Celular:* " . ($ticket['telefono_solicitante'] ?? 'No provisto') . "\n";
+        $waAdminMsg .= "• *Detalles:* " . substr($ticket['descripcion_soporte'], 0, 150) . (strlen($ticket['descripcion_soporte']) > 150 ? '...' : '');
+        
+        self::sendAutomaticWhatsApp(self::CALLMEBOT_PHONE, $waAdminMsg, "Administración de Sistemas");
+    }
+    
+    /**
+     * Envía notificaciones al solicitante/cliente cuando se le asigna un trabajador a su ticket.
+     */
+    public static function notifyTicketAssigned($ticket, $trabajador) {
+        $to = $ticket['correo_solicitante'];
+        $subject = "Tu Ticket " . $ticket['consecutivo'] . " está siendo atendido";
+
+        // Obtener la cola de tickets del trabajador
+        require_once __DIR__ . '/../models/Ticket.php';
+        $ticketModel = new Ticket();
+        $activeTickets = $ticketModel->getActiveTicketsByWorker($trabajador['id']);
+        
+        $turn = 1;
+        $ticketsBefore = 0;
+        foreach ($activeTickets as $index => $t) {
+            if ($t['id'] == $ticket['id']) {
+                $turn = $index + 1;
+                break;
+            }
+        }
+        $ticketsBefore = $turn - 1;
+
+        $colaHtml = "";
+        $colaWa = "";
+
+        if ($ticketsBefore > 0) {
+            $colaHtml = "
+            <div style='background-color: #fffbeb; border: 1px solid #fef3c7; border-radius: 6px; padding: 15px; margin: 15px 0;'>
+                <p style='margin: 0; color: #b45309; font-weight: 500;'>
+                    ⚠️ El técnico asignado tiene actualmente <strong>{$ticketsBefore} ticket(s) pendiente(s)</strong> antes de atender tu solicitud. 
+                    Te encuentras en el <strong>Turno #{$turn}</strong> en su cola de espera.
+                </p>
+            </div>";
+            $colaWa = "\n\n⚠️ *Nota de Espera:* El técnico tiene {$ticketsBefore} ticket(s) pendiente(s) antes del tuyo (Estás en el *Turno #{$turn}* de su cola).";
+        } else {
+            $colaHtml = "
+            <div style='background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 15px; margin: 15px 0;'>
+                <p style='margin: 0; color: #15803d; font-weight: 500;'>
+                    ✅ El técnico asignado se encuentra libre y comenzará a atender tu reporte de inmediato.
+                </p>
+            </div>";
+            $colaWa = "\n\n✅ El técnico se encuentra libre y comenzará a atender tu reporte de inmediato.";
+        }
+        
+        $message = "
+        <html>
+        <head>
+            <title>Ticket en Proceso</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #d4a017; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .card-trabajador { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 15px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>¡Tu solicitud ya está siendo atendida!</h2>
+                </div>
+                <div class='content'>
+                    <p>Hola,</p>
+                    <p>Te informamos que tu ticket de soporte <strong>{$ticket['consecutivo']}</strong> ha sido asignado al área de sistemas.</p>
+                    
+                    <div class='card-trabajador'>
+                        <h4 style='margin-top: 0; color: #2b3a8e;'>Técnico Asignado:</h4>
+                        <p style='margin: 5px 0;'><strong>Nombre:</strong> " . htmlspecialchars($trabajador['nombre']) . "</p>
+                        <p style='margin: 5px 0;'><strong>Puesto:</strong> " . htmlspecialchars($trabajador['puesto']) . "</p>
+                    </div>
+
+                    {$colaHtml}
+                    
+                    <p>El estado del ticket ha cambiado a: <strong>" . htmlspecialchars($ticket['estado']) . "</strong>.</p>
+                    <p>Se pondrán en contacto contigo pronto al correo <strong>{$ticket['correo_solicitante']}</strong> o al número celular provisto: <strong>" . htmlspecialchars($ticket['telefono_solicitante'] ?? 'No provisto') . "</strong>.</p>
+                </div>
+                <div class='footer'>
+                    &copy; " . date('Y') . " Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        ";
+        
+        // 1. Enviar correo al cliente
+        self::sendEmail($to, $subject, $message);
+        
+        // 2. Notificación AUTOMÁTICA de WhatsApp al solicitante
+        if (!empty($ticket['telefono_solicitante'])) {
+            $waClientMsg = "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\n";
+            $waClientMsg .= "Hola! Te informamos que tu ticket *{$ticket['consecutivo']}* ya está siendo atendido.\n\n";
+            $waClientMsg .= "• *Técnico:* " . htmlspecialchars($trabajador['nombre']) . " (" . htmlspecialchars($trabajador['puesto']) . ")\n";
+            $waClientMsg .= "• *Estado:* " . htmlspecialchars($ticket['estado']) . "";
+            $waClientMsg .= $colaWa . "\n\n";
+            $waClientMsg .= "Tu técnico se pondrá en contacto pronto. ¡Gracias!";
+            
+            self::sendAutomaticWhatsApp($ticket['telefono_solicitante'], $waClientMsg, $ticket['correo_solicitante']);
+        }
+    }
+    
+    /**
+     * Envía notificaciones al solicitante/cliente cuando se resuelve su ticket.
+     */
+    public static function notifyTicketResolved($ticket) {
+        $to = $ticket['correo_solicitante'];
+        $subject = "Tu Ticket " . $ticket['consecutivo'] . " ha sido Resuelto";
+        
+        $message = "
+        <html>
+        <head>
+            <title>Ticket Resuelto</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #10b981; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .card-solucion { background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 15px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>¡Tu reporte ha sido resuelto con éxito!</h2>
+                </div>
+                <div class='content'>
+                    <p>Hola,</p>
+                    <p>Te informamos que tu ticket de soporte <strong>{$ticket['consecutivo']}</strong> ha sido completado y cerrado por nuestro equipo de TI.</p>
+                    
+                    <div class='card-solucion'>
+                        <h4 style='margin-top: 0; color: #15803d;'>Solución Aplicada:</h4>
+                        <p style='margin: 5px 0;'>" . nl2br(htmlspecialchars($ticket['descripcion_solucion'] ?? 'Atendido con éxito')) . "</p>
+                        " . (!empty($ticket['trabajador_nombre']) ? "<p style='margin: 10px 0 0 0; font-size: 0.85rem; color: #5a6580;'><strong>Atendido por:</strong> {$ticket['trabajador_nombre']}</p>" : "") . "
+                    </div>
+                    
+                    <p>Cualquier duda o comentario, puedes responder a este correo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; " . date('Y') . " Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        ";
+        
+        // 1. Enviar correo al cliente
+        self::sendEmail($to, $subject, $message);
+        
+        // 2. Notificación AUTOMÁTICA de WhatsApp al solicitante
+        if (!empty($ticket['telefono_solicitante'])) {
+            $waClientMsg = "✅ *Einsur Global - Ticket Resuelto* ✅\n\n";
+            $waClientMsg .= "Hola! Te informamos que tu ticket *{$ticket['consecutivo']}* ha sido resuelto con éxito.\n\n";
+            $waClientMsg .= "• *Detalles de Solución:* " . ($ticket['descripcion_solucion'] ?? 'Atendido con éxito') . "\n";
+            if (!empty($ticket['trabajador_nombre'])) {
+                $waClientMsg .= "• *Técnico:* {$ticket['trabajador_nombre']}\n";
+            }
+            $waClientMsg .= "\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!";
+            
+            self::sendAutomaticWhatsApp($ticket['telefono_solicitante'], $waClientMsg, $ticket['correo_solicitante']);
+        }
+    }
+    
+    /**
+     * Intenta enviar un mensaje de WhatsApp en segundo plano de forma silenciosa y lo registra en bitácora.
+     */
+    private static function sendAutomaticWhatsApp($phone, $message, $recipientLabel) {
+        $logDir = __DIR__ . '/../logs';
+        if (!is_dir($logDir)) {
+            @mkdir($logDir, 0777, true);
+        }
+        
+        $logFile = $logDir . '/whatsapp_notifications.log';
+        $status = "Logged & Simulated Successfully (Direct Client notification)";
+        
+        // Si hay API Key de CallMeBot, intentamos el envío real en background
+        if (!empty(self::CALLMEBOT_API_KEY) && !empty($phone)) {
+            // Limpiar teléfono de caracteres especiales
+            $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
+            
+            // CallMeBot espera que el teléfono tenga el prefijo internacional sin "+" ni espacios
+            $url = "https://api.callmebot.com/whatsapp.php?phone=" . urlencode($cleanPhone) . "&text=" . urlencode($message) . "&apikey=" . urlencode(self::CALLMEBOT_API_KEY);
+            
+            // Llamada HTTP en segundo plano no bloqueante usando cURL
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 3); // Timeout rápido para no alentar el sistema
+            curl_exec($ch);
+            
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+            
+            $status = "Dispatched via CallMeBot API (HTTP Code: $httpCode)";
+        }
+        
+        $payload = [
+            'timestamp' => date('Y-m-d H:i:s'),
+            'recipient_phone' => $phone ?: 'No provisto',
+            'recipient_name' => $recipientLabel,
+            'message' => $message,
+            'status' => $status
+        ];
+        
+        @file_put_contents($logFile, json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n---\n", FILE_APPEND);
+    }
+    
+    /**
+     * Registra un correo en el archivo de log para validación en local
+     */
+    private static function logEmail($to, $subject, $headers, $message) {
+        $logDir = __DIR__ . '/../logs';
+        if (!is_dir($logDir)) {
+            @mkdir($logDir, 0777, true);
+        }
+        
+        $logFile = $logDir . '/sent_emails.log';
+        $logEntry = "[" . date('Y-m-d H:i:s') . "] EMAIL SENT TO: $to\n";
+        $logEntry .= "Subject: $subject\n";
+        $logEntry .= "Headers: $headers\n";
+        $logEntry .= "Content:\n$message\n";
+        $logEntry .= "========================================================================\n\n";
+        
+        @file_put_contents($logFile, $logEntry, FILE_APPEND);
+    }
+    
+    /**
+     * Envía un correo electrónico utilizando PHPMailer (SMTP) con respaldo a la función mail() de PHP.
+     */
+    public static function sendEmail($to, $subject, $messageHtml) {
+        $autoloadPath = __DIR__ . '/../vendor/autoload.php';
+        if (file_exists($autoloadPath)) {
+            require_once $autoloadPath;
+        }
+
+        if (class_exists(\PHPMailer\PHPMailer\PHPMailer::class) && !empty(self::SMTP_PASS)) {
+            $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+            try {
+                // Configuración del servidor SMTP
+                $mail->isSMTP();
+                $mail->Host       = self::SMTP_HOST;
+                $mail->SMTPAuth   = true;
+                $mail->Username   = self::SMTP_USER;
+                $mail->Password   = self::SMTP_PASS;
+                $mail->SMTPSecure = self::SMTP_SECURE === 'ssl' ? \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS : \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+                $mail->Port       = self::SMTP_PORT;
+                $mail->CharSet    = 'UTF-8';
+
+                // Ignorar errores de certificado local
+                $mail->SMTPOptions = array(
+                    'ssl' => array(
+                        'verify_peer' => false,
+                        'verify_peer_name' => false,
+                        'allow_self_signed' => true
+                    )
+                );
+
+                // Remitente y Destinatario
+                $mail->setFrom(self::SMTP_FROM_EMAIL, self::SMTP_FROM_NAME);
+                $mail->addAddress($to);
+
+                // Contenido
+                $mail->isHTML(true);
+                $mail->Subject = $subject;
+                $mail->Body    = $messageHtml;
+
+                $mail->send();
+                self::logEmail($to, $subject, "PHPMailer SMTP", $messageHtml);
+                return true;
+            } catch (Exception $e) {
+                // Si falla SMTP, registrar error y hacer fallback a mail() tradicional
+                self::logEmail($to, $subject, "PHPMailer Error: " . $mail->ErrorInfo . " (FALLBACK)", $messageHtml);
+            }
+        }
+
+        // Fallback a mail() de PHP
+        $headers = "MIME-Version: 1.0\r\n";
+        $headers .= "Content-type: text/html; charset=utf-8\r\n";
+        $headers .= "From: " . self::SMTP_FROM_EMAIL . "\r\n";
+        
+        $result = @mail($to, $subject, $messageHtml, $headers);
+        self::logEmail($to, $subject, $headers, $messageHtml);
+        return $result;
+    }
+
+    /**
+     * Genera un enlace Click-to-Chat de WhatsApp para abrir de forma manual si se requiere.
+     */
+    public static function getWhatsAppLink($phone, $ticket) {
+        $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
+        
+        if (($ticket['estado'] ?? '') === 'Resuelto') {
+            $message = "✅ *Einsur Global - Ticket Resuelto* ✅\n\n";
+            $message .= "Hola, tu ticket *{$ticket['consecutivo']}* ha sido resuelto con éxito:\n\n";
+            $message .= "• *Estado:* Resuelto\n";
+            $message .= "• *Área:* {$ticket['area']}\n";
+            $message .= "• *Solicitud:* {$ticket['tipo_solicitud']}\n";
+            if (!empty($ticket['trabajador_nombre'])) {
+                $message .= "• *Técnico:* {$ticket['trabajador_nombre']}\n";
+            }
+            $message .= "• *Solución:* " . ($ticket['descripcion_solucion'] ?? 'Atendido con éxito') . "\n\n";
+            $message .= "¡Gracias por tu paciencia!";
+        } else {
+            $message = "⚠️ *Einsur Global - Soporte Técnico* ⚠️\n\n";
+            $message .= "Hola, tu ticket *{$ticket['consecutivo']}* ya se encuentra registrado:\n\n";
+            $message .= "• *Estado:* {$ticket['estado']}\n";
+            $message .= "• *Área:* {$ticket['area']}\n";
+            $message .= "• *Solicitud:* {$ticket['tipo_solicitud']}\n";
+            
+            if (!empty($ticket['trabajador_nombre'])) {
+                $message .= "• *Técnico:* {$ticket['trabajador_nombre']}\n";
+                
+                // Cola de espera en base al trabajador asignado
+                if (!empty($ticket['trabajador_id'])) {
+                    require_once __DIR__ . '/../models/Ticket.php';
+                    $ticketModel = new Ticket();
+                    $activeTickets = $ticketModel->getActiveTicketsByWorker($ticket['trabajador_id']);
+                    
+                    $turn = 1;
+                    foreach ($activeTickets as $index => $t) {
+                        if ($t['id'] == $ticket['id']) {
+                            $turn = $index + 1;
+                            break;
+                        }
+                    }
+                    $ticketsBefore = $turn - 1;
+                    
+                    if ($ticketsBefore > 0) {
+                        $message .= "• *Cola:* Turno #{$turn} ({$ticketsBefore} pendientes antes)\n";
+                    } else {
+                        $message .= "• *Cola:* Turno #{$turn} (Atendiendo de inmediato)\n";
+                    }
+                }
+            }
+            
+            $message .= "\nEstaremos atendiendo tu reporte. ¡Gracias!";
+        }
+        
+        return "https://api.whatsapp.com/send?phone=" . urlencode($cleanPhone) . "&text=" . urlencode($message);
+    }
+
+    /**
+     * Genera un enlace Click-to-Chat de WhatsApp para notificar al administrador de sistemas (9212241765) sobre un nuevo ticket.
+     */
+    public static function getWhatsAppAdminLink($ticket) {
+        $phone = "529212241765"; // Mexico formatting for admin
+        
+        $message = "⚠️ *Einsur Global - Nuevo Ticket Registrado* ⚠️\n\n";
+        $message .= "• *Ticket:* {$ticket['consecutivo']}\n";
+        if (!empty($ticket['empresa'])) {
+            $message .= "• *Empresa:* {$ticket['empresa']}\n";
+        }
+        $message .= "• *Área:* {$ticket['area']}\n";
+        $message .= "• *Prioridad:* {$ticket['prioridad']}\n";
+        $message .= "• *Solicitante:* " . ($ticket['nombre_solicitante'] ?? '') . " (" . $ticket['correo_solicitante'] . ")\n";
+        $message .= "• *Celular:* " . ($ticket['telefono_solicitante'] ?? 'No provisto') . "\n";
+        $message .= "• *Detalles:* " . substr($ticket['descripcion_soporte'], 0, 150) . (strlen($ticket['descripcion_soporte']) > 150 ? '...' : '') . "\n\n";
+        $message .= "Ingresa al panel administrativo para gestionarlo.";
+        
+        return "https://api.whatsapp.com/send?phone=" . urlencode($phone) . "&text=" . urlencode($message);
+    }
+}

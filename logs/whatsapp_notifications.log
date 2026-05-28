@@ -1,0 +1,280 @@
+{
+    "timestamp": "2026-05-28 01:20:20",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* ESG-2026-ITT-001\n• *Área:* TI\n• *Prioridad:* Urgente\n• *Solicitante:* cuino.p@gmail.com\n• *Celular:* 9211308419\n• *Detalles:* Acceso",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 01:21:17",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *ESG-2026-ITT-001* ya está siendo atendido.\n\n• *Técnico:* Administrador (Administrador de TI)\n• *Estado:* En proceso\n\nTu técnico te contactará pronto. ¡Gracias por tu paciencia!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 01:29:25",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* ESG-2026-ITT-002\n• *Área:* TI\n• *Prioridad:* Urgente\n• *Solicitante:* cuino.p@gmail.com\n• *Celular:* 9211308419\n• *Detalles:* Acesso a drive",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 01:37:01",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *ESG-2026-ITT-002* ya está siendo atendido.\n\n• *Técnico:* Administrador (Administrador de TI)\n• *Estado:* En proceso\n\n⚠️ *Nota de Espera:* El técnico tiene 1 ticket(s) pendiente(s) antes del tuyo (Estás en el *Turno #2* de su cola).\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 01:37:42",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* ESG-2026-ITT-003\n• *Área:* Administración\n• *Prioridad:* Media\n• *Solicitante:* cuino.p@gmail.com\n• *Celular:* 9211308419\n• *Detalles:* Falla de audio",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 01:37:55",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *ESG-2026-ITT-003* ya está siendo atendido.\n\n• *Técnico:* Administrador (Administrador de TI)\n• *Estado:* En proceso\n\n⚠️ *Nota de Espera:* El técnico tiene 2 ticket(s) pendiente(s) antes del tuyo (Estás en el *Turno #3* de su cola).\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 01:43:57",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* ESG-2026-ITT-004\n• *Área:* Finanzas\n• *Prioridad:* Media\n• *Solicitante:* cuino.p@gmail.com\n• *Celular:* 9211308419\n• *Detalles:* Detalle",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 01:44:19",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *ESG-2026-ITT-004* ya está siendo atendido.\n\n• *Técnico:* Juan Antonio Anguiano Antonio (Auxiliar sistemas)\n• *Estado:* En proceso\n\n✅ El técnico se encuentra libre y comenzará a atender tu reporte de inmediato.\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 01:48:20",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "✅ *Einsur Global - Ticket Resuelto* ✅\n\nHola! Te informamos que tu ticket *ESG-2026-ITT-004* ha sido resuelto con éxito.\n\n• *Detalles de Solución:* solucione\n• *Técnico:* Juan Antonio Anguiano Antonio\n\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 01:50:26",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "✅ *Einsur Global - Ticket Resuelto* ✅\n\nHola! Te informamos que tu ticket *ESG-2026-ITT-002* ha sido resuelto con éxito.\n\n• *Detalles de Solución:* resuelto\n• *Técnico:* Administrador\n\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 16:44:29",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* ESG-2026-ITT-005\n• *Área:* TI\n• *Prioridad:* Urgente\n• *Solicitante:* cuino.p@gmail.com\n• *Celular:* 9211308419\n• *Detalles:* falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 16:45:23",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *ESG-2026-ITT-005* ya está siendo atendido.\n\n• *Técnico:* Juan Antonio Anguiano Antonio (Auxiliar sistemas)\n• *Estado:* En proceso\n\n✅ El técnico se encuentra libre y comenzará a atender tu reporte de inmediato.\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 16:46:02",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* ESG-2026-ITT-006\n• *Área:* TI\n• *Prioridad:* Urgente\n• *Solicitante:* cuino.p@gmail.com\n• *Celular:* 9211308419\n• *Detalles:* ssss",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 16:47:26",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "✅ *Einsur Global - Ticket Resuelto* ✅\n\nHola! Te informamos que tu ticket *ESG-2026-ITT-005* ha sido resuelto con éxito.\n\n• *Detalles de Solución:* c\n• *Técnico:* Juan Antonio Anguiano Antonio\n\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 17:53:08",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* ESG-2026-ITT-001\n• *Empresa:* Einsur supply\n• *Área:* Sistemas\n• *Prioridad:* Media\n• *Solicitante:* Juan Anguiano (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* Acceso al correo de sistemas",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:00:25",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *ESG-2026-ITT-001* ya está siendo atendido.\n\n• *Técnico:* Administrador (Administrador de TI)\n• *Estado:* En proceso\n\n✅ El técnico se encuentra libre y comenzará a atender tu reporte de inmediato.\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:10:16",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-001\n• *Empresa:* Einsur supply\n• *Área:* Ventas\n• *Prioridad:* Alta\n• *Solicitante:* Rafa (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* ventas",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:10:59",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-001* ya está siendo atendido.\n\n• *Técnico:* Juan Antonio Anguiano Antonio (Auxiliar sistemas)\n• *Estado:* En proceso\n\n✅ El técnico se encuentra libre y comenzará a atender tu reporte de inmediato.\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:15:20",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-002\n• *Empresa:* Einsur supply\n• *Área:* Operaciones\n• *Prioridad:* Baja\n• *Solicitante:* Juan Anguiano (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* na",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:15:31",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-002* ya está siendo atendido.\n\n• *Técnico:* Juan Antonio Anguiano Antonio (Auxiliar sistemas)\n• *Estado:* En proceso\n\n⚠️ *Nota de Espera:* El técnico tiene 1 ticket(s) pendiente(s) antes del tuyo (Estás en el *Turno #2* de su cola).\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:22:23",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-003\n• *Empresa:* Einsur supply\n• *Área:* Ventas\n• *Prioridad:* Baja\n• *Solicitante:* Juan Anguiano (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* aa",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:24:09",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-004\n• *Empresa:* Einsur supply\n• *Área:* Ventas\n• *Prioridad:* Media\n• *Solicitante:* Rafa (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:28:08",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-004* ya está siendo atendido.\n\n• *Técnico:* Juan Antonio Anguiano Antonio (Auxiliar sistemas)\n• *Estado:* En proceso\n\n⚠️ *Nota de Espera:* El técnico tiene 2 ticket(s) pendiente(s) antes del tuyo (Estás en el *Turno #3* de su cola).\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:32:51",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-005\n• *Empresa:* Einsur supply\n• *Área:* Almacén\n• *Prioridad:* Media\n• *Solicitante:* Rafa (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* Detalle",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:34:15",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-003* ya está siendo atendido.\n\n• *Técnico:* Juan Antonio Anguiano Antonio (Auxiliar sistemas)\n• *Estado:* En proceso\n\n⚠️ *Nota de Espera:* El técnico tiene 2 ticket(s) pendiente(s) antes del tuyo (Estás en el *Turno #3* de su cola).\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 18:52:34",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-006\n• *Empresa:* Einsur supply\n• *Área:* RH\n• *Prioridad:* Media\n• *Solicitante:* Rafa (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 19:33:06",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-001\n• *Empresa:* Einsur supply\n• *Área:* Ventas\n• *Prioridad:* Media\n• *Solicitante:* Juan Anguiano (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 19:33:28",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-001* ya está siendo atendido.\n\n• *Técnico:* Administrador (Administrador de TI)\n• *Estado:* En proceso\n\n✅ El técnico se encuentra libre y comenzará a atender tu reporte de inmediato.\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 22:18:05",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-001\n• *Empresa:* Einsur supply\n• *Área:* Marketing\n• *Prioridad:* Media\n• *Solicitante:* Juan Anguiano (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* d",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 22:18:17",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-002\n• *Empresa:* Einsur supply\n• *Área:* Sistemas\n• *Prioridad:* Media\n• *Solicitante:* Juan Anguiano (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* ds",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 22:19:27",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-001* ya está siendo atendido.\n\n• *Técnico:* Juan Antonio Anguiano Antonio (Auxiliar sistemas)\n• *Estado:* En proceso\n\n✅ El técnico se encuentra libre y comenzará a atender tu reporte de inmediato.\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-28 22:19:43",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-002* ya está siendo atendido.\n\n• *Técnico:* Juan Antonio Anguiano Antonio (Auxiliar sistemas)\n• *Estado:* En proceso\n\n⚠️ *Nota de Espera:* El técnico tiene 1 ticket(s) pendiente(s) antes del tuyo (Estás en el *Turno #2* de su cola).\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-29 00:52:53",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-003\n• *Empresa:* Einsur supply\n• *Área:* Dirección\n• *Prioridad:* Media\n• *Solicitante:* Juan Anguiano (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* aa",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-29 00:53:23",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-003* ya está siendo atendido.\n\n• *Técnico:* Brian Michell Vazquez Grimaldo (Auxiliar sistemas)\n• *Estado:* En proceso\n\n✅ El técnico se encuentra libre y comenzará a atender tu reporte de inmediato.\n\nTu técnico se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-29 00:53:36",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-004\n• *Empresa:* Einsur supply\n• *Área:* Dirección\n• *Prioridad:* Media\n• *Solicitante:* Juan Anguiano (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* aa",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---

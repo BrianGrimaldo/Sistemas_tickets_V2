@@ -1,0 +1,191 @@
+<?php
+require_once __DIR__ . '/../models/Ticket.php';
+require_once __DIR__ . '/../models/Usuario.php';
+require_once __DIR__ . '/../services/NotificationService.php';
+
+class TicketController {
+    private $ticketModel;
+    private $usuarioModel;
+
+    public function __construct() {
+        $this->ticketModel = new Ticket();
+        $this->usuarioModel = new Usuario();
+    }
+
+    private function checkAuth() {
+        if (!isset($_SESSION['user'])) {
+            header('Location: index.php?c=auth&a=login');
+            exit;
+        }
+    }
+
+    public function index() {
+        $this->checkAuth();
+
+        $filters = [
+            'estado' => $_GET['estado'] ?? '',
+            'prioridad' => $_GET['prioridad'] ?? '',
+            'trabajador_id' => $_GET['trabajador_id'] ?? '',
+            'search' => trim($_GET['search'] ?? ''),
+            'fecha_desde' => $_GET['fecha_desde'] ?? '',
+            'fecha_hasta' => $_GET['fecha_hasta'] ?? '',
+        ];
+
+        $tickets = $this->ticketModel->getAll($filters);
+        $trabajadores = $this->usuarioModel->getAll();
+        $counts = $this->ticketModel->getCounts();
+
+        require_once __DIR__ . '/../views/tickets/index.php';
+    }
+
+    public function create() {
+        $error = null;
+        $success = null;
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $nombre_solicitante = trim($_POST['nombre_solicitante'] ?? '');
+            $empresa = trim($_POST['empresa'] ?? '');
+            $correo_solicitante = trim($_POST['correo_solicitante'] ?? '');
+            $telefono_solicitante = trim($_POST['telefono_solicitante'] ?? '');
+            $area = trim($_POST['area'] ?? '');
+            $descripcion_soporte = trim($_POST['descripcion_soporte'] ?? '');
+            $tipo_solicitud = trim($_POST['tipo_solicitud'] ?? '');
+
+            if (empty($nombre_solicitante) || empty($empresa) || empty($correo_solicitante) || empty($telefono_solicitante) || empty($area) || empty($descripcion_soporte) || empty($tipo_solicitud)) {
+                $error = 'Todos los campos son obligatorios.';
+            } elseif (!filter_var($correo_solicitante, FILTER_VALIDATE_EMAIL)) {
+                $error = 'Por favor ingresa un correo electrónico válido.';
+            } else {
+                $ticketId = $this->ticketModel->create($nombre_solicitante, $empresa, $correo_solicitante, $telefono_solicitante, $area, $descripcion_soporte, $tipo_solicitud);
+                if ($ticketId) {
+                    $newTicket = $this->ticketModel->getById($ticketId);
+                    NotificationService::notifyTicketCreated($newTicket);
+                    
+                    // Put the new ticket info into session so the confirmation view can access it for the WhatsApp notification button
+                    $_SESSION['last_created_ticket'] = $newTicket;
+                    
+                    $success = 'El ticket ' . htmlspecialchars($newTicket['consecutivo']) . ' se ha registrado con éxito. Se han enviado las notificaciones de alerta a soporte.';
+                } else {
+                    $error = 'No se pudo crear el ticket. Intenta de nuevo.';
+                }
+            }
+        }
+
+        // Fetch workers and calculate availability counts
+        $trabajadores = $this->usuarioModel->getAll();
+        $disponibilidadCounts = [
+            'disponibles' => 0,
+            'trabajando' => 0,
+            'no_disponibles' => 0
+        ];
+        foreach ($trabajadores as $u) {
+            if (($u['disponibilidad'] ?? 'Disponible') === 'No Disponible') {
+                $disponibilidadCounts['no_disponibles']++;
+            } else {
+                $active_tickets = ($u['en_proceso_count'] ?? 0) + ($u['soporte_fisico_count'] ?? 0);
+                if ($active_tickets > 0) {
+                    $disponibilidadCounts['trabajando']++;
+                } else {
+                    $disponibilidadCounts['disponibles']++;
+                }
+            }
+        }
+
+        require_once __DIR__ . '/../views/tickets/create.php';
+    }
+
+    public function show() {
+        $this->checkAuth();
+
+        $id = $_GET['id'] ?? null;
+        if (!$id) {
+            header('Location: index.php?c=ticket&a=index');
+            exit;
+        }
+
+        $ticket = $this->ticketModel->getById($id);
+        if (!$ticket) {
+            die('Ticket no encontrado.');
+        }
+
+        $trabajadores = $this->usuarioModel->getAll();
+        $error = null;
+        $success = null;
+
+        // Procesar actualizaciones
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $action = $_POST['action'] ?? '';
+
+            if ($action === 'update') {
+                $trabajador_id = $_POST['trabajador_id'] ?? '';
+                $estado = $_POST['estado'] ?? '';
+                $descripcion_solucion = trim($_POST['descripcion_solucion'] ?? '');
+                
+                if (empty($estado)) {
+                    $error = 'El estado es obligatorio.';
+                } elseif ($estado === 'Resuelto' && empty($descripcion_solucion)) {
+                    $error = 'La descripción de la solución es obligatoria para marcar el ticket como Resuelto.';
+                } else {
+                    // 1. Actualizar asignación y estado
+                    $oldTrabajadorId = $ticket['trabajador_id'];
+                    $this->ticketModel->assign($id, $trabajador_id ?: null);
+                    
+                    // 2. Procesar evidencia si fue subida
+                    $evidencia_db = $ticket['evidencia'];
+                    if (isset($_FILES['evidencia']) && $_FILES['evidencia']['error'] === UPLOAD_ERR_OK) {
+                        $fileTmpPath = $_FILES['evidencia']['tmp_name'];
+                        $fileName = $_FILES['evidencia']['name'];
+                        $fileNameCmps = explode(".", $fileName);
+                        $fileExtension = strtolower(end($fileNameCmps));
+                        $newFileName = time() . '_' . preg_replace('/[^a-zA-Z0-9_.-]/', '', $fileName);
+                        
+                        $allowedExtensions = ['jpg', 'jpeg', 'png', 'pdf', 'docx'];
+                        if (in_array($fileExtension, $allowedExtensions)) {
+                            $uploadFileDir = __DIR__ . '/../public/uploads/';
+                            if (!is_dir($uploadFileDir)) {
+                                mkdir($uploadFileDir, 0755, true);
+                            }
+                            $dest_path = $uploadFileDir . $newFileName;
+                            if (move_uploaded_file($fileTmpPath, $dest_path)) {
+                                $evidencia_db = 'uploads/' . $newFileName;
+                            } else {
+                                $error = 'Hubo un error al mover el archivo de evidencia.';
+                            }
+                        } else {
+                            $error = 'Formato de archivo no admitido (JPG, JPEG, PNG, PDF, DOCX).';
+                        }
+                    }
+                    
+                    if ($error === null) {
+                        $oldEstado = $ticket['estado'];
+
+                        // 3. Actualizar estado y solución
+                        if ($this->ticketModel->updateStatusAndSolution($id, $estado, $descripcion_solucion, $evidencia_db)) {
+                            $success = 'Ticket actualizado con éxito.';
+                            $ticket = $this->ticketModel->getById($id);
+                            
+                            // 4. Si se cambió a Resuelto por primera vez, notificar
+                            if ($estado === 'Resuelto' && $oldEstado !== 'Resuelto') {
+                                NotificationService::notifyTicketResolved($ticket);
+                                $success .= ' Se notificó la resolución al solicitante por correo y WhatsApp.';
+                            }
+                            
+                            // 5. Si se asignó un trabajador nuevo (y no está resuelto, o de igual forma), notificar
+                            elseif (!empty($trabajador_id) && $trabajador_id != $oldTrabajadorId) {
+                                $trabajador = $this->usuarioModel->getById($trabajador_id);
+                                if ($trabajador) {
+                                    NotificationService::notifyTicketAssigned($ticket, $trabajador);
+                                    $success .= ' Se notificó la asignación al solicitante por correo y WhatsApp.';
+                                }
+                            }
+                        } else {
+                            $error = 'No se pudo actualizar el ticket.';
+                        }
+                    }
+                }
+            }
+        }
+
+        require_once __DIR__ . '/../views/tickets/show.php';
+    }
+}

@@ -1,0 +1,40 @@
+CREATE DATABASE IF NOT EXISTS `sistemas_tickets` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `sistemas_tickets`;
+
+-- Tabla de Usuarios/Trabajadores
+CREATE TABLE IF NOT EXISTS `usuarios` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `nombre` VARCHAR(100) NOT NULL,
+  `correo` VARCHAR(100) UNIQUE NOT NULL,
+  `contrasena` VARCHAR(255) NOT NULL,
+  `puesto` VARCHAR(100) NOT NULL,
+  `disponibilidad` VARCHAR(30) NOT NULL DEFAULT 'Disponible',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Tabla de Tickets
+CREATE TABLE IF NOT EXISTS `tickets` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `consecutivo` VARCHAR(50) UNIQUE NOT NULL,
+  `nombre_solicitante` VARCHAR(150) NOT NULL,
+  `empresa` VARCHAR(100) NOT NULL,
+  `correo_solicitante` VARCHAR(100) NOT NULL,
+  `telefono_solicitante` VARCHAR(20) NULL,
+  `area` VARCHAR(50) NOT NULL,
+  `descripcion_soporte` TEXT NOT NULL,
+  `prioridad` VARCHAR(20) NOT NULL,
+  `estado` VARCHAR(30) NOT NULL DEFAULT 'Abierto',
+  `descripcion_solucion` TEXT NULL,
+  `tipo_solicitud` VARCHAR(100) NOT NULL,
+  `evidencia` VARCHAR(255) NULL,
+  `trabajador_id` INT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `resolved_at` TIMESTAMP NULL DEFAULT NULL,
+  FOREIGN KEY (`trabajador_id`) REFERENCES `usuarios`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Insertar usuario administrador inicial (Contraseña: admin123)
+INSERT INTO `usuarios` (`nombre`, `correo`, `contrasena`, `puesto`) VALUES
+('Administrador', 'sistemas@einsursupply.com', '$2y$10$FyZvypMPd0cBkWA02CPLi.Ocgk3tiLrbHkmGe25ZSz.svROAzOsNy', 'Administrador de TI')
+ON DUPLICATE KEY UPDATE `id`=`id`;
