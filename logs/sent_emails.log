@@ -3811,3 +3811,587 @@ Content:
         
 ========================================================================
 
+[2026-05-29 17:08:48] EMAIL SENT TO: sistemas@einsursupply.com
+Subject: Nuevo Ticket Registrado: EINSUR-2026-IT-006
+Headers: PHPMailer SMTP
+Content:
+
+        <html>
+        <head>
+            <title>Nuevo Ticket Creado</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #2b3a8e; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                .table th, .table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e6ed; }
+                .table th { color: #5a6580; font-weight: 600; width: 35%; }
+                .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>Nuevo Reporte de Soporte</h2>
+                </div>
+                <div class='content'>
+                    <p>Se ha registrado un nuevo ticket de soporte en la plataforma de <strong>Einsur Global</strong>.</p>
+                    <table class='table'>
+                        <tr>
+                            <th>Consecutivo:</th>
+                            <td style='font-family: monospace; font-weight: bold; color: #2b3a8e;'>EINSUR-2026-IT-006</td>
+                        </tr>
+                        <tr>
+                            <th>Solicitante:</th>
+                            <td>Rafa (cuino.p@gmail.com)</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>Einsur supply</td>
+                        </tr>
+                        <tr>
+                            <th>Celular:</th>
+                            <td>9211308419</td>
+                        </tr>
+                        <tr>
+                            <th>Área:</th>
+                            <td>Logística</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo Solicitud:</th>
+                            <td>Configuración de respaldos</td>
+                        </tr>
+                        <tr>
+                            <th>Prioridad:</th>
+                            <td><span class='badge'>Media</span></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>Falla</td>
+                        </tr>
+                    </table>
+                    <p style='margin-top: 20px;'>Puedes gestionar este ticket ingresando al panel administrativo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; 2026 Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        
+========================================================================
+
+[2026-05-29 17:08:49] EMAIL SENT TO: aux1.sistemas@einsursupply.com
+Subject: Nuevo Ticket Registrado: EINSUR-2026-IT-006
+Headers: PHPMailer SMTP
+Content:
+
+        <html>
+        <head>
+            <title>Nuevo Ticket Creado</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #2b3a8e; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                .table th, .table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e6ed; }
+                .table th { color: #5a6580; font-weight: 600; width: 35%; }
+                .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>Nuevo Reporte de Soporte</h2>
+                </div>
+                <div class='content'>
+                    <p>Se ha registrado un nuevo ticket de soporte en la plataforma de <strong>Einsur Global</strong>.</p>
+                    <table class='table'>
+                        <tr>
+                            <th>Consecutivo:</th>
+                            <td style='font-family: monospace; font-weight: bold; color: #2b3a8e;'>EINSUR-2026-IT-006</td>
+                        </tr>
+                        <tr>
+                            <th>Solicitante:</th>
+                            <td>Rafa (cuino.p@gmail.com)</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>Einsur supply</td>
+                        </tr>
+                        <tr>
+                            <th>Celular:</th>
+                            <td>9211308419</td>
+                        </tr>
+                        <tr>
+                            <th>Área:</th>
+                            <td>Logística</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo Solicitud:</th>
+                            <td>Configuración de respaldos</td>
+                        </tr>
+                        <tr>
+                            <th>Prioridad:</th>
+                            <td><span class='badge'>Media</span></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>Falla</td>
+                        </tr>
+                    </table>
+                    <p style='margin-top: 20px;'>Puedes gestionar este ticket ingresando al panel administrativo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; 2026 Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        
+========================================================================
+
+[2026-05-29 17:08:50] EMAIL SENT TO: aux3.sistemas@einsursupply.com
+Subject: Nuevo Ticket Registrado: EINSUR-2026-IT-006
+Headers: PHPMailer SMTP
+Content:
+
+        <html>
+        <head>
+            <title>Nuevo Ticket Creado</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #2b3a8e; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                .table th, .table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e6ed; }
+                .table th { color: #5a6580; font-weight: 600; width: 35%; }
+                .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>Nuevo Reporte de Soporte</h2>
+                </div>
+                <div class='content'>
+                    <p>Se ha registrado un nuevo ticket de soporte en la plataforma de <strong>Einsur Global</strong>.</p>
+                    <table class='table'>
+                        <tr>
+                            <th>Consecutivo:</th>
+                            <td style='font-family: monospace; font-weight: bold; color: #2b3a8e;'>EINSUR-2026-IT-006</td>
+                        </tr>
+                        <tr>
+                            <th>Solicitante:</th>
+                            <td>Rafa (cuino.p@gmail.com)</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>Einsur supply</td>
+                        </tr>
+                        <tr>
+                            <th>Celular:</th>
+                            <td>9211308419</td>
+                        </tr>
+                        <tr>
+                            <th>Área:</th>
+                            <td>Logística</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo Solicitud:</th>
+                            <td>Configuración de respaldos</td>
+                        </tr>
+                        <tr>
+                            <th>Prioridad:</th>
+                            <td><span class='badge'>Media</span></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>Falla</td>
+                        </tr>
+                    </table>
+                    <p style='margin-top: 20px;'>Puedes gestionar este ticket ingresando al panel administrativo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; 2026 Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        
+========================================================================
+
+[2026-05-29 17:08:51] EMAIL SENT TO: aux2.sistemas@einsursupply.com
+Subject: Nuevo Ticket Registrado: EINSUR-2026-IT-006
+Headers: PHPMailer SMTP
+Content:
+
+        <html>
+        <head>
+            <title>Nuevo Ticket Creado</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #2b3a8e; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                .table th, .table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e6ed; }
+                .table th { color: #5a6580; font-weight: 600; width: 35%; }
+                .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>Nuevo Reporte de Soporte</h2>
+                </div>
+                <div class='content'>
+                    <p>Se ha registrado un nuevo ticket de soporte en la plataforma de <strong>Einsur Global</strong>.</p>
+                    <table class='table'>
+                        <tr>
+                            <th>Consecutivo:</th>
+                            <td style='font-family: monospace; font-weight: bold; color: #2b3a8e;'>EINSUR-2026-IT-006</td>
+                        </tr>
+                        <tr>
+                            <th>Solicitante:</th>
+                            <td>Rafa (cuino.p@gmail.com)</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>Einsur supply</td>
+                        </tr>
+                        <tr>
+                            <th>Celular:</th>
+                            <td>9211308419</td>
+                        </tr>
+                        <tr>
+                            <th>Área:</th>
+                            <td>Logística</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo Solicitud:</th>
+                            <td>Configuración de respaldos</td>
+                        </tr>
+                        <tr>
+                            <th>Prioridad:</th>
+                            <td><span class='badge'>Media</span></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>Falla</td>
+                        </tr>
+                    </table>
+                    <p style='margin-top: 20px;'>Puedes gestionar este ticket ingresando al panel administrativo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; 2026 Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        
+========================================================================
+
+[2026-05-29 17:09:35] EMAIL SENT TO: sistemas@einsursupply.com
+Subject: Nuevo Ticket Registrado: EINSUR-2026-IT-007
+Headers: PHPMailer SMTP
+Content:
+
+        <html>
+        <head>
+            <title>Nuevo Ticket Creado</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #2b3a8e; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                .table th, .table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e6ed; }
+                .table th { color: #5a6580; font-weight: 600; width: 35%; }
+                .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>Nuevo Reporte de Soporte</h2>
+                </div>
+                <div class='content'>
+                    <p>Se ha registrado un nuevo ticket de soporte en la plataforma de <strong>Einsur Global</strong>.</p>
+                    <table class='table'>
+                        <tr>
+                            <th>Consecutivo:</th>
+                            <td style='font-family: monospace; font-weight: bold; color: #2b3a8e;'>EINSUR-2026-IT-007</td>
+                        </tr>
+                        <tr>
+                            <th>Solicitante:</th>
+                            <td>Rafa (cuino.p@gmail.com)</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>Einsur supply</td>
+                        </tr>
+                        <tr>
+                            <th>Celular:</th>
+                            <td>9211308419</td>
+                        </tr>
+                        <tr>
+                            <th>Área:</th>
+                            <td>Legal</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo Solicitud:</th>
+                            <td>Configuración de router o switch</td>
+                        </tr>
+                        <tr>
+                            <th>Prioridad:</th>
+                            <td><span class='badge'>Media</span></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>Falla</td>
+                        </tr>
+                    </table>
+                    <p style='margin-top: 20px;'>Puedes gestionar este ticket ingresando al panel administrativo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; 2026 Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        
+========================================================================
+
+[2026-05-29 17:09:36] EMAIL SENT TO: aux1.sistemas@einsursupply.com
+Subject: Nuevo Ticket Registrado: EINSUR-2026-IT-007
+Headers: PHPMailer SMTP
+Content:
+
+        <html>
+        <head>
+            <title>Nuevo Ticket Creado</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #2b3a8e; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                .table th, .table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e6ed; }
+                .table th { color: #5a6580; font-weight: 600; width: 35%; }
+                .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>Nuevo Reporte de Soporte</h2>
+                </div>
+                <div class='content'>
+                    <p>Se ha registrado un nuevo ticket de soporte en la plataforma de <strong>Einsur Global</strong>.</p>
+                    <table class='table'>
+                        <tr>
+                            <th>Consecutivo:</th>
+                            <td style='font-family: monospace; font-weight: bold; color: #2b3a8e;'>EINSUR-2026-IT-007</td>
+                        </tr>
+                        <tr>
+                            <th>Solicitante:</th>
+                            <td>Rafa (cuino.p@gmail.com)</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>Einsur supply</td>
+                        </tr>
+                        <tr>
+                            <th>Celular:</th>
+                            <td>9211308419</td>
+                        </tr>
+                        <tr>
+                            <th>Área:</th>
+                            <td>Legal</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo Solicitud:</th>
+                            <td>Configuración de router o switch</td>
+                        </tr>
+                        <tr>
+                            <th>Prioridad:</th>
+                            <td><span class='badge'>Media</span></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>Falla</td>
+                        </tr>
+                    </table>
+                    <p style='margin-top: 20px;'>Puedes gestionar este ticket ingresando al panel administrativo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; 2026 Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        
+========================================================================
+
+[2026-05-29 17:09:37] EMAIL SENT TO: aux3.sistemas@einsursupply.com
+Subject: Nuevo Ticket Registrado: EINSUR-2026-IT-007
+Headers: PHPMailer SMTP
+Content:
+
+        <html>
+        <head>
+            <title>Nuevo Ticket Creado</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #2b3a8e; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                .table th, .table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e6ed; }
+                .table th { color: #5a6580; font-weight: 600; width: 35%; }
+                .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>Nuevo Reporte de Soporte</h2>
+                </div>
+                <div class='content'>
+                    <p>Se ha registrado un nuevo ticket de soporte en la plataforma de <strong>Einsur Global</strong>.</p>
+                    <table class='table'>
+                        <tr>
+                            <th>Consecutivo:</th>
+                            <td style='font-family: monospace; font-weight: bold; color: #2b3a8e;'>EINSUR-2026-IT-007</td>
+                        </tr>
+                        <tr>
+                            <th>Solicitante:</th>
+                            <td>Rafa (cuino.p@gmail.com)</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>Einsur supply</td>
+                        </tr>
+                        <tr>
+                            <th>Celular:</th>
+                            <td>9211308419</td>
+                        </tr>
+                        <tr>
+                            <th>Área:</th>
+                            <td>Legal</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo Solicitud:</th>
+                            <td>Configuración de router o switch</td>
+                        </tr>
+                        <tr>
+                            <th>Prioridad:</th>
+                            <td><span class='badge'>Media</span></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>Falla</td>
+                        </tr>
+                    </table>
+                    <p style='margin-top: 20px;'>Puedes gestionar este ticket ingresando al panel administrativo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; 2026 Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        
+========================================================================
+
+[2026-05-29 17:09:38] EMAIL SENT TO: aux2.sistemas@einsursupply.com
+Subject: Nuevo Ticket Registrado: EINSUR-2026-IT-007
+Headers: PHPMailer SMTP
+Content:
+
+        <html>
+        <head>
+            <title>Nuevo Ticket Creado</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #2b3a8e; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                .table th, .table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e6ed; }
+                .table th { color: #5a6580; font-weight: 600; width: 35%; }
+                .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>Nuevo Reporte de Soporte</h2>
+                </div>
+                <div class='content'>
+                    <p>Se ha registrado un nuevo ticket de soporte en la plataforma de <strong>Einsur Global</strong>.</p>
+                    <table class='table'>
+                        <tr>
+                            <th>Consecutivo:</th>
+                            <td style='font-family: monospace; font-weight: bold; color: #2b3a8e;'>EINSUR-2026-IT-007</td>
+                        </tr>
+                        <tr>
+                            <th>Solicitante:</th>
+                            <td>Rafa (cuino.p@gmail.com)</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>Einsur supply</td>
+                        </tr>
+                        <tr>
+                            <th>Celular:</th>
+                            <td>9211308419</td>
+                        </tr>
+                        <tr>
+                            <th>Área:</th>
+                            <td>Legal</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo Solicitud:</th>
+                            <td>Configuración de router o switch</td>
+                        </tr>
+                        <tr>
+                            <th>Prioridad:</th>
+                            <td><span class='badge'>Media</span></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>Falla</td>
+                        </tr>
+                    </table>
+                    <p style='margin-top: 20px;'>Puedes gestionar este ticket ingresando al panel administrativo.</p>
+                </div>
+                <div class='footer'>
+                    &copy; 2026 Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        
+========================================================================
+

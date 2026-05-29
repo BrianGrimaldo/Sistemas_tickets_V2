@@ -286,3 +286,19 @@
     "status": "Logged & Simulated Successfully (Direct Client notification)"
 }
 ---
+{
+    "timestamp": "2026-05-29 17:08:51",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-006\n• *Empresa:* Einsur supply\n• *Área:* Logística\n• *Prioridad:* Media\n• *Solicitante:* Rafa (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-29 17:09:38",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-007\n• *Empresa:* Einsur supply\n• *Área:* Legal\n• *Prioridad:* Media\n• *Solicitante:* Rafa (cuino.p@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---

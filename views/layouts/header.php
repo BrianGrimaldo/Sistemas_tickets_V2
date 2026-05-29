@@ -185,18 +185,36 @@
                 let html = '';
                 data.items.forEach(item => {
                     const timeAgo = item.last_message_at ? item.last_message_at.split(' ')[1].substring(0,5) : '';
-                    html += `
-                    <a href="index.php?c=ticket&a=show&id=${item.ticket_id}" style="display: flex; gap: 0.75rem; padding: 0.85rem 1rem; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.04); transition: background 0.15s; align-items: flex-start;" onmouseover="this.style.background='rgba(43,58,142,0.04)'" onmouseout="this.style.background='transparent'">
+                    
+                    let avatarHtml = '';
+                    let badgeHtml = '';
+                    
+                    if (item.tipo === 'nuevo_ticket') {
+                        avatarHtml = `
+                        <div style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: #e0e7ff; color: #4f46e5; display: flex; align-items: center; justify-content: center; font-size: 1rem; box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.15);">
+                            🎫
+                        </div>`;
+                        badgeHtml = `
+                        <span style="display: inline-block; margin-top: 0.25rem; background: #3b82f6; color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Nuevo Ticket</span>`;
+                    } else {
+                        avatarHtml = `
                         <div style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">
                             ${escHtml(item.nombre_solicitante.substring(0,2).toUpperCase())}
-                        </div>
+                        </div>`;
+                        badgeHtml = `
+                        <span style="display: inline-block; margin-top: 0.25rem; background: #ef4444; color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">${item.unread_count} nuevo${item.unread_count > 1 ? 's' : ''}</span>`;
+                    }
+
+                    html += `
+                    <a href="index.php?c=ticket&a=show&id=${item.ticket_id}" style="display: flex; gap: 0.75rem; padding: 0.85rem 1rem; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.04); transition: background 0.15s; align-items: flex-start;" onmouseover="this.style.background='rgba(43,58,142,0.04)'" onmouseout="this.style.background='transparent'">
+                        ${avatarHtml}
                         <div style="flex: 1; min-width: 0;">
                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
                                 <span style="font-weight: 600; font-size: 0.82rem; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escHtml(item.consecutivo)}</span>
                                 <span style="font-size: 0.7rem; color: var(--text-muted); white-space: nowrap;">${timeAgo}</span>
                             </div>
                             <p style="margin: 0.15rem 0 0; font-size: 0.8rem; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escHtml(truncate(item.last_message, 50))}</p>
-                            <span style="display: inline-block; margin-top: 0.25rem; background: #ef4444; color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 6px;">${item.unread_count} nuevo${item.unread_count > 1 ? 's' : ''}</span>
+                            ${badgeHtml}
                         </div>
                     </a>`;
                 });

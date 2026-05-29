@@ -50,3 +50,14 @@ CREATE TABLE IF NOT EXISTS `ticket_mensajes` (
   `leido` TINYINT DEFAULT 0,
   FOREIGN KEY (`ticket_id`) REFERENCES `tickets`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Tabla de Notificaciones de Nuevos Tickets para Trabajadores
+CREATE TABLE IF NOT EXISTS `notificaciones_nuevos_tickets` (
+  `usuario_id` INT NOT NULL,
+  `ticket_id` INT NOT NULL,
+  `leido` TINYINT DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`usuario_id`, `ticket_id`),
+  FOREIGN KEY (`usuario_id`) REFERENCES `usuarios`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`ticket_id`) REFERENCES `tickets`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -3,16 +3,19 @@ require_once __DIR__ . '/../models/Ticket.php';
 require_once __DIR__ . '/../models/Usuario.php';
 require_once __DIR__ . '/../models/TicketMensaje.php';
 require_once __DIR__ . '/../services/NotificationService.php';
+require_once __DIR__ . '/../models/Notificacion.php';
 
 class TicketController {
     private $ticketModel;
     private $usuarioModel;
     private $mensajeModel;
+    private $notificacionModel;
 
     public function __construct() {
         $this->ticketModel = new Ticket();
         $this->usuarioModel = new Usuario();
         $this->mensajeModel = new TicketMensaje();
+        $this->notificacionModel = new Notificacion();
     }
 
     private function checkAuth() {
@@ -64,6 +67,9 @@ class TicketController {
                     $newTicket = $this->ticketModel->getById($ticketId);
                     NotificationService::notifyTicketCreated($newTicket);
                     
+                    // Notificar a todos los trabajadores en el panel
+                    $this->notificacionModel->crearNotificacionNuevoTicket($ticketId);
+                    
                     // Put the new ticket info into session so the confirmation view can access it for the WhatsApp notification button
                     $_SESSION['last_created_ticket'] = $newTicket;
                     
@@ -109,6 +115,11 @@ class TicketController {
         $ticket = $this->ticketModel->getById($id);
         if (!$ticket) {
             die('Ticket no encontrado.');
+        }
+
+        // Marcar notificación de nuevo ticket como leída para este trabajador
+        if (isset($_SESSION['user'])) {
+            $this->notificacionModel->marcarComoLeida($id, $_SESSION['user']['id']);
         }
 
         $trabajadores = $this->usuarioModel->getAll();
@@ -299,13 +310,35 @@ class TicketController {
         }
 
         $workerId = $_SESSION['user']['id'];
-        $count = $this->mensajeModel->getUnreadCountByWorker($workerId);
-        $items = $this->mensajeModel->getUnreadDetailsByWorker($workerId);
+        
+        // 1. Mensajes de chat no leídos (tickets asignados al trabajador)
+        $chatCount = $this->mensajeModel->getUnreadCountByWorker($workerId);
+        $chatItems = $this->mensajeModel->getUnreadDetailsByWorker($workerId);
+        foreach ($chatItems as &$item) {
+            $item['tipo'] = 'nuevo_mensaje';
+        }
+        unset($item);
+
+        // 2. Notificaciones de nuevos tickets
+        $ticketCount = $this->notificacionModel->getUnreadNewTicketsCount($workerId);
+        $ticketItems = $this->notificacionModel->getUnreadNewTicketsDetails($workerId);
+
+        // Combinar conteos
+        $totalCount = $chatCount + $ticketCount;
+
+        // Combinar y ordenar items por fecha descendente
+        $combinedItems = array_merge($chatItems, $ticketItems);
+        usort($combinedItems, function($a, $b) {
+            return strcmp($b['last_message_at'], $a['last_message_at']);
+        });
+
+        // Limitar a los 10 más recientes
+        $combinedItems = array_slice($combinedItems, 0, 10);
         
         echo json_encode([
             'success' => true,
-            'count' => $count,
-            'items' => $items
+            'count' => $totalCount,
+            'items' => $combinedItems
         ]);
         exit;
     }
