@@ -38,3 +38,15 @@ CREATE TABLE IF NOT EXISTS `tickets` (
 INSERT INTO `usuarios` (`nombre`, `correo`, `contrasena`, `puesto`) VALUES
 ('Administrador', 'sistemas@einsursupply.com', '$2y$10$FyZvypMPd0cBkWA02CPLi.Ocgk3tiLrbHkmGe25ZSz.svROAzOsNy', 'Administrador de TI')
 ON DUPLICATE KEY UPDATE `id`=`id`;
+
+-- Tabla de Mensajes (Chat de Tickets)
+CREATE TABLE IF NOT EXISTS `ticket_mensajes` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `ticket_id` INT NOT NULL,
+  `remitente` ENUM('solicitante', 'soporte') NOT NULL,
+  `nombre_remitente` VARCHAR(100) NOT NULL,
+  `mensaje` TEXT NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `leido` TINYINT DEFAULT 0,
+  FOREIGN KEY (`ticket_id`) REFERENCES `tickets`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

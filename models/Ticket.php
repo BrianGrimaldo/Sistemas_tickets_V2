@@ -176,6 +176,18 @@ class Ticket {
         return $stmt->fetch();
     }
 
+    public function getByConsecutivo($consecutivo) {
+        $stmt = $this->db->prepare("
+            SELECT t.*, u.nombre as trabajador_nombre, u.puesto as trabajador_puesto 
+            FROM tickets t 
+            LEFT JOIN usuarios u ON t.trabajador_id = u.id 
+            WHERE t.consecutivo = :consecutivo 
+            LIMIT 1
+        ");
+        $stmt->execute(['consecutivo' => $consecutivo]);
+        return $stmt->fetch();
+    }
+
     public function getAll($filters = []) {
         $query = "
             SELECT t.*, u.nombre as trabajador_nombre 

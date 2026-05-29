@@ -1,15 +1,18 @@
 <?php
 require_once __DIR__ . '/../models/Ticket.php';
 require_once __DIR__ . '/../models/Usuario.php';
+require_once __DIR__ . '/../models/TicketMensaje.php';
 require_once __DIR__ . '/../services/NotificationService.php';
 
 class TicketController {
     private $ticketModel;
     private $usuarioModel;
+    private $mensajeModel;
 
     public function __construct() {
         $this->ticketModel = new Ticket();
         $this->usuarioModel = new Usuario();
+        $this->mensajeModel = new TicketMensaje();
     }
 
     private function checkAuth() {
@@ -186,6 +189,124 @@ class TicketController {
             }
         }
 
+        // Load messages for the ticket and mark customer messages as read
+        $chatMensajes = $this->mensajeModel->getMensajesPorTicket($id);
+        $this->mensajeModel->marcarComoLeidos($id, 'solicitante');
+
         require_once __DIR__ . '/../views/tickets/show.php';
+    }
+
+    public function consultar() {
+        $error = null;
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $consecutivo = trim($_POST['consecutivo'] ?? '');
+            if (empty($consecutivo)) {
+                $error = 'Por favor ingresa el consecutivo del ticket.';
+            } else {
+                $ticket = $this->ticketModel->getByConsecutivo($consecutivo);
+                if ($ticket) {
+                    header('Location: index.php?c=ticket&a=consultarDetalle&id=' . $ticket['id']);
+                    exit;
+                } else {
+                    $error = 'No se encontró ningún ticket con el consecutivo ingresado.';
+                }
+            }
+        }
+        require_once __DIR__ . '/../views/tickets/consultar.php';
+    }
+
+    public function consultarDetalle() {
+        $id = $_GET['id'] ?? null;
+        if (!$id) {
+            header('Location: index.php?c=ticket&a=consultar');
+            exit;
+        }
+
+        $ticket = $this->ticketModel->getById($id);
+        if (!$ticket) {
+            die('Ticket no encontrado.');
+        }
+
+        $chatMensajes = $this->mensajeModel->getMensajesPorTicket($id);
+        $this->mensajeModel->marcarComoLeidos($id, 'soporte');
+
+        require_once __DIR__ . '/../views/tickets/consultar_detalle.php';
+    }
+
+    public function ajaxEnviarMensaje() {
+        header('Content-Type: application/json');
+        
+        $ticketId = $_POST['ticket_id'] ?? null;
+        $mensaje = trim($_POST['mensaje'] ?? '');
+        
+        if (!$ticketId || empty($mensaje)) {
+            echo json_encode(['success' => false, 'error' => 'Datos insuficientes.']);
+            exit;
+        }
+
+        $ticket = $this->ticketModel->getById($ticketId);
+        if (!$ticket) {
+            echo json_encode(['success' => false, 'error' => 'Ticket no encontrado.']);
+            exit;
+        }
+
+        if (isset($_SESSION['user'])) {
+            $remitente = 'soporte';
+            $nombreRemitente = $_SESSION['user']['nombre'];
+        } else {
+            $remitente = 'solicitante';
+            $nombreRemitente = $ticket['nombre_solicitante'];
+        }
+
+        $inserted = $this->mensajeModel->create($ticketId, $remitente, $nombreRemitente, $mensaje);
+        if ($inserted) {
+            echo json_encode(['success' => true]);
+        } else {
+            echo json_encode(['success' => false, 'error' => 'Error al guardar el mensaje.']);
+        }
+        exit;
+    }
+
+    public function ajaxGetMensajes() {
+        header('Content-Type: application/json');
+        
+        $ticketId = $_GET['ticket_id'] ?? null;
+        $lastId = intval($_GET['last_id'] ?? 0);
+        
+        if (!$ticketId) {
+            echo json_encode(['success' => false, 'error' => 'ID de ticket requerido.']);
+            exit;
+        }
+
+        $roleDestinatario = isset($_SESSION['user']) ? 'solicitante' : 'soporte';
+        
+        $this->mensajeModel->marcarComoLeidos($ticketId, $roleDestinatario);
+        $nuevos = $this->mensajeModel->getNuevosMensajes($ticketId, $lastId, $roleDestinatario);
+        
+        echo json_encode([
+            'success' => true,
+            'mensajes' => $nuevos
+        ]);
+        exit;
+    }
+
+    public function ajaxGetNotificaciones() {
+        header('Content-Type: application/json');
+        
+        if (!isset($_SESSION['user'])) {
+            echo json_encode(['success' => false, 'count' => 0, 'items' => []]);
+            exit;
+        }
+
+        $workerId = $_SESSION['user']['id'];
+        $count = $this->mensajeModel->getUnreadCountByWorker($workerId);
+        $items = $this->mensajeModel->getUnreadDetailsByWorker($workerId);
+        
+        echo json_encode([
+            'success' => true,
+            'count' => $count,
+            'items' => $items
+        ]);
+        exit;
     }
 }

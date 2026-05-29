@@ -221,8 +221,116 @@
                 <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Guardar Cambios</button>
             </form>
         </div>
+
+        <!-- Chat con el Cliente -->
+        <div class="card" style="padding: 0; display: flex; flex-direction: column; height: 420px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); box-shadow: var(--shadow-sm); margin-top: 1.5rem;">
+            <!-- Header del Chat -->
+            <div style="background: var(--primary); color: #ffffff; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="position: relative;">
+                        <span style="font-size: 1.1rem;">💬</span>
+                        <span class="chat-status-dot" style="position: absolute; bottom: 0; right: 0; width: 7px; height: 7px; background-color: var(--success); border-radius: 50%; border: 1.5px solid var(--primary);"></span>
+                    </div>
+                    <div>
+                        <h4 style="margin: 0; font-size: 0.9rem; font-weight: 600; color: #ffffff;">Chat con el Solicitante</h4>
+                    </div>
+                </div>
+                <div id="sound-toggle-btn" onclick="toggleMute()" style="cursor: pointer; opacity: 0.85; transition: opacity 0.2s;" title="Silenciar / Activar Sonido">
+                    🔊
+                </div>
+            </div>
+
+            <!-- Cuerpo del Chat (Mensajes) -->
+            <div id="chat-messages-container" style="flex: 1; padding: 1rem; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 0.6rem;">
+                <?php if (empty($chatMensajes)): ?>
+                    <div id="empty-chat-placeholder" style="text-align: center; color: var(--text-muted); margin: auto; max-width: 90%; font-size: 0.8rem; line-height: 1.4;">
+                        <p style="font-size: 1.25rem; margin-bottom: 0.25rem;">💬</p>
+                        <p>No hay mensajes en este chat aún. Escribe un mensaje abajo para iniciar la conversación con el solicitante.</p>
+                    </div>
+                <?php else: ?>
+                    <?php foreach ($chatMensajes as $msg): 
+                        $isMe = ($msg['remitente'] === 'soporte');
+                    ?>
+                        <div class="chat-message <?= $isMe ? 'message-sent' : 'message-received' ?>" data-msg-id="<?= $msg['id'] ?>">
+                            <div class="message-meta"><?= htmlspecialchars($msg['nombre_remitente']) ?></div>
+                            <div class="message-text"><?= htmlspecialchars($msg['mensaje']) ?></div>
+                            <div class="message-time"><?= date('H:i', strtotime($msg['created_at'])) ?></div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </div>
+
+            <!-- Footer del Chat (Formulario) -->
+            <div style="padding: 0.6rem 0.75rem; background: #ffffff; border-top: 1px solid rgba(0,0,0,0.06);">
+                <form id="chat-form" onsubmit="enviarMensaje(event)" style="display: flex; gap: 0.4rem; margin: 0;">
+                    <input type="hidden" name="ticket_id" id="chat-ticket-id" value="<?= $ticket['id'] ?>">
+                    <input type="text" id="chat-input" placeholder="Responder al solicitante..." required autocomplete="off" 
+                           style="flex: 1; border: 1px solid rgba(0,0,0,0.15); border-radius: 6px; padding: 0.5rem 0.7rem; font-size: 0.85rem; outline: none; transition: border-color 0.2s;"
+                           onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='rgba(0,0,0,0.15)'">
+                    <button type="submit" class="btn btn-primary" style="padding: 0.5rem 0.8rem; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
+
+<!-- Estilos Específicos del Chat -->
+<style>
+    .chat-message {
+        max-width: 85%;
+        padding: 0.5rem 0.8rem;
+        border-radius: 10px;
+        position: relative;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        word-wrap: break-word;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    
+    .message-sent {
+        align-self: flex-end;
+        background-color: var(--accent);
+        color: #ffffff;
+        border-bottom-right-radius: 2px;
+    }
+    .message-sent .message-meta {
+        color: rgba(255, 255, 255, 0.7);
+        font-weight: 600;
+        font-size: 0.7rem;
+        margin-bottom: 0.15rem;
+    }
+    .message-sent .message-time {
+        text-align: right;
+        font-size: 0.65rem;
+        color: rgba(255, 255, 255, 0.75);
+        margin-top: 0.25rem;
+    }
+
+    .message-received {
+        align-self: flex-start;
+        background-color: #ffffff;
+        color: var(--text-primary);
+        border: 1px solid rgba(0,0,0,0.06);
+        border-bottom-left-radius: 2px;
+    }
+    .message-received .message-meta {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.7rem;
+        margin-bottom: 0.15rem;
+    }
+    .message-received .message-time {
+        text-align: right;
+        font-size: 0.65rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+    }
+</style>
 
 <script>
     // Toggle de campos de resolución
@@ -253,6 +361,157 @@
                 : '';
         });
     }
+
+    // --- Lógica del Chat ---
+    const ticketId = <?= $ticket['id'] ?>;
+    let lastMessageId = 0;
+    let isMuted = false;
+
+    // Detectar último ID cargado al inicio
+    document.querySelectorAll('.chat-message').forEach(el => {
+        const id = parseInt(el.getAttribute('data-msg-id'));
+        if (id > lastMessageId) lastMessageId = id;
+    });
+
+    function toggleMute() {
+        isMuted = !isMuted;
+        document.getElementById('sound-toggle-btn').innerHTML = isMuted ? '🔇' : '🔊';
+    }
+
+    function playNotificationSound() {
+        if (isMuted) return;
+        try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Tono 1
+            const osc1 = audioCtx.createOscillator();
+            const gain1 = audioCtx.createGain();
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(800, audioCtx.currentTime);
+            gain1.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain1.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+            osc1.connect(gain1);
+            gain1.connect(audioCtx.destination);
+            osc1.start();
+            osc1.stop(audioCtx.currentTime + 0.15);
+            
+            // Tono 2 (80ms después)
+            setTimeout(() => {
+                const osc2 = audioCtx.createOscillator();
+                const gain2 = audioCtx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(1000, audioCtx.currentTime);
+                gain2.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+                osc2.connect(gain2);
+                gain2.connect(audioCtx.destination);
+                osc2.start();
+                osc2.stop(audioCtx.currentTime + 0.25);
+            }, 80);
+        } catch (e) {
+            console.log('Error al reproducir audio:', e);
+        }
+    }
+
+    const container = document.getElementById('chat-messages-container');
+    function scrollToBottom() {
+        container.scrollTop = container.scrollHeight;
+    }
+    
+    scrollToBottom();
+
+    function enviarMensaje(e) {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        input.value = '';
+        input.disabled = true;
+
+        const formData = new FormData();
+        formData.append('ticket_id', ticketId);
+        formData.append('mensaje', text);
+
+        fetch('index.php?c=ticket&a=ajaxEnviarMensaje', {
+            method: 'POST',
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            input.disabled = false;
+            input.focus();
+            if (data.success) {
+                refrescarMensajes(true);
+            } else {
+                alert('No se pudo enviar el mensaje: ' + (data.error || 'Error desconocido'));
+            }
+        })
+        .catch(err => {
+            input.disabled = false;
+            console.error('Error al enviar:', err);
+        });
+    }
+
+    function refrescarMensajes(forceScroll = false) {
+        fetch(`index.php?c=ticket&a=ajaxGetMensajes&ticket_id=${ticketId}&last_id=${lastMessageId}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.success && data.mensajes && data.mensajes.length > 0) {
+                const placeholder = document.getElementById('empty-chat-placeholder');
+                if (placeholder) placeholder.remove();
+
+                let mustPlaySound = false;
+
+                data.mensajes.forEach(msg => {
+                    if (msg.remitente === 'solicitante') {
+                        mustPlaySound = true;
+                    }
+
+                    const isMe = (msg.remitente === 'soporte');
+                    const bubble = document.createElement('div');
+                    bubble.className = `chat-message ${isMe ? 'message-sent' : 'message-received'}`;
+                    bubble.setAttribute('data-msg-id', msg.id);
+
+                    const timeStr = msg.created_at.split(' ')[1].substring(0, 5);
+
+                    bubble.innerHTML = `
+                        <div class="message-meta">${escaparHtml(msg.nombre_remitente)}</div>
+                        <div class="message-text">${escaparHtml(msg.mensaje)}</div>
+                        <div class="message-time">${timeStr}</div>
+                    `;
+
+                    container.appendChild(bubble);
+
+                    const id = parseInt(msg.id);
+                    if (id > lastMessageId) lastMessageId = id;
+                });
+
+                if (mustPlaySound) {
+                    playNotificationSound();
+                }
+
+                scrollToBottom();
+            } else if (forceScroll) {
+                scrollToBottom();
+            }
+        })
+        .catch(err => console.error('Error al consultar mensajes:', err));
+    }
+
+    function escaparHtml(text) {
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    // Polling cada 5 segundos
+    setInterval(() => refrescarMensajes(false), 5000);
 </script>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>
