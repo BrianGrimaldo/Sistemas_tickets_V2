@@ -436,6 +436,17 @@ select.form-control optgroup option {
     border: 1px solid #a7f3d0;
 }
 
+.badge-reabierto {
+    background: #ffedd5;
+    color: #ea580c;
+    border: 1px solid #fed7aa;
+}
+
+.icon-reopened {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
 @keyframes pulse-danger {
     0% {
         box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.3);

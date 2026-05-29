@@ -4,18 +4,21 @@ require_once __DIR__ . '/../models/Usuario.php';
 require_once __DIR__ . '/../models/TicketMensaje.php';
 require_once __DIR__ . '/../services/NotificationService.php';
 require_once __DIR__ . '/../models/Notificacion.php';
+require_once __DIR__ . '/../models/TicketHistorial.php';
 
 class TicketController {
     private $ticketModel;
     private $usuarioModel;
     private $mensajeModel;
     private $notificacionModel;
+    private $historialModel;
 
     public function __construct() {
         $this->ticketModel = new Ticket();
         $this->usuarioModel = new Usuario();
         $this->mensajeModel = new TicketMensaje();
         $this->notificacionModel = new Notificacion();
+        $this->historialModel = new TicketHistorial();
     }
 
     private function checkAuth() {
@@ -140,9 +143,10 @@ class TicketController {
                 } elseif ($estado === 'Resuelto' && empty($descripcion_solucion)) {
                     $error = 'La descripción de la solución es obligatoria para marcar el ticket como Resuelto.';
                 } else {
-                    // 1. Actualizar asignación y estado
+                    // 1. Obtener datos antes del cambio
+                    $oldEstado = $ticket['estado'];
                     $oldTrabajadorId = $ticket['trabajador_id'];
-                    $this->ticketModel->assign($id, $trabajador_id ?: null);
+                    $oldTrabajadorNombre = $ticket['trabajador_nombre'] ?: 'Sin asignar';
                     
                     // 2. Procesar evidencia si fue subida
                     $evidencia_db = $ticket['evidencia'];
@@ -171,21 +175,70 @@ class TicketController {
                     }
                     
                     if ($error === null) {
-                        $oldEstado = $ticket['estado'];
+                        // 3. Actualizar asignación
+                        $this->ticketModel->assign($id, $trabajador_id ?: null);
 
-                        // 3. Actualizar estado y solución
+                        // 4. Actualizar estado y solución
                         if ($this->ticketModel->updateStatusAndSolution($id, $estado, $descripcion_solucion, $evidencia_db)) {
                             $success = 'Ticket actualizado con éxito.';
-                            $ticket = $this->ticketModel->getById($id);
                             
-                            // 4. Si se cambió a Resuelto por primera vez, notificar
-                            if ($estado === 'Resuelto' && $oldEstado !== 'Resuelto') {
+                            // Obtener el ticket actualizado para comparar y notificar
+                            $ticket = $this->ticketModel->getById($id);
+                            $newEstado = $ticket['estado'];
+                            $newTrabajadorId = $ticket['trabajador_id'];
+                            $newTrabajadorNombre = $ticket['trabajador_nombre'] ?: 'Sin asignar';
+
+                            // Registrar historial de asignación si cambió
+                            if ($newTrabajadorId != $oldTrabajadorId) {
+                                $this->historialModel->registrar(
+                                    $id,
+                                    $_SESSION['user']['id'],
+                                    'asignacion',
+                                    'trabajador_id',
+                                    $oldTrabajadorNombre,
+                                    $newTrabajadorNombre,
+                                    "Asignación del ticket cambiada de \"$oldTrabajadorNombre\" a \"$newTrabajadorNombre\"."
+                                );
+                            }
+
+                            // Registrar historial de estado si cambió
+                            if ($newEstado !== $oldEstado) {
+                                $this->historialModel->registrar(
+                                    $id,
+                                    $_SESSION['user']['id'],
+                                    'cambio_estado',
+                                    'estado',
+                                    $oldEstado,
+                                    $newEstado,
+                                    "Estado del ticket actualizado de \"$oldEstado\" a \"$newEstado\"."
+                                );
+                            }
+
+                            // Registrar historial de solución si se resolvió
+                            if ($newEstado === 'Resuelto' && ($ticket['descripcion_solucion'] ?? '') !== ($descripcion_solucion ?? '')) {
+                                $this->historialModel->registrar(
+                                    $id,
+                                    $_SESSION['user']['id'],
+                                    'solucion',
+                                    'descripcion_solucion',
+                                    $ticket['descripcion_solucion'],
+                                    $descripcion_solucion,
+                                    "Se registró la solución al ticket: \"$descripcion_solucion\"."
+                                );
+                            }
+
+                            // 5. Si se cambió a Resuelto por primera vez, notificar
+                            if ($newEstado === 'Resuelto' && $oldEstado !== 'Resuelto') {
                                 NotificationService::notifyTicketResolved($ticket);
                                 $success .= ' Se notificó la resolución al solicitante por correo y WhatsApp.';
                             }
-                            
-                            // 5. Si se asignó un trabajador nuevo (y no está resuelto, o de igual forma), notificar
-                            elseif (!empty($trabajador_id) && $trabajador_id != $oldTrabajadorId) {
+                            // 6. Si se reabrió, notificar
+                            elseif ($newEstado === 'Reabierto' && $oldEstado !== 'Reabierto') {
+                                NotificationService::notifyTicketReopened($ticket);
+                                $success .= ' Se notificó la reapertura al solicitante por correo y WhatsApp.';
+                            }
+                            // 7. Si se asignó un trabajador nuevo (y no está resuelto ni reabierto), notificar
+                            elseif (!empty($trabajador_id) && $trabajador_id != $oldTrabajadorId && $newEstado !== 'Resuelto' && $newEstado !== 'Reabierto') {
                                 $trabajador = $this->usuarioModel->getById($trabajador_id);
                                 if ($trabajador) {
                                     NotificationService::notifyTicketAssigned($ticket, $trabajador);
@@ -199,6 +252,9 @@ class TicketController {
                 }
             }
         }
+
+        // Cargar historial de cambios para mostrar en la vista
+        $historial = $this->historialModel->getByTicketId($id);
 
         // Load messages for the ticket and mark customer messages as read
         $chatMensajes = $this->mensajeModel->getMensajesPorTicket($id);

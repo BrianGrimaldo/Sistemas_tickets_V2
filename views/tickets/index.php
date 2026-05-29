@@ -44,6 +44,13 @@
         </div>
         <div class="summary-icon" style="background: var(--gold-light); color: var(--gold);">🛠️</div>
     </div>
+    <div class="summary-card" style="border-bottom: 3px solid #ea580c;">
+        <div class="summary-info">
+            <h3>Reabiertos</h3>
+            <p><?= $counts['reabiertos'] ?? 0 ?></p>
+        </div>
+        <div class="summary-icon icon-reopened">🔓</div>
+    </div>
     <div class="summary-card">
         <div class="summary-info">
             <h3>Resueltos</h3>
@@ -76,6 +83,7 @@
                     <option value="Abierto" <?= ($_GET['estado'] ?? '') === 'Abierto' ? 'selected' : '' ?>>Abierto</option>
                     <option value="En proceso" <?= ($_GET['estado'] ?? '') === 'En proceso' ? 'selected' : '' ?>>En proceso</option>
                     <option value="Soporte Físico" <?= ($_GET['estado'] ?? '') === 'Soporte Físico' ? 'selected' : '' ?>>Soporte Físico</option>
+                    <option value="Reabierto" <?= ($_GET['estado'] ?? '') === 'Reabierto' ? 'selected' : '' ?>>Reabierto</option>
                     <option value="Resuelto" <?= ($_GET['estado'] ?? '') === 'Resuelto' ? 'selected' : '' ?>>Resuelto</option>
                 </select>
             </div>
@@ -188,6 +196,7 @@
                                     case 'En proceso': $badgeClass = 'proceso'; break;
                                     case 'Soporte Físico': $badgeClass = 'fisico'; break;
                                     case 'Resuelto': $badgeClass = 'resuelto'; break;
+                                    case 'Reabierto': $badgeClass = 'reabierto'; break;
                                     default: $badgeClass = 'secondary';
                                 }
                                 ?>

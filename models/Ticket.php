@@ -259,6 +259,11 @@ class Ticket {
     }
 
     public function updateStatusAndSolution($id, $estado, $descripcion_solucion, $evidencia = null) {
+        if ($estado === 'Reabierto') {
+            $descripcion_solucion = '';
+            $evidencia = null;
+        }
+
         $query = "UPDATE tickets SET estado = :estado, descripcion_solucion = :descripcion_solucion";
         $params = [
             'estado' => $estado,
@@ -266,7 +271,9 @@ class Ticket {
             'id' => $id
         ];
 
-        if ($evidencia !== null) {
+        if ($estado === 'Reabierto') {
+            $query .= ", evidencia = NULL";
+        } elseif ($evidencia !== null) {
             $query .= ", evidencia = :evidencia";
             $params['evidencia'] = $evidencia;
         }
@@ -291,7 +298,8 @@ class Ticket {
                 SUM(CASE WHEN estado = 'Abierto' THEN 1 ELSE 0 END) as abiertos,
                 SUM(CASE WHEN estado = 'En proceso' THEN 1 ELSE 0 END) as en_proceso,
                 SUM(CASE WHEN estado = 'Soporte Físico' THEN 1 ELSE 0 END) as soporte_fisico,
-                SUM(CASE WHEN estado = 'Resuelto' THEN 1 ELSE 0 END) as resueltos
+                SUM(CASE WHEN estado = 'Resuelto' THEN 1 ELSE 0 END) as resueltos,
+                SUM(CASE WHEN estado = 'Reabierto' THEN 1 ELSE 0 END) as reabiertos
             FROM tickets
         ");
         $res = $stmt->fetch();
@@ -300,7 +308,8 @@ class Ticket {
             'abiertos' => (int)($res['abiertos'] ?? 0),
             'en_proceso' => (int)($res['en_proceso'] ?? 0),
             'soporte_fisico' => (int)($res['soporte_fisico'] ?? 0),
-            'resueltos' => (int)($res['resueltos'] ?? 0)
+            'resueltos' => (int)($res['resueltos'] ?? 0),
+            'reabiertos' => (int)($res['reabiertos'] ?? 0)
         ];
     }
 

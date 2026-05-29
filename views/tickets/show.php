@@ -25,6 +25,7 @@
                 case 'En proceso': $badgeClass = 'proceso'; break;
                 case 'Soporte Físico': $badgeClass = 'fisico'; break;
                 case 'Resuelto': $badgeClass = 'resuelto'; break;
+                case 'Reabierto': $badgeClass = 'reabierto'; break;
                 default: $badgeClass = 'secondary';
             }
             ?>
@@ -137,6 +138,67 @@
                 <?php endif; ?>
             <?php endif; ?>
         </div>
+
+        <div class="card">
+            <h2>Historial de Cambios</h2>
+            <?php if (empty($historial)): ?>
+                <div style="text-align: center; padding: 1.5rem 0; color: var(--text-secondary);">
+                    <p style="font-size: 0.95rem; margin-bottom: 0.25rem;">Sin historial registrado</p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Los cambios de asignación y estado aparecerán aquí.</p>
+                </div>
+            <?php else: ?>
+                <div class="timeline" style="position: relative; padding-left: 28px; margin-top: 1rem;">
+                    <!-- Linea vertical -->
+                    <div style="position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: #e2e8f0;"></div>
+                    
+                    <?php foreach ($historial as $h): 
+                        $icon = '🔄';
+                        $color = '#64748b';
+                        $bgColor = '#f1f5f9';
+                        if ($h['accion'] === 'cambio_estado') {
+                            $icon = '📋';
+                            $color = '#2563eb';
+                            $bgColor = '#eff6ff';
+                            if ($h['valor_nuevo'] === 'Resuelto') {
+                                $icon = '✅';
+                                $color = '#16a34a';
+                                $bgColor = '#f0fdf4';
+                            } elseif ($h['valor_nuevo'] === 'Reabierto') {
+                                $icon = '🔓';
+                                $color = '#ea580c';
+                                $bgColor = '#fff7ed';
+                            }
+                        } elseif ($h['accion'] === 'solucion') {
+                            $icon = '💡';
+                            $color = '#0d9668';
+                            $bgColor = '#ecfdf5';
+                        }
+                    ?>
+                        <div style="position: relative; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.2rem;">
+                            <!-- Circulo/Icono -->
+                            <div style="position: absolute; left: -31px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: <?= $bgColor ?>; border: 2px solid <?= $color ?>; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; z-index: 2;">
+                                <?= $icon ?>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
+                                <strong style="font-size: 0.88rem; color: var(--text-primary);">
+                                    <?= htmlspecialchars($h['descripcion']) ?>
+                                </strong>
+                                <small style="font-size: 0.75rem; color: var(--text-muted); font-family: monospace;">
+                                    <?= htmlspecialchars($h['created_at']) ?>
+                                </small>
+                            </div>
+                            <span style="font-size: 0.78rem; color: var(--text-secondary);">
+                                Realizado por: <strong><?= htmlspecialchars($h['usuario_nombre'] ?? 'Sistema') ?></strong> 
+                                <?php if ($h['usuario_puesto']): ?>
+                                    (<?= htmlspecialchars($h['usuario_puesto']) ?>)
+                                <?php endif; ?>
+                            </span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
     </div>
 
     <!-- Right Column: Control Sidebar -->
@@ -190,10 +252,18 @@
                     <div class="form-group">
                         <label for="estado">Estado</label>
                         <select name="estado" id="estado" class="form-control" required>
-                            <option value="Abierto" <?= $ticket['estado'] === 'Abierto' ? 'selected' : '' ?>>Abierto</option>
-                            <option value="En proceso" <?= $ticket['estado'] === 'En proceso' ? 'selected' : '' ?>>En proceso</option>
-                            <option value="Soporte Físico" <?= $ticket['estado'] === 'Soporte Físico' ? 'selected' : '' ?>>Soporte Físico</option>
-                            <option value="Resuelto" <?= $ticket['estado'] === 'Resuelto' ? 'selected' : '' ?>>Resuelto</option>
+                            <?php if ($ticket['estado'] === 'Resuelto'): ?>
+                                <option value="Resuelto" selected>Resuelto</option>
+                                <option value="Reabierto">Reabrir ticket</option>
+                            <?php else: ?>
+                                <option value="Abierto" <?= $ticket['estado'] === 'Abierto' ? 'selected' : '' ?>>Abierto</option>
+                                <option value="En proceso" <?= $ticket['estado'] === 'En proceso' ? 'selected' : '' ?>>En proceso</option>
+                                <option value="Soporte Físico" <?= $ticket['estado'] === 'Soporte Físico' ? 'selected' : '' ?>>Soporte Físico</option>
+                                <?php if ($ticket['estado'] === 'Reabierto'): ?>
+                                    <option value="Reabierto" selected>Reabierto</option>
+                                <?php endif; ?>
+                                <option value="Resuelto">Resuelto</option>
+                            <?php endif; ?>
                         </select>
                     </div>
                 </div>

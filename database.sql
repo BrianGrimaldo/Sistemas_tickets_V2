@@ -61,3 +61,18 @@ CREATE TABLE IF NOT EXISTS `notificaciones_nuevos_tickets` (
   FOREIGN KEY (`usuario_id`) REFERENCES `usuarios`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`ticket_id`) REFERENCES `tickets`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Tabla de Historial de Cambios de Tickets
+CREATE TABLE IF NOT EXISTS `ticket_historial` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `ticket_id` INT NOT NULL,
+  `usuario_id` INT NULL,
+  `accion` VARCHAR(100) NOT NULL,
+  `campo` VARCHAR(50) NULL,
+  `valor_anterior` TEXT NULL,
+  `valor_nuevo` TEXT NULL,
+  `descripcion` TEXT NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`ticket_id`) REFERENCES `tickets`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`usuario_id`) REFERENCES `usuarios`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

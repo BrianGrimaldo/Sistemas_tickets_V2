@@ -22,6 +22,7 @@
                 if ($ticket['estado'] === 'En proceso') $statusClass = 'badge-proceso';
                 elseif ($ticket['estado'] === 'Soporte Físico') $statusClass = 'badge-fisico';
                 elseif ($ticket['estado'] === 'Resuelto') $statusClass = 'badge-resuelto';
+                elseif ($ticket['estado'] === 'Reabierto') $statusClass = 'badge-reabierto';
                 ?>
                 <span class="badge <?= $statusClass ?>" style="font-size: 0.85rem; padding: 0.35rem 0.8rem;"><?= htmlspecialchars($ticket['estado']) ?></span>
             </div>
@@ -31,17 +32,17 @@
         </div>
         
         <div style="text-align: right; min-width: 200px;">
-            <span style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Técnico Asignado</span>
+            <span style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Atendido por</span>
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; justify-content: flex-end;">
                 <div style="background: var(--accent-bg); color: var(--accent); padding: 0.4rem; border-radius: 50%; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem;">
-                    <?= $ticket['trabajador_nombre'] ? strtoupper(substr($ticket['trabajador_nombre'], 0, 2)) : '?' ?>
+                    🖥️
                 </div>
                 <div style="text-align: left;">
                     <span style="display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-primary);">
-                        <?= $ticket['trabajador_nombre'] ? htmlspecialchars($ticket['trabajador_nombre']) : '<em style="color:var(--text-muted); font-weight:normal;">Sin Asignar aún</em>' ?>
+                        <?= $ticket['trabajador_id'] ? 'Área de Sistemas' : '<em style="color:var(--text-muted); font-weight:normal;">Sin Asignar aún</em>' ?>
                     </span>
-                    <?php if ($ticket['trabajador_puesto']): ?>
-                        <small style="display: block; font-size: 0.75rem; color: var(--text-muted);"><?= htmlspecialchars($ticket['trabajador_puesto']) ?></small>
+                    <?php if ($ticket['trabajador_id']): ?>
+                        <small style="display: block; font-size: 0.75rem; color: var(--text-muted);">Soporte Técnico</small>
                     <?php endif; ?>
                 </div>
             </div>

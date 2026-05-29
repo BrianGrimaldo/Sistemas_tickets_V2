@@ -302,3 +302,19 @@
     "status": "Logged & Simulated Successfully (Direct Client notification)"
 }
 ---
+{
+    "timestamp": "2026-05-29 19:12:34",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "✅ *Einsur Global - Ticket Resuelto* ✅\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-001* ha sido resuelto con éxito.\n\n• *Detalles de Solución:* s\n• *Atendido por:* Área de Sistemas\n\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-05-29 19:12:55",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "⚠️ *Einsur Global - Ticket Reabierto* ⚠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-001* ha sido reabierto por el *Área de Sistemas*.\n\n• *Estado:* Reabierto\n• *Atendido por:* Área de Sistemas\n\nEl equipo de soporte técnico le dará seguimiento prioritario. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---

@@ -6,23 +6,7 @@
         <p style="color: var(--text-secondary); margin-top: 0.25rem;">Completa el formulario para reportar un problema de soporte técnico.</p>
     </div>
 
-    <!-- Estado del Equipo de Soporte -->
-    <?php if (isset($disponibilidadCounts)): ?>
-    <div style="display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap;">
-        <span style="background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
-            <span style="display: inline-block; width: 8px; height: 8px; background-color: var(--success); border-radius: 50%;"></span>
-            Disponibles: <?= $disponibilidadCounts['disponibles'] ?>
-        </span>
-        <span style="background: var(--warning-bg); color: var(--warning); border: 1px solid #fde68a; padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
-            <span style="display: inline-block; width: 8px; height: 8px; background-color: var(--warning); border-radius: 50%;"></span>
-            Trabajando: <?= $disponibilidadCounts['trabajando'] ?>
-        </span>
-        <span style="background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
-            <span style="display: inline-block; width: 8px; height: 8px; background-color: var(--danger); border-radius: 50%;"></span>
-            Fuera de Turno: <?= $disponibilidadCounts['no_disponibles'] ?>
-        </span>
-    </div>
-    <?php endif; ?>
+
 
     <?php if (isset($error) && $error): ?>
         <div class="alert alert-danger">

@@ -155,19 +155,19 @@ class NotificationService {
             $colaHtml = "
             <div style='background-color: #fffbeb; border: 1px solid #fef3c7; border-radius: 6px; padding: 15px; margin: 15px 0;'>
                 <p style='margin: 0; color: #b45309; font-weight: 500;'>
-                    ⚠️ El técnico asignado tiene actualmente <strong>{$ticketsBefore} ticket(s) pendiente(s)</strong> antes de atender tu solicitud. 
-                    Te encuentras en el <strong>Turno #{$turn}</strong> en su cola de espera.
+                    ⚠️ Actualmente hay <strong>{$ticketsBefore} ticket(s) pendiente(s)</strong> en la cola de soporte antes de atender tu solicitud. 
+                    Te encuentras en el <strong>Turno #{$turn}</strong> de espera.
                 </p>
             </div>";
-            $colaWa = "\n\n⚠️ *Nota de Espera:* El técnico tiene {$ticketsBefore} ticket(s) pendiente(s) antes del tuyo (Estás en el *Turno #{$turn}* de su cola).";
+            $colaWa = "\n\n⚠️ *Nota de Espera:* Hay {$ticketsBefore} ticket(s) pendiente(s) en la cola antes del tuyo (Estás en el *Turno #{$turn}* de espera).";
         } else {
             $colaHtml = "
             <div style='background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 15px; margin: 15px 0;'>
                 <p style='margin: 0; color: #15803d; font-weight: 500;'>
-                    ✅ El técnico asignado se encuentra libre y comenzará a atender tu reporte de inmediato.
+                    ✅ El equipo de soporte técnico se encuentra listo y comenzará a atender tu reporte de inmediato.
                 </p>
             </div>";
-            $colaWa = "\n\n✅ El técnico se encuentra libre y comenzará a atender tu reporte de inmediato.";
+            $colaWa = "\n\n✅ El equipo de soporte se encuentra listo y comenzará a atender tu reporte de inmediato.";
         }
         
         $message = "
@@ -190,12 +190,11 @@ class NotificationService {
                 </div>
                 <div class='content'>
                     <p>Hola,</p>
-                    <p>Te informamos que tu ticket de soporte <strong>{$ticket['consecutivo']}</strong> ha sido asignado al área de sistemas.</p>
+                    <p>Te informamos que tu ticket de soporte <strong>{$ticket['consecutivo']}</strong> ha sido asignado para su atención.</p>
                     
                     <div class='card-trabajador'>
-                        <h4 style='margin-top: 0; color: #2b3a8e;'>Técnico Asignado:</h4>
-                        <p style='margin: 5px 0;'><strong>Nombre:</strong> " . htmlspecialchars($trabajador['nombre']) . "</p>
-                        <p style='margin: 5px 0;'><strong>Puesto:</strong> " . htmlspecialchars($trabajador['puesto']) . "</p>
+                        <h4 style='margin-top: 0; color: #2b3a8e; margin-bottom: 5px;'>Soporte Técnico Asignado:</h4>
+                        <p style='margin: 5px 0;'><strong>Área:</strong> Área de Sistemas (TI)</p>
                     </div>
 
                     {$colaHtml}
@@ -217,11 +216,10 @@ class NotificationService {
         // 2. Notificación AUTOMÁTICA de WhatsApp al solicitante
         if (!empty($ticket['telefono_solicitante'])) {
             $waClientMsg = "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\n";
-            $waClientMsg .= "Hola! Te informamos que tu ticket *{$ticket['consecutivo']}* ya está siendo atendido.\n\n";
-            $waClientMsg .= "• *Técnico:* " . htmlspecialchars($trabajador['nombre']) . " (" . htmlspecialchars($trabajador['puesto']) . ")\n";
+            $waClientMsg .= "Hola! Te informamos que tu ticket *{$ticket['consecutivo']}* ya está siendo atendido por el *Área de Sistemas*.\n\n";
             $waClientMsg .= "• *Estado:* " . htmlspecialchars($ticket['estado']) . "";
             $waClientMsg .= $colaWa . "\n\n";
-            $waClientMsg .= "Tu técnico se pondrá en contacto pronto. ¡Gracias!";
+            $waClientMsg .= "El equipo de soporte se pondrá en contacto pronto. ¡Gracias!";
             
             self::sendAutomaticWhatsApp($ticket['telefono_solicitante'], $waClientMsg, $ticket['correo_solicitante']);
         }
@@ -259,7 +257,7 @@ class NotificationService {
                     <div class='card-solucion'>
                         <h4 style='margin-top: 0; color: #15803d;'>Solución Aplicada:</h4>
                         <p style='margin: 5px 0;'>" . nl2br(htmlspecialchars($ticket['descripcion_solucion'] ?? 'Atendido con éxito')) . "</p>
-                        " . (!empty($ticket['trabajador_nombre']) ? "<p style='margin: 10px 0 0 0; font-size: 0.85rem; color: #5a6580;'><strong>Atendido por:</strong> {$ticket['trabajador_nombre']}</p>" : "") . "
+                        <p style='margin: 10px 0 0 0; font-size: 0.85rem; color: #5a6580;'><strong>Atendido por:</strong> Área de Sistemas</p>
                     </div>
                     
                     <p>Cualquier duda o comentario, puedes responder a este correo.</p>
@@ -280,10 +278,68 @@ class NotificationService {
             $waClientMsg = "✅ *Einsur Global - Ticket Resuelto* ✅\n\n";
             $waClientMsg .= "Hola! Te informamos que tu ticket *{$ticket['consecutivo']}* ha sido resuelto con éxito.\n\n";
             $waClientMsg .= "• *Detalles de Solución:* " . ($ticket['descripcion_solucion'] ?? 'Atendido con éxito') . "\n";
-            if (!empty($ticket['trabajador_nombre'])) {
-                $waClientMsg .= "• *Técnico:* {$ticket['trabajador_nombre']}\n";
-            }
+            $waClientMsg .= "• *Atendido por:* Área de Sistemas\n";
             $waClientMsg .= "\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!";
+            
+            self::sendAutomaticWhatsApp($ticket['telefono_solicitante'], $waClientMsg, $ticket['correo_solicitante']);
+        }
+    }
+
+    /**
+     * Envía notificaciones al solicitante/cliente cuando se reabre su ticket.
+     */
+    public static function notifyTicketReopened($ticket) {
+        $to = $ticket['correo_solicitante'];
+        $subject = "Tu Ticket " . $ticket['consecutivo'] . " ha sido Reabierto";
+        
+        $message = "
+        <html>
+        <head>
+            <title>Ticket Reabierto</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #f59e0b; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .card-reapertura { background-color: #fffbeb; border: 1px solid #fef3c7; border-radius: 6px; padding: 15px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>¡Tu ticket ha sido reabierto!</h2>
+                </div>
+                <div class='content'>
+                    <p>Hola,</p>
+                    <p>Te informamos que tu ticket de soporte <strong>{$ticket['consecutivo']}</strong> ha sido reabierto por nuestro equipo de TI para continuar con su atención y dar seguimiento al problema reportado.</p>
+                    
+                    <div class='card-reapertura'>
+                        <h4 style='margin-top: 0; color: #b45309; margin-bottom: 5px;'>Estado de Atención:</h4>
+                        <p style='margin: 5px 0;'><strong>Estado actual:</strong> Reabierto</p>
+                        <p style='margin: 5px 0;'><strong>Atendido por:</strong> Área de Sistemas</p>
+                    </div>
+                    
+                    <p>El equipo de soporte técnico se pondrá en contacto contigo pronto. Puedes responder directamente a este correo para aportar más detalles.</p>
+                </div>
+                <div class='footer'>
+                    &copy; " . date('Y') . " Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        ";
+        
+        // 1. Enviar correo al cliente
+        self::sendEmail($to, $subject, $message);
+        
+        // 2. Notificación AUTOMÁTICA de WhatsApp al solicitante
+        if (!empty($ticket['telefono_solicitante'])) {
+            $waClientMsg = "⚠️ *Einsur Global - Ticket Reabierto* ⚠️\n\n";
+            $waClientMsg .= "Hola! Te informamos que tu ticket *{$ticket['consecutivo']}* ha sido reabierto por el *Área de Sistemas*.\n\n";
+            $waClientMsg .= "• *Estado:* Reabierto\n";
+            $waClientMsg .= "• *Atendido por:* Área de Sistemas\n\n";
+            $waClientMsg .= "El equipo de soporte técnico le dará seguimiento prioritario. ¡Gracias!";
             
             self::sendAutomaticWhatsApp($ticket['telefono_solicitante'], $waClientMsg, $ticket['correo_solicitante']);
         }
@@ -423,41 +479,41 @@ class NotificationService {
             $message .= "• *Estado:* Resuelto\n";
             $message .= "• *Área:* {$ticket['area']}\n";
             $message .= "• *Solicitud:* {$ticket['tipo_solicitud']}\n";
-            if (!empty($ticket['trabajador_nombre'])) {
-                $message .= "• *Técnico:* {$ticket['trabajador_nombre']}\n";
-            }
+            $message .= "• *Atendido por:* Área de Sistemas\n";
             $message .= "• *Solución:* " . ($ticket['descripcion_solucion'] ?? 'Atendido con éxito') . "\n\n";
             $message .= "¡Gracias por tu paciencia!";
         } else {
             $message = "⚠️ *Einsur Global - Soporte Técnico* ⚠️\n\n";
-            $message .= "Hola, tu ticket *{$ticket['consecutivo']}* ya se encuentra registrado:\n\n";
+            if (($ticket['estado'] ?? '') === 'Reabierto') {
+                $message .= "Hola, tu ticket *{$ticket['consecutivo']}* ha sido reabierto por el Área de Sistemas:\n\n";
+            } else {
+                $message .= "Hola, tu ticket *{$ticket['consecutivo']}* ya se encuentra registrado:\n\n";
+            }
             $message .= "• *Estado:* {$ticket['estado']}\n";
             $message .= "• *Área:* {$ticket['area']}\n";
             $message .= "• *Solicitud:* {$ticket['tipo_solicitud']}\n";
             
-            if (!empty($ticket['trabajador_nombre'])) {
-                $message .= "• *Técnico:* {$ticket['trabajador_nombre']}\n";
+            if (!empty($ticket['trabajador_id'])) {
+                $message .= "• *Atendido por:* Área de Sistemas\n";
                 
                 // Cola de espera en base al trabajador asignado
-                if (!empty($ticket['trabajador_id'])) {
-                    require_once __DIR__ . '/../models/Ticket.php';
-                    $ticketModel = new Ticket();
-                    $activeTickets = $ticketModel->getActiveTicketsByWorker($ticket['trabajador_id']);
-                    
-                    $turn = 1;
-                    foreach ($activeTickets as $index => $t) {
-                        if ($t['id'] == $ticket['id']) {
-                            $turn = $index + 1;
-                            break;
-                        }
+                require_once __DIR__ . '/../models/Ticket.php';
+                $ticketModel = new Ticket();
+                $activeTickets = $ticketModel->getActiveTicketsByWorker($ticket['trabajador_id']);
+                
+                $turn = 1;
+                foreach ($activeTickets as $index => $t) {
+                    if ($t['id'] == $ticket['id']) {
+                        $turn = $index + 1;
+                        break;
                     }
-                    $ticketsBefore = $turn - 1;
-                    
-                    if ($ticketsBefore > 0) {
-                        $message .= "• *Cola:* Turno #{$turn} ({$ticketsBefore} pendientes antes)\n";
-                    } else {
-                        $message .= "• *Cola:* Turno #{$turn} (Atendiendo de inmediato)\n";
-                    }
+                }
+                $ticketsBefore = $turn - 1;
+                
+                if ($ticketsBefore > 0) {
+                    $message .= "• *Cola:* Turno #{$turn} ({$ticketsBefore} pendientes antes)\n";
+                } else {
+                    $message .= "• *Cola:* Turno #{$turn} (Atendiendo de inmediato)\n";
                 }
             }
             
