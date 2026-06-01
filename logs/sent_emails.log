@@ -4481,3 +4481,54 @@ Content:
         
 ========================================================================
 
+[2026-06-01 20:24:58] EMAIL SENT TO: cuino.p@gmail.com
+Subject: Tu Ticket EINSUR-2026-IT-007 está siendo atendido
+Headers: PHPMailer SMTP
+Content:
+
+        <html>
+        <head>
+            <title>Ticket en Proceso</title>
+            <style>
+                body { font-family: sans-serif; color: #1e2a4a; line-height: 1.6; }
+                .container { padding: 20px; border: 1px solid #e2e6ed; border-radius: 8px; max-width: 600px; margin: 20px auto; background-color: #ffffff; }
+                .header { background-color: #d4a017; color: #ffffff; padding: 15px; border-radius: 6px 6px 0 0; text-align: center; }
+                .content { padding: 20px; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 20px; border-top: 1px solid #e2e6ed; padding-top: 10px; }
+                .card-trabajador { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 15px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>¡Tu solicitud ya está siendo atendida!</h2>
+                </div>
+                <div class='content'>
+                    <p>Hola,</p>
+                    <p>Te informamos que tu ticket de soporte <strong>EINSUR-2026-IT-007</strong> ha sido asignado para su atención.</p>
+                    
+                    <div class='card-trabajador'>
+                        <h4 style='margin-top: 0; color: #2b3a8e; margin-bottom: 5px;'>Soporte Técnico Asignado:</h4>
+                        <p style='margin: 5px 0;'><strong>Área:</strong> Área de Sistemas (TI)</p>
+                    </div>
+
+                    
+            <div style='background-color: #fffbeb; border: 1px solid #fef3c7; border-radius: 6px; padding: 15px; margin: 15px 0;'>
+                <p style='margin: 0; color: #b45309; font-weight: 500;'>
+                    ⚠️ Actualmente hay <strong>2 ticket(s) pendiente(s)</strong> en la cola de soporte antes de atender tu solicitud. 
+                    Te encuentras en el <strong>Turno #3</strong> de espera.
+                </p>
+            </div>
+                    
+                    <p>El estado del ticket ha cambiado a: <strong>En proceso</strong>.</p>
+                    <p>Se pondrán en contacto contigo pronto al correo <strong>cuino.p@gmail.com</strong> o al número celular provisto: <strong>9211308419</strong>.</p>
+                </div>
+                <div class='footer'>
+                    &copy; 2026 Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        
+========================================================================
+

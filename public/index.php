@@ -6,6 +6,7 @@ session_start();
 require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../controllers/TicketController.php';
 require_once __DIR__ . '/../controllers/UsuarioController.php';
+require_once __DIR__ . '/../controllers/TicketInternoController.php';
 
 // Enrutador básico
 $controllerName = isset($_GET['c']) ? trim($_GET['c']) : 'ticket';

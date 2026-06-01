@@ -47,7 +47,7 @@
                                     <span class="badge badge-urgente" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem; animation: none;">
                                         🔴 Fuera de Turno
                                     </span>
-                                <?php elseif ($t['en_proceso_count'] > 0 || $t['soporte_fisico_count'] > 0): ?>
+                                <?php elseif ($t['en_proceso_count'] > 0 || $t['soporte_fisico_count'] > 0 || ($t['ticket_interno_count'] ?? 0) > 0): ?>
                                     <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
                                         <?php if ($t['en_proceso_count'] > 0): ?>
                                             <span class="badge badge-proceso" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;">
@@ -57,6 +57,11 @@
                                         <?php if ($t['soporte_fisico_count'] > 0): ?>
                                             <span class="badge badge-fisico" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;">
                                                 🛠️ <?= $t['soporte_fisico_count'] ?> Físico
+                                            </span>
+                                        <?php endif; ?>
+                                        <?php if (($t['ticket_interno_count'] ?? 0) > 0): ?>
+                                            <span class="badge badge-interno" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;" title="Ticket Interno: <?= htmlspecialchars($t['ticket_interno_titulo']) ?>">
+                                                🔓 Interno: <?= htmlspecialchars(strlen($t['ticket_interno_titulo']) > 15 ? substr($t['ticket_interno_titulo'], 0, 15) . '...' : $t['ticket_interno_titulo']) ?>
                                             </span>
                                         <?php endif; ?>
                                     </div>

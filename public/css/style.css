@@ -442,6 +442,12 @@ select.form-control optgroup option {
     border: 1px solid #fed7aa;
 }
 
+.badge-interno {
+    background: #f3e8ff;
+    color: #7e22ce;
+    border: 1px solid #e9d5ff;
+}
+
 .icon-reopened {
     background: #fff7ed;
     color: #ea580c;

@@ -33,6 +33,7 @@
                 <?php if (isset($_SESSION['user'])): ?>
                     <li><a href="index.php?c=ticket&a=index" class="<?= ($c === 'ticket' && $a === 'index') ? 'active' : '' ?>">Panel</a></li>
                     <li><a href="index.php?c=ticket&a=create" class="<?= ($c === 'ticket' && $a === 'create') ? 'active' : '' ?>">Registrar Ticket</a></li>
+                    <li><a href="index.php?c=ticketInterno&a=index" class="<?= ($c === 'ticketInterno') ? 'active' : '' ?>">Tickets Internos</a></li>
                     <li><a href="index.php?c=usuario&a=index" class="<?= ($c === 'usuario' && $a === 'index') ? 'active' : '' ?>">Trabajadores</a></li>
                     <li><a href="index.php?c=usuario&a=create" class="<?= ($c === 'usuario' && $a === 'create') ? 'active' : '' ?>">Añadir Trabajador</a></li>
                 <?php else: ?>

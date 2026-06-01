@@ -76,3 +76,16 @@ CREATE TABLE IF NOT EXISTS `ticket_historial` (
   FOREIGN KEY (`ticket_id`) REFERENCES `tickets`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`usuario_id`) REFERENCES `usuarios`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Tabla de Tickets Internos de los Trabajadores
+CREATE TABLE IF NOT EXISTS `tickets_internos` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `consecutivo` VARCHAR(50) UNIQUE NOT NULL,
+  `titulo` VARCHAR(255) NOT NULL,
+  `descripcion` TEXT NOT NULL,
+  `trabajador_id` INT NOT NULL,
+  `estado` VARCHAR(50) NOT NULL DEFAULT 'En proceso',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `resolved_at` TIMESTAMP NULL DEFAULT NULL,
+  FOREIGN KEY (`trabajador_id`) REFERENCES `usuarios`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

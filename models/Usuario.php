@@ -33,7 +33,9 @@ class Usuario {
         $stmt = $this->db->query("
             SELECT u.*, 
                    SUM(CASE WHEN t.estado = 'En proceso' THEN 1 ELSE 0 END) as en_proceso_count,
-                   SUM(CASE WHEN t.estado = 'Soporte Físico' THEN 1 ELSE 0 END) as soporte_fisico_count
+                   SUM(CASE WHEN t.estado = 'Soporte Físico' THEN 1 ELSE 0 END) as soporte_fisico_count,
+                   (SELECT COUNT(*) FROM tickets_internos ti WHERE ti.trabajador_id = u.id AND ti.estado = 'En proceso') as ticket_interno_count,
+                   (SELECT ti.titulo FROM tickets_internos ti WHERE ti.trabajador_id = u.id AND ti.estado = 'En proceso' ORDER BY ti.id DESC LIMIT 1) as ticket_interno_titulo
             FROM usuarios u
             LEFT JOIN tickets t ON u.id = t.trabajador_id
             GROUP BY u.id
