@@ -226,6 +226,72 @@ class NotificationService {
     }
     
     /**
+     * Envía notificaciones al solicitante/cliente cuando llega su turno en la cola.
+     */
+    public static function notifyTicketTurnArrived($ticket) {
+        $to = $ticket['correo_solicitante'];
+        $subject = "¡Tu turno ha llegado! Estamos trabajando en tu Ticket " . $ticket['consecutivo'];
+
+        $message = "
+        <html>
+        <head>
+            <title>Turno de Atención Confirmado</title>
+            <style>
+                body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e2a4a; line-height: 1.6; background-color: #f4f6fc; margin: 0; padding: 0; }
+                .container { padding: 30px; border: 1px solid #e2e6ed; border-radius: 12px; max-width: 600px; margin: 40px auto; background-color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+                .header { background-color: #1e3a8a; color: #ffffff; padding: 25px; border-radius: 10px 10px 0 0; text-align: center; }
+                .header h2 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: 0.5px; }
+                .content { padding: 25px; }
+                .status-badge { display: inline-block; background-color: #dbeafe; color: #1e40af; padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 0.85rem; margin-top: 10px; }
+                .details-box { background-color: #f8fafc; border-left: 4px solid #1e3a8a; border-radius: 0 8px 8px 0; padding: 15px; margin: 20px 0; }
+                .details-box p { margin: 5px 0; font-size: 0.95rem; }
+                .footer { font-size: 0.8rem; color: #8c95a8; text-align: center; margin-top: 30px; border-top: 1px solid #e2e6ed; padding-top: 15px; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>¡Tu turno ha llegado!</h2>
+                </div>
+                <div class='content'>
+                    <p>Hola <strong>" . htmlspecialchars($ticket['nombre_solicitante'] ?? 'Usuario') . "</strong>,</p>
+                    <p>Te informamos que los tickets pendientes delante de tu solicitud han sido completados. Tu ticket está ahora en el <strong>primer turno de atención</strong>.</p>
+                    
+                    <p>Nuestro equipo de soporte técnico de <strong>Einsur Global</strong> ya se encuentra trabajando activamente en tu caso:</p>
+                    
+                    <div class='details-box'>
+                        <p><strong>Consecutivo:</strong> <span style='font-family: monospace; font-weight: bold; color: #1e3a8a;'>{$ticket['consecutivo']}</span></p>
+                        <p><strong>Tipo de Solicitud:</strong> " . htmlspecialchars($ticket['tipo_solicitud']) . "</p>
+                        <p><strong>Área:</strong> " . htmlspecialchars($ticket['area']) . "</p>
+                        <p><strong>Estado Actual:</strong> <span class='status-badge'>{$ticket['estado']}</span></p>
+                    </div>
+
+                    <p>Nos pondremos en contacto contigo a la brevedad si requerimos información adicional. Agradecemos enormemente tu paciencia.</p>
+                </div>
+                <div class='footer'>
+                    &copy; " . date('Y') . " Einsur Global. Todos los derechos reservados.
+                </div>
+            </div>
+        </body>
+        </html>
+        ";
+
+        // 1. Enviar correo al cliente
+        self::sendEmail($to, $subject, $message);
+
+        // 2. Notificación AUTOMÁTICA de WhatsApp al solicitante
+        if (!empty($ticket['telefono_solicitante'])) {
+            $waClientMsg = "🛠️ *Einsur Global - Turno de Atención* 🛠️\n\n";
+            $waClientMsg .= "¡Hola, *" . ($ticket['nombre_solicitante'] ?? 'Usuario') . "*! Te informamos que tu turno ha llegado y nuestro equipo ya se encuentra trabajando activamente en tu ticket *{$ticket['consecutivo']}*.\n\n";
+            $waClientMsg .= "• *Solicitud:* " . htmlspecialchars($ticket['tipo_solicitud']) . "\n";
+            $waClientMsg .= "• *Estado:* " . htmlspecialchars($ticket['estado']) . "\n\n";
+            $waClientMsg .= "Nos pondremos en contacto contigo pronto. ¡Gracias por tu paciencia!";
+
+            self::sendAutomaticWhatsApp($ticket['telefono_solicitante'], $waClientMsg, $ticket['correo_solicitante']);
+        }
+    }
+
+    /**
      * Envía notificaciones al solicitante/cliente cuando se resuelve su ticket.
      */
     public static function notifyTicketResolved($ticket) {

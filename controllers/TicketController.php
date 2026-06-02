@@ -148,6 +148,15 @@ class TicketController {
                     $oldTrabajadorId = $ticket['trabajador_id'];
                     $oldTrabajadorNombre = $ticket['trabajador_nombre'] ?: 'Sin asignar';
                     
+                    // CAPTURAR QUEUES ANTES DEL CAMBIO
+                    $oldQueues = [];
+                    if (!empty($oldTrabajadorId)) {
+                        $oldQueues[$oldTrabajadorId] = $this->ticketModel->getActiveTicketsByWorker($oldTrabajadorId);
+                    }
+                    if (!empty($trabajador_id) && $trabajador_id != $oldTrabajadorId) {
+                        $oldQueues[$trabajador_id] = $this->ticketModel->getActiveTicketsByWorker($trabajador_id);
+                    }
+                    
                     // 2. Procesar evidencia si fue subida
                     $evidencia_db = $ticket['evidencia'];
                     if (isset($_FILES['evidencia']) && $_FILES['evidencia']['error'] === UPLOAD_ERR_OK) {
@@ -243,6 +252,30 @@ class TicketController {
                                 if ($trabajador) {
                                     NotificationService::notifyTicketAssigned($ticket, $trabajador);
                                     $success .= ' Se notificó la asignación al solicitante por correo y WhatsApp.';
+                                }
+                            }
+
+                            // DETECTAR DESPLAZAMIENTO DE COLA (QUEUE SHIFT) Y NOTIFICAR AL NUEVO TURNO #1
+                            foreach ($oldQueues as $workerId => $oldQueue) {
+                                if (empty($workerId)) continue;
+                                $newQueue = $this->ticketModel->getActiveTicketsByWorker($workerId);
+                                
+                                if (!empty($newQueue)) {
+                                    $nextTicket = $newQueue[0];
+                                    
+                                    // Verificar si este ticket estaba en la cola vieja en una posición > 0 (Turno 2 o posterior)
+                                    $foundInOldQueueAtIndexGreaterThanZero = false;
+                                    foreach ($oldQueue as $index => $t) {
+                                        if ($index > 0 && $t['id'] == $nextTicket['id']) {
+                                            $foundInOldQueueAtIndexGreaterThanZero = true;
+                                            break;
+                                        }
+                                    }
+                                    
+                                    if ($foundInOldQueueAtIndexGreaterThanZero) {
+                                        // ¡Su turno ha llegado! Notificar de inmediato
+                                        NotificationService::notifyTicketTurnArrived($nextTicket);
+                                    }
                                 }
                             }
                         } else {
