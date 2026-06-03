@@ -333,6 +333,10 @@ class TicketController {
         require_once __DIR__ . '/../views/tickets/consultar_detalle.php';
     }
 
+    public function tutorial() {
+        require_once __DIR__ . '/../views/tickets/tutorial.php';
+    }
+
     public function ajaxEnviarMensaje() {
         header('Content-Type: application/json');
         

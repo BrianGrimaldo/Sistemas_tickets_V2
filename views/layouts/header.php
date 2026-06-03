@@ -37,8 +37,9 @@
                     <li><a href="index.php?c=usuario&a=index" class="<?= ($c === 'usuario' && $a === 'index') ? 'active' : '' ?>">Trabajadores</a></li>
                     <li><a href="index.php?c=usuario&a=create" class="<?= ($c === 'usuario' && $a === 'create') ? 'active' : '' ?>">Añadir Trabajador</a></li>
                 <?php else: ?>
-                    <li><a href="index.php?c=ticket&a=create" class="<?= ($c === 'ticket' && $a === 'create') ? 'active' : '' ?>">Reportar Ticket</a></li>
+                    <li><a href="index.php?c=ticket&a=create" class="<?= ($c === 'ticket' && $a === 'create') ? 'active' : '' ?>">Crear Ticket</a></li>
                     <li><a href="index.php?c=ticket&a=consultar" class="<?= ($c === 'ticket' && $a === 'consultar') ? 'active' : '' ?>">Consultar Ticket</a></li>
+                    <li><a href="index.php?c=ticket&a=tutorial" class="<?= ($c === 'ticket' && $a === 'tutorial') ? 'active' : '' ?>">Guía de Uso</a></li>
                     <li><a href="index.php?c=auth&a=login" class="<?= ($c === 'auth') ? 'active' : '' ?>">Iniciar Sesión</a></li>
                 <?php endif; ?>
             </ul>
