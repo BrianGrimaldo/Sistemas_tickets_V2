@@ -81,7 +81,9 @@
                     <div style="background: rgba(0,0,0,0.02); padding: 1rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.04); font-size: 0.95rem; line-height: 1.5; color: var(--text-primary); white-space: pre-line;">
                         <?= htmlspecialchars($ticket['descripcion_soporte']) ?>
                     </div>
-                            <?php if ($ticket['evidencia']): ?>
+                </div>
+
+                <?php if ($ticket['evidencia']): ?>
                     <div>
                         <span style="display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 0.4rem;">Evidencias Adjuntas</span>
                         <?php 
