@@ -18,6 +18,7 @@ class TicketMensaje {
                       `remitente` ENUM('solicitante', 'soporte') NOT NULL,
                       `nombre_remitente` VARCHAR(100) NOT NULL,
                       `mensaje` TEXT NOT NULL,
+                      `archivo` VARCHAR(255) NULL,
                       `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                       `leido` TINYINT DEFAULT 0,
                       FOREIGN KEY (`ticket_id`) REFERENCES `tickets`(`id`) ON DELETE CASCADE
@@ -27,18 +28,29 @@ class TicketMensaje {
         } catch (PDOException $e) {
             // Silently ignore or handle
         }
+
+        // Auto-migration to add archivo if it doesn't exist
+        try {
+            $stmt = $this->db->query("SHOW COLUMNS FROM ticket_mensajes LIKE 'archivo'");
+            if (!$stmt->fetch()) {
+                $this->db->exec("ALTER TABLE ticket_mensajes ADD COLUMN archivo VARCHAR(255) NULL AFTER mensaje");
+            }
+        } catch (Exception $e) {
+            // Silence if already exists or fails silently
+        }
     }
 
-    public function create($ticketId, $remitente, $nombreRemitente, $mensaje) {
+    public function create($ticketId, $remitente, $nombreRemitente, $mensaje, $archivo = null) {
         $stmt = $this->db->prepare("
-            INSERT INTO ticket_mensajes (ticket_id, remitente, nombre_remitente, mensaje) 
-            VALUES (:ticket_id, :remitente, :nombre_remitente, :mensaje)
+            INSERT INTO ticket_mensajes (ticket_id, remitente, nombre_remitente, mensaje, archivo) 
+            VALUES (:ticket_id, :remitente, :nombre_remitente, :mensaje, :archivo)
         ");
         return $stmt->execute([
             'ticket_id' => $ticketId,
             'remitente' => $remitente,
             'nombre_remitente' => $nombreRemitente,
-            'mensaje' => $mensaje
+            'mensaje' => $mensaje,
+            'archivo' => $archivo
         ]);
     }
 

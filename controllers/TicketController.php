@@ -65,20 +65,25 @@ class TicketController {
             } elseif (!filter_var($correo_solicitante, FILTER_VALIDATE_EMAIL)) {
                 $error = 'Por favor ingresa un correo electrónico válido.';
             } else {
-                $ticketId = $this->ticketModel->create($nombre_solicitante, $empresa, $correo_solicitante, $telefono_solicitante, $area, $descripcion_soporte, $tipo_solicitud);
-                if ($ticketId) {
-                    $newTicket = $this->ticketModel->getById($ticketId);
-                    NotificationService::notifyTicketCreated($newTicket);
-                    
-                    // Notificar a todos los trabajadores en el panel
-                    $this->notificacionModel->crearNotificacionNuevoTicket($ticketId);
-                    
-                    // Put the new ticket info into session so the confirmation view can access it for the WhatsApp notification button
-                    $_SESSION['last_created_ticket'] = $newTicket;
-                    
-                    $success = 'El ticket ' . htmlspecialchars($newTicket['consecutivo']) . ' se ha registrado con éxito. Se han enviado las notificaciones de alerta a soporte.';
-                } else {
-                    $error = 'No se pudo crear el ticket. Intenta de nuevo.';
+                // Procesar evidencia si fue subida (múltiple)
+                $evidencia_db = $this->processMultipleUploads('evidencia', $error);
+
+                if ($error === null) {
+                    $ticketId = $this->ticketModel->create($nombre_solicitante, $empresa, $correo_solicitante, $telefono_solicitante, $area, $descripcion_soporte, $tipo_solicitud, $evidencia_db);
+                    if ($ticketId) {
+                        $newTicket = $this->ticketModel->getById($ticketId);
+                        NotificationService::notifyTicketCreated($newTicket);
+                        
+                        // Notificar a todos los trabajadores en el panel
+                        $this->notificacionModel->crearNotificacionNuevoTicket($ticketId);
+                        
+                        // Put the new ticket info into session so the confirmation view can access it for the WhatsApp notification button
+                        $_SESSION['last_created_ticket'] = $newTicket;
+                        
+                        $success = 'El ticket ' . htmlspecialchars($newTicket['consecutivo']) . ' se ha registrado con éxito. Se han enviado las notificaciones de alerta a soporte.';
+                    } else {
+                        $error = 'No se pudo crear el ticket. Intenta de nuevo.';
+                    }
                 }
             }
         }
@@ -157,30 +162,11 @@ class TicketController {
                         $oldQueues[$trabajador_id] = $this->ticketModel->getActiveTicketsByWorker($trabajador_id);
                     }
                     
-                    // 2. Procesar evidencia si fue subida
-                    $evidencia_db = $ticket['evidencia'];
-                    if (isset($_FILES['evidencia']) && $_FILES['evidencia']['error'] === UPLOAD_ERR_OK) {
-                        $fileTmpPath = $_FILES['evidencia']['tmp_name'];
-                        $fileName = $_FILES['evidencia']['name'];
-                        $fileNameCmps = explode(".", $fileName);
-                        $fileExtension = strtolower(end($fileNameCmps));
-                        $newFileName = time() . '_' . preg_replace('/[^a-zA-Z0-9_.-]/', '', $fileName);
-                        
-                        $allowedExtensions = ['jpg', 'jpeg', 'png', 'pdf', 'docx'];
-                        if (in_array($fileExtension, $allowedExtensions)) {
-                            $uploadFileDir = __DIR__ . '/../public/uploads/';
-                            if (!is_dir($uploadFileDir)) {
-                                mkdir($uploadFileDir, 0755, true);
-                            }
-                            $dest_path = $uploadFileDir . $newFileName;
-                            if (move_uploaded_file($fileTmpPath, $dest_path)) {
-                                $evidencia_db = 'uploads/' . $newFileName;
-                            } else {
-                                $error = 'Hubo un error al mover el archivo de evidencia.';
-                            }
-                        } else {
-                            $error = 'Formato de archivo no admitido (JPG, JPEG, PNG, PDF, DOCX).';
-                        }
+                    // 2. Procesar evidencia de solución si fue subida (múltiple)
+                    $nuevas_evidencias = $this->processMultipleUploads('evidencia', $error);
+                    $evidencia_solucion_db = $ticket['evidencia_solucion'] ?? null;
+                    if ($error === null && $nuevas_evidencias !== null) {
+                        $evidencia_solucion_db = $nuevas_evidencias;
                     }
                     
                     if ($error === null) {
@@ -188,7 +174,7 @@ class TicketController {
                         $this->ticketModel->assign($id, $trabajador_id ?: null);
 
                         // 4. Actualizar estado y solución
-                        if ($this->ticketModel->updateStatusAndSolution($id, $estado, $descripcion_solucion, $evidencia_db)) {
+                        if ($this->ticketModel->updateStatusAndSolution($id, $estado, $descripcion_solucion, $evidencia_solucion_db)) {
                             $success = 'Ticket actualizado con éxito.';
                             
                             // Obtener el ticket actualizado para comparar y notificar
@@ -342,8 +328,9 @@ class TicketController {
         
         $ticketId = $_POST['ticket_id'] ?? null;
         $mensaje = trim($_POST['mensaje'] ?? '');
+        $archivo_subido = isset($_FILES['archivo']) && $_FILES['archivo']['error'] === UPLOAD_ERR_OK;
         
-        if (!$ticketId || empty($mensaje)) {
+        if (!$ticketId || (empty($mensaje) && !$archivo_subido)) {
             echo json_encode(['success' => false, 'error' => 'Datos insuficientes.']);
             exit;
         }
@@ -362,7 +349,34 @@ class TicketController {
             $nombreRemitente = $ticket['nombre_solicitante'];
         }
 
-        $inserted = $this->mensajeModel->create($ticketId, $remitente, $nombreRemitente, $mensaje);
+        $archivo_db = null;
+        if ($archivo_subido) {
+            $fileTmpPath = $_FILES['archivo']['tmp_name'];
+            $fileName = $_FILES['archivo']['name'];
+            $fileNameCmps = explode(".", $fileName);
+            $fileExtension = strtolower(end($fileNameCmps));
+            $newFileName = time() . '_chat_' . preg_replace('/[^a-zA-Z0-9_.-]/', '', $fileName);
+            
+            $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'txt', 'zip'];
+            if (in_array($fileExtension, $allowedExtensions)) {
+                $uploadFileDir = __DIR__ . '/../public/uploads/';
+                if (!is_dir($uploadFileDir)) {
+                    mkdir($uploadFileDir, 0755, true);
+                }
+                $dest_path = $uploadFileDir . $newFileName;
+                if (move_uploaded_file($fileTmpPath, $dest_path)) {
+                    $archivo_db = 'uploads/' . $newFileName;
+                } else {
+                    echo json_encode(['success' => false, 'error' => 'Error al mover el archivo adjunto.']);
+                    exit;
+                }
+            } else {
+                echo json_encode(['success' => false, 'error' => 'Formato de archivo no admitido (JPG, JPEG, PNG, GIF, PDF, DOC, DOCX, XLS, XLSX, TXT, ZIP).']);
+                exit;
+            }
+        }
+
+        $inserted = $this->mensajeModel->create($ticketId, $remitente, $nombreRemitente, $mensaje, $archivo_db);
         if ($inserted) {
             echo json_encode(['success' => true]);
         } else {
@@ -434,5 +448,88 @@ class TicketController {
             'items' => $combinedItems
         ]);
         exit;
+    }
+
+    private function processMultipleUploads($inputName, &$error) {
+        if (!isset($_FILES[$inputName])) {
+            return null;
+        }
+
+        $files = $_FILES[$inputName];
+        $uploadedPaths = [];
+
+        // Check if it's multiple (meaning 'name' is an array)
+        if (is_array($files['name'])) {
+            $fileCount = count($files['name']);
+            for ($i = 0; $i < $fileCount; $i++) {
+                if ($files['error'][$i] === UPLOAD_ERR_NO_FILE) {
+                    continue;
+                }
+                if ($files['error'][$i] !== UPLOAD_ERR_OK) {
+                    $error = 'Hubo un error al subir uno de los archivos.';
+                    return null;
+                }
+
+                $fileTmpPath = $files['tmp_name'][$i];
+                $fileName = $files['name'][$i];
+                $fileNameCmps = explode(".", $fileName);
+                $fileExtension = strtolower(end($fileNameCmps));
+                $newFileName = time() . '_' . $i . '_' . preg_replace('/[^a-zA-Z0-9_.-]/', '', $fileName);
+                
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'docx', 'doc', 'xls', 'xlsx', 'txt', 'zip'];
+                if (in_array($fileExtension, $allowedExtensions)) {
+                    $uploadFileDir = __DIR__ . '/../public/uploads/';
+                    if (!is_dir($uploadFileDir)) {
+                        mkdir($uploadFileDir, 0755, true);
+                    }
+                    $dest_path = $uploadFileDir . $newFileName;
+                    if (move_uploaded_file($fileTmpPath, $dest_path)) {
+                        $uploadedPaths[] = 'uploads/' . $newFileName;
+                    } else {
+                        $error = 'Hubo un error al mover uno de los archivos de evidencia.';
+                        return null;
+                    }
+                } else {
+                    $error = 'Formato de archivo no admitido (Formatos permitidos: JPG, JPEG, PNG, GIF, PDF, DOCX, DOC, XLS, XLSX, TXT, ZIP).';
+                    return null;
+                }
+            }
+        } else {
+            // Single file upload fallback
+            if ($files['error'] === UPLOAD_ERR_OK) {
+                $fileTmpPath = $files['tmp_name'];
+                $fileName = $files['name'];
+                $fileNameCmps = explode(".", $fileName);
+                $fileExtension = strtolower(end($fileNameCmps));
+                $newFileName = time() . '_' . preg_replace('/[^a-zA-Z0-9_.-]/', '', $fileName);
+                
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'docx', 'doc', 'xls', 'xlsx', 'txt', 'zip'];
+                if (in_array($fileExtension, $allowedExtensions)) {
+                    $uploadFileDir = __DIR__ . '/../public/uploads/';
+                    if (!is_dir($uploadFileDir)) {
+                        mkdir($uploadFileDir, 0755, true);
+                    }
+                    $dest_path = $uploadFileDir . $newFileName;
+                    if (move_uploaded_file($fileTmpPath, $dest_path)) {
+                        $uploadedPaths[] = 'uploads/' . $newFileName;
+                    } else {
+                        $error = 'Hubo un error al mover el archivo de evidencia.';
+                        return null;
+                    }
+                } else {
+                    $error = 'Formato de archivo no admitido.';
+                    return null;
+                }
+            } elseif ($files['error'] !== UPLOAD_ERR_NO_FILE) {
+                $error = 'Hubo un error al subir el archivo.';
+                return null;
+            }
+        }
+
+        if (empty($uploadedPaths)) {
+            return null;
+        }
+
+        return json_encode($uploadedPaths, JSON_UNESCAPED_SLASHES);
     }
 }

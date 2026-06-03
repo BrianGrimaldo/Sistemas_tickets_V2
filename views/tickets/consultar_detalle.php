@@ -81,17 +81,49 @@
                     <div style="background: rgba(0,0,0,0.02); padding: 1rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.04); font-size: 0.95rem; line-height: 1.5; color: var(--text-primary); white-space: pre-line;">
                         <?= htmlspecialchars($ticket['descripcion_soporte']) ?>
                     </div>
-                </div>
-
-                <?php if ($ticket['evidencia']): ?>
+                            <?php if ($ticket['evidencia']): ?>
                     <div>
-                        <span style="display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 0.4rem;">Evidencia Adjunta</span>
-                        <a href="uploads/<?= htmlspecialchars($ticket['evidencia']) ?>" target="_blank" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; padding: 0.4rem 0.8rem;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
-                            </svg>
-                            Ver Archivo Adjunto
-                        </a>
+                        <span style="display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 0.4rem;">Evidencias Adjuntas</span>
+                        <?php 
+                        $evidencias = [];
+                        $decoded = json_decode($ticket['evidencia'], true);
+                        if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                            $evidencias = $decoded;
+                        } else {
+                            $evidencias = [$ticket['evidencia']];
+                        }
+                        ?>
+                        <div class="evidence-gallery" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem;">
+                            <?php foreach ($evidencias as $filePath): 
+                                $ext = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
+                                $isImage = in_array($ext, ['jpg', 'jpeg', 'png', 'gif']);
+                                $fileName = basename($filePath);
+                                $cleanName = preg_replace('/^\d+_\d*_?/', '', $fileName);
+                            ?>
+                                <div class="evidence-item" style="width: 140px; display: flex; flex-direction: column; gap: 0.3rem;">
+                                    <?php if ($isImage): ?>
+                                        <div class="evidence-preview" style="width: 140px; height: 100px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); background: #f9f9f9; display: flex; align-items: center; justify-content: center;">
+                                            <a href="<?= htmlspecialchars($filePath) ?>" target="_blank">
+                                                <img src="<?= htmlspecialchars($filePath) ?>" alt="<?= htmlspecialchars($cleanName) ?>" style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer;">
+                                            </a>
+                                        </div>
+                                    <?php else: ?>
+                                        <a href="<?= htmlspecialchars($filePath) ?>" target="_blank" style="width: 140px; height: 100px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); background: #f5f5f5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: inherit;">
+                                            <span style="font-size: 2rem;">📄</span>
+                                            <span style="font-size: 0.65rem; font-weight: 500; text-align: center; display: block; width: 100%; padding: 0 0.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                                <?= htmlspecialchars($cleanName) ?>
+                                            </span>
+                                        </a>
+                                    <?php endif; ?>
+                                    <a href="<?= htmlspecialchars($filePath) ?>" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 600; text-decoration: underline; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="Ver <?= htmlspecialchars($cleanName) ?>">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                                        </svg>
+                                        Ver archivo
+                                    </a>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
                 <?php endif; ?>
             </div>
@@ -148,7 +180,25 @@
                     ?>
                         <div class="chat-message <?= $isMe ? 'message-sent' : 'message-received' ?>" data-msg-id="<?= $msg['id'] ?>">
                             <div class="message-meta"><?= htmlspecialchars($msg['nombre_remitente']) ?></div>
-                            <div class="message-text"><?= htmlspecialchars($msg['mensaje']) ?></div>
+                            <div class="message-text">
+                                <?= htmlspecialchars($msg['mensaje']) ?>
+                                <?php if (!empty($msg['archivo'])): ?>
+                                    <div style="margin-top: 0.5rem;">
+                                        <?php 
+                                        $ext = strtolower(pathinfo($msg['archivo'], PATHINFO_EXTENSION));
+                                        if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif'])): 
+                                        ?>
+                                            <a href="<?= htmlspecialchars($msg['archivo']) ?>" target="_blank">
+                                                <img src="<?= htmlspecialchars($msg['archivo']) ?>" style="max-width: 100%; max-height: 150px; border-radius: 6px; display: block; border: 1px solid rgba(0,0,0,0.1);" />
+                                            </a>
+                                        <?php else: ?>
+                                            <a href="<?= htmlspecialchars($msg['archivo']) ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 0.3rem; color: inherit; text-decoration: underline; font-weight: 500;">
+                                                📁 <?= htmlspecialchars(basename($msg['archivo'])) ?>
+                                            </a>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                             <div class="message-time"><?= date('H:i', strtotime($msg['created_at'])) ?></div>
                         </div>
                     <?php endforeach; ?>
@@ -162,10 +212,32 @@
                 </div>
             <?php endif; ?>
 
+            <!-- File Preview Area (Dynamic) -->
+            <div id="chat-file-preview" style="display: none; padding: 0.5rem 1rem; background: var(--accent-light); border-top: 1px solid rgba(0,0,0,0.06); font-size: 0.85rem; color: var(--accent);">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span style="font-weight: 500; display: inline-flex; align-items: center; gap: 0.3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 80%;">
+                        📎 <span id="chat-file-name">archivo.png</span>
+                    </span>
+                    <button type="button" onclick="cancelChatFile()" style="background: none; border: none; color: var(--danger); cursor: pointer; font-weight: bold; font-size: 1.1rem; display: inline-flex; align-items: center; padding: 0 4px;">&times;</button>
+                </div>
+                <!-- Previsualización de imagen en chat -->
+                <div id="chat-img-preview" style="display: none; margin-top: 0.5rem;">
+                    <img id="chat-img-preview-src" src="" alt="Previsualización" style="max-width: 180px; max-height: 120px; border-radius: 8px; border: 2px solid var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: block;">
+                </div>
+            </div>
+
             <!-- Footer del Chat (Formulario) -->
             <div style="padding: 0.75rem 1rem; background: #ffffff; border-top: 1px solid rgba(0,0,0,0.06);">
                 <form id="chat-form" onsubmit="enviarMensaje(event)" style="display: flex; gap: 0.5rem; margin: 0;">
                     <input type="hidden" name="ticket_id" id="chat-ticket-id" value="<?= $ticket['id'] ?>">
+                    
+                    <input type="file" id="chat-file-input" style="display: none;" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.zip">
+                    <button type="button" onclick="document.getElementById('chat-file-input').click()" class="btn btn-secondary" style="padding: 0.6rem; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(0,0,0,0.15); color: var(--text-secondary);" title="Adjuntar archivo o imagen">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                        </svg>
+                    </button>
+
                     <input type="text" id="chat-input" placeholder="Escribe tu mensaje..." required autocomplete="off" 
                            style="flex: 1; border: 1px solid rgba(0,0,0,0.15); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.9rem; outline: none; transition: border-color 0.2s;"
                            onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='rgba(0,0,0,0.15)'">
@@ -306,19 +378,137 @@
     // Auto-scroll al inicio
     scrollToBottom();
 
+    // Cancel selected file
+    function cancelChatFile() {
+        const fileInput = document.getElementById('chat-file-input');
+        const filePreview = document.getElementById('chat-file-preview');
+        const fileNameSpan = document.getElementById('chat-file-name');
+        const imgPreview = document.getElementById('chat-img-preview');
+        const imgPreviewSrc = document.getElementById('chat-img-preview-src');
+        
+        if (fileInput) fileInput.value = '';
+        if (filePreview) filePreview.style.display = 'none';
+        if (fileNameSpan) fileNameSpan.textContent = '';
+        if (imgPreview) imgPreview.style.display = 'none';
+        if (imgPreviewSrc) imgPreviewSrc.src = '';
+        
+        const chatInput = document.getElementById('chat-input');
+        if (chatInput) chatInput.setAttribute('required', 'required');
+    }
+
+    // Mostrar previsualización de imagen seleccionada en el chat
+    function showChatImagePreview(file) {
+        const imgPreview = document.getElementById('chat-img-preview');
+        const imgPreviewSrc = document.getElementById('chat-img-preview-src');
+        if (!imgPreview || !imgPreviewSrc) return;
+        
+        if (file && file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imgPreviewSrc.src = e.target.result;
+                imgPreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            imgPreview.style.display = 'none';
+            imgPreviewSrc.src = '';
+        }
+    }
+
+    // Handle file input change
+    function initChatFileInput() {
+        const fileInput = document.getElementById('chat-file-input');
+        if (fileInput) {
+            fileInput.addEventListener('change', function() {
+                const filePreview = document.getElementById('chat-file-preview');
+                const fileNameSpan = document.getElementById('chat-file-name');
+                
+                if (this.files && this.files.length > 0) {
+                    if (fileNameSpan) fileNameSpan.textContent = this.files[0].name;
+                    if (filePreview) filePreview.style.display = 'block';
+                    showChatImagePreview(this.files[0]);
+                    
+                    const chatInput = document.getElementById('chat-input');
+                    if (chatInput) chatInput.removeAttribute('required');
+                } else {
+                    cancelChatFile();
+                }
+            });
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initChatFileInput);
+    } else {
+        initChatFileInput();
+    }
+
+    // Escuchar pegado de imágenes desde portapapeles en el chat
+    document.addEventListener('paste', function(e) {
+        const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+        const fileInput = document.getElementById('chat-file-input');
+        if (!fileInput) return;
+        
+        for (let index in items) {
+            const item = items[index];
+            if (item.kind === 'file' && item.type.indexOf('image/') !== -1) {
+                const file = item.getAsFile();
+                const fileExtension = file.type.split('/')[1] || 'png';
+                const pastedFile = new File([file], "portapapeles_chat_" + Date.now() + "." + fileExtension, { type: file.type });
+                
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(pastedFile);
+                fileInput.files = dataTransfer.files;
+                
+                fileInput.dispatchEvent(new Event('change'));
+                
+                // Enfocar el input de chat para escribir el mensaje de inmediato
+                const chatInput = document.getElementById('chat-input');
+                if (chatInput) chatInput.focus();
+                
+                // Mostrar feedback visual rápido
+                const feedback = document.createElement('div');
+                feedback.style.position = 'fixed';
+                feedback.style.bottom = '20px';
+                feedback.style.right = '20px';
+                feedback.style.background = 'var(--success)';
+                feedback.style.color = '#fff';
+                feedback.style.padding = '0.75rem 1rem';
+                feedback.style.borderRadius = '8px';
+                feedback.style.boxShadow = 'var(--shadow-md)';
+                feedback.style.zIndex = '9999';
+                feedback.style.fontSize = '0.85rem';
+                feedback.style.fontWeight = '500';
+                feedback.textContent = '📸 Imagen de chat pegada desde el portapapeles';
+                document.body.appendChild(feedback);
+                setTimeout(() => feedback.remove(), 2500);
+                break;
+            }
+        }
+    });
+
     // Enviar mensaje
     function enviarMensaje(e) {
         e.preventDefault();
         const input = document.getElementById('chat-input');
+        const fileInput = document.getElementById('chat-file-input');
         const text = input.value.trim();
-        if (!text) return;
+        
+        if (!text && (!fileInput || !fileInput.files || fileInput.files.length === 0)) return;
 
         input.value = '';
         input.disabled = true;
+        
+        const file = (fileInput && fileInput.files) ? fileInput.files[0] : null;
 
         const formData = new FormData();
         formData.append('ticket_id', ticketId);
         formData.append('mensaje', text);
+        if (file) {
+            formData.append('archivo', file);
+        }
+        
+        cancelChatFile();
 
         fetch('index.php?c=ticket&a=ajaxEnviarMensaje', {
             method: 'POST',
@@ -366,9 +556,32 @@
 
                     const timeStr = msg.created_at.split(' ')[1].substring(0, 5); // HH:MM
 
+                    let archivoHtml = '';
+                    if (msg.archivo) {
+                        const ext = msg.archivo.split('.').pop().toLowerCase();
+                        if (['jpg', 'jpeg', 'png', 'gif'].includes(ext)) {
+                            archivoHtml = `
+                                <div style="margin-top: 0.5rem;">
+                                    <a href="${msg.archivo}" target="_blank">
+                                        <img src="${msg.archivo}" style="max-width: 100%; max-height: 150px; border-radius: 6px; display: block; border: 1px solid rgba(0,0,0,0.1);" />
+                                    </a>
+                                </div>
+                            `;
+                        } else {
+                            const basename = msg.archivo.substring(msg.archivo.lastIndexOf('/') + 1);
+                            archivoHtml = `
+                                <div style="margin-top: 0.5rem;">
+                                    <a href="${msg.archivo}" target="_blank" style="display: inline-flex; align-items: center; gap: 0.3rem; color: inherit; text-decoration: underline; font-weight: 500;">
+                                        📁 ${escaparHtml(basename)}
+                                    </a>
+                                </div>
+                            `;
+                        }
+                    }
+
                     bubble.innerHTML = `
                         <div class="message-meta">${escaparHtml(msg.nombre_remitente)}</div>
-                        <div class="message-text">${escaparHtml(msg.mensaje)}</div>
+                        <div class="message-text">${escaparHtml(msg.mensaje)}${archivoHtml}</div>
                         <div class="message-time">${timeStr}</div>
                     `;
 

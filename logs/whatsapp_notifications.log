@@ -54,3 +54,107 @@
     "status": "Logged & Simulated Successfully (Direct Client notification)"
 }
 ---
+{
+    "timestamp": "2026-06-03 23:31:47",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-004\n• *Empresa:* Test Inc.\n• *Área:* Sistemas\n• *Prioridad:* Media\n• *Solicitante:* Test User Upload (testupload@example.com)\n• *Celular:* 1234567890\n• *Detalles:* Testing ticket creation with file upload evidence.",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-03 23:38:59",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-005\n• *Empresa:* Test Inc.\n• *Área:* RH\n• *Prioridad:* Media\n• *Solicitante:* Test User Upload (testupload@example.com)\n• *Celular:* 1234567890\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 00:23:43",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-006\n• *Empresa:* Verification Inc.\n• *Área:* Sistemas\n• *Prioridad:* Media\n• *Solicitante:* Verification User (verify@example.com)\n• *Celular:* 0987654321\n• *Detalles:* Verification description showing evidence rendering.",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:16:43",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-007\n• *Empresa:* Einsur supply\n• *Área:* Contabilidad\n• *Prioridad:* Media\n• *Solicitante:* Juan Anguiano (hola@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:22:34",
+    "recipient_phone": "9211308419",
+    "recipient_name": "hola@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-007* ya está siendo atendido por el *Área de Sistemas*.\n\n• *Estado:* En proceso\n\n⚠️ *Nota de Espera:* Hay 1 ticket(s) pendiente(s) en la cola antes del tuyo (Estás en el *Turno #2* de espera).\n\nEl equipo de soporte se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:22:50",
+    "recipient_phone": "9211308419",
+    "recipient_name": "hola@gmail.com",
+    "message": "✅ *Einsur Global - Ticket Resuelto* ✅\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-007* ha sido resuelto con éxito.\n\n• *Detalles de Solución:* Falla\n• *Atendido por:* Área de Sistemas\n\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:23:54",
+    "recipient_phone": "0987654321",
+    "recipient_name": "verify@example.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-006* ya está siendo atendido por el *Área de Sistemas*.\n\n• *Estado:* Abierto\n\n⚠️ *Nota de Espera:* Hay 1 ticket(s) pendiente(s) en la cola antes del tuyo (Estás en el *Turno #2* de espera).\n\nEl equipo de soporte se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:24:13",
+    "recipient_phone": "0987654321",
+    "recipient_name": "verify@example.com",
+    "message": "✅ *Einsur Global - Ticket Resuelto* ✅\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-006* ha sido resuelto con éxito.\n\n• *Detalles de Solución:* falla\n• *Atendido por:* Área de Sistemas\n\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:26:40",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-008\n• *Empresa:* Einsur supply\n• *Área:* Gerencia\n• *Prioridad:* Alta\n• *Solicitante:* Rafa (hola@gmail.com)\n• *Celular:* 9211308419\n• *Detalles:* falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:26:51",
+    "recipient_phone": "9211308419",
+    "recipient_name": "hola@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-008* ya está siendo atendido por el *Área de Sistemas*.\n\n• *Estado:* En proceso\n\n⚠️ *Nota de Espera:* Hay 1 ticket(s) pendiente(s) en la cola antes del tuyo (Estás en el *Turno #2* de espera).\n\nEl equipo de soporte se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:27:05",
+    "recipient_phone": "9211308419",
+    "recipient_name": "hola@gmail.com",
+    "message": "✅ *Einsur Global - Ticket Resuelto* ✅\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-008* ha sido resuelto con éxito.\n\n• *Detalles de Solución:* falla\n• *Atendido por:* Área de Sistemas\n\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:42:29",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-002* ya está siendo atendido por el *Área de Sistemas*.\n\n• *Estado:* En proceso\n\n⚠️ *Nota de Espera:* Hay 1 ticket(s) pendiente(s) en la cola antes del tuyo (Estás en el *Turno #2* de espera).\n\nEl equipo de soporte se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-04 01:42:43",
+    "recipient_phone": "9211308419",
+    "recipient_name": "cuino.p@gmail.com",
+    "message": "✅ *Einsur Global - Ticket Resuelto* ✅\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-002* ha sido resuelto con éxito.\n\n• *Detalles de Solución:* falla\n• *Atendido por:* Área de Sistemas\n\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---

@@ -140,13 +140,13 @@ class Ticket {
         return $prefix . sprintf('%03d', $num);
     }
 
-    public function create($nombre_solicitante, $empresa, $correo_solicitante, $telefono_solicitante, $area, $descripcion_soporte, $tipo_solicitud) {
+    public function create($nombre_solicitante, $empresa, $correo_solicitante, $telefono_solicitante, $area, $descripcion_soporte, $tipo_solicitud, $evidencia = null) {
         $consecutivo = $this->generateConsecutivo();
         $prioridad = self::getPrioridadByTipo($tipo_solicitud);
         
         $stmt = $this->db->prepare("
-            INSERT INTO tickets (consecutivo, nombre_solicitante, empresa, correo_solicitante, telefono_solicitante, area, descripcion_soporte, prioridad, estado, tipo_solicitud) 
-            VALUES (:consecutivo, :nombre_solicitante, :empresa, :correo_solicitante, :telefono_solicitante, :area, :descripcion_soporte, :prioridad, 'Abierto', :tipo_solicitud)
+            INSERT INTO tickets (consecutivo, nombre_solicitante, empresa, correo_solicitante, telefono_solicitante, area, descripcion_soporte, prioridad, estado, tipo_solicitud, evidencia) 
+            VALUES (:consecutivo, :nombre_solicitante, :empresa, :correo_solicitante, :telefono_solicitante, :area, :descripcion_soporte, :prioridad, 'Abierto', :tipo_solicitud, :evidencia)
         ");
         
         $result = $stmt->execute([
@@ -158,7 +158,8 @@ class Ticket {
             'area' => $area,
             'descripcion_soporte' => $descripcion_soporte,
             'prioridad' => $prioridad,
-            'tipo_solicitud' => $tipo_solicitud
+            'tipo_solicitud' => $tipo_solicitud,
+            'evidencia' => $evidencia
         ]);
 
         return $result ? $this->db->lastInsertId() : false;
@@ -258,10 +259,10 @@ class Ticket {
         ]);
     }
 
-    public function updateStatusAndSolution($id, $estado, $descripcion_solucion, $evidencia = null) {
+    public function updateStatusAndSolution($id, $estado, $descripcion_solucion, $evidencia_solucion = null) {
         if ($estado === 'Reabierto') {
             $descripcion_solucion = '';
-            $evidencia = null;
+            $evidencia_solucion = null;
         }
 
         $query = "UPDATE tickets SET estado = :estado, descripcion_solucion = :descripcion_solucion";
@@ -272,10 +273,10 @@ class Ticket {
         ];
 
         if ($estado === 'Reabierto') {
-            $query .= ", evidencia = NULL";
-        } elseif ($evidencia !== null) {
-            $query .= ", evidencia = :evidencia";
-            $params['evidencia'] = $evidencia;
+            $query .= ", evidencia_solucion = NULL";
+        } elseif ($evidencia_solucion !== null) {
+            $query .= ", evidencia_solucion = :evidencia_solucion";
+            $params['evidencia_solucion'] = $evidencia_solucion;
         }
 
         // Registrar fecha de resolución cuando el ticket se marca como Resuelto

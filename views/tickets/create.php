@@ -53,7 +53,7 @@
     <?php endif; ?>
 
     <div class="card">
-        <form action="index.php?c=ticket&a=create" method="POST">
+        <form action="index.php?c=ticket&a=create" method="POST" enctype="multipart/form-data">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
                 <div class="form-group">
                     <label for="nombre_solicitante">Nombre Completo</label>
@@ -182,6 +182,20 @@
                 <textarea name="descripcion_soporte" id="descripcion_soporte" class="form-control" rows="5" placeholder="Detalla el problema que estás presentando..." required><?= isset($_POST['descripcion_soporte']) ? htmlspecialchars($_POST['descripcion_soporte']) : '' ?></textarea>
             </div>
 
+            <div class="form-group">
+                <label for="evidencia">Evidencias o Archivos Adjuntos (Opcional)</label>
+                <div class="file-upload-wrapper">
+                    <input type="file" name="evidencia[]" id="evidencia" multiple>
+                    <div class="file-upload-text">
+                        <span>Subir archivos</span> o arrastrar aquí<br>
+                        <small style="font-size: 0.75rem; color: var(--text-muted);">Puedes seleccionar múltiples archivos JPG, PNG, PDF, DOCX (Máx. 5MB c/u)</small>
+                    </div>
+                </div>
+                <div id="file-chosen" style="font-size: 0.85rem; color: var(--accent); margin-top: 0.5rem; word-break: break-all;"></div>
+                <!-- Previsualizaciones de evidencias -->
+                <div id="evidence-previews-container" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem;"></div>
+            </div>
+
             <div style="display: flex; gap: 1rem; margin-top: 2rem;">
                 <button type="submit" class="btn btn-primary" style="flex: 1;">Enviar Solicitud</button>
                 <a href="index.php" class="btn btn-secondary">Regresar</a>
@@ -189,5 +203,168 @@
         </form>
     </div>
 </div>
+
+<script>
+    const fileInput = document.getElementById('evidencia');
+    const previewsContainer = document.getElementById('evidence-previews-container');
+    const fileChosen = document.getElementById('file-chosen');
+    
+    // Array para almacenar todos los archivos seleccionados/pegados acumulados
+    let selectedFiles = [];
+
+    const allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'docx', 'doc', 'xls', 'xlsx', 'txt', 'zip'];
+    const maxFileSize = 5 * 1024 * 1024; // 5MB
+
+    function validateAndAddFiles(filesList) {
+        let addedCount = 0;
+        let errors = [];
+
+        for (let i = 0; i < filesList.length; i++) {
+            const file = filesList[i];
+            const ext = file.name.split('.').pop().toLowerCase();
+            
+            if (!allowedExtensions.includes(ext)) {
+                errors.push(`"${file.name}" tiene un formato no permitido.`);
+                continue;
+            }
+            if (file.size > maxFileSize) {
+                errors.push(`"${file.name}" supera el límite de 5MB.`);
+                continue;
+            }
+
+            // Evitar duplicados exactos por nombre y tamaño
+            const isDuplicate = selectedFiles.some(f => f.name === file.name && f.size === file.size);
+            if (!isDuplicate) {
+                selectedFiles.push(file);
+                addedCount++;
+            }
+        }
+
+        if (errors.length > 0) {
+            alert(errors.join('\n'));
+        }
+
+        if (addedCount > 0) {
+            updateFileInputAndPreviews();
+        }
+    }
+
+    function updateFileInputAndPreviews() {
+        // Actualizar el objeto FileList del input
+        const dataTransfer = new DataTransfer();
+        selectedFiles.forEach(file => dataTransfer.items.add(file));
+        fileInput.files = dataTransfer.files;
+
+        // Actualizar el texto descriptivo
+        if (selectedFiles.length > 0) {
+            fileChosen.textContent = `${selectedFiles.length} archivo(s) seleccionado(s):`;
+        } else {
+            fileChosen.textContent = '';
+        }
+
+        // Renderizar previsualizaciones
+        previewsContainer.innerHTML = '';
+        selectedFiles.forEach((file, index) => {
+            const ext = file.name.split('.').pop().toLowerCase();
+            const isImg = ['jpg', 'jpeg', 'png', 'gif'].includes(ext);
+
+            const card = document.createElement('div');
+            card.style.position = 'relative';
+            card.style.width = '100px';
+            card.style.height = '100px';
+            card.style.border = '1px solid rgba(0,0,0,0.1)';
+            card.style.borderRadius = '8px';
+            card.style.overflow = 'hidden';
+            card.style.background = '#f9f9f9';
+            card.style.display = 'flex';
+            card.style.flexDirection = 'column';
+            card.style.alignItems = 'center';
+            card.style.justifyContent = 'center';
+            card.style.boxShadow = 'var(--shadow-sm)';
+
+            if (isImg) {
+                const img = document.createElement('img');
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.objectFit = 'cover';
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+                card.appendChild(img);
+            } else {
+                // Icono para archivos que no son imágenes
+                const icon = document.createElement('div');
+                icon.style.fontSize = '1.8rem';
+                icon.textContent = '📄';
+                
+                const label = document.createElement('div');
+                label.style.fontSize = '0.65rem';
+                label.style.padding = '0.2rem';
+                label.style.textAlign = 'center';
+                label.style.width = '100%';
+                label.style.overflow = 'hidden';
+                label.style.textOverflow = 'ellipsis';
+                label.style.whiteSpace = 'nowrap';
+                label.textContent = file.name;
+                
+                card.appendChild(icon);
+                card.appendChild(label);
+            }
+
+            // Botón de eliminar archivo
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.style.position = 'absolute';
+            removeBtn.style.top = '2px';
+            removeBtn.style.right = '2px';
+            removeBtn.style.background = 'var(--danger)';
+            removeBtn.style.color = '#fff';
+            removeBtn.style.border = '2px solid #fff';
+            removeBtn.style.borderRadius = '50%';
+            removeBtn.style.width = '20px';
+            removeBtn.style.height = '20px';
+            removeBtn.style.fontSize = '0.75rem';
+            removeBtn.style.fontWeight = 'bold';
+            removeBtn.style.cursor = 'pointer';
+            removeBtn.style.display = 'flex';
+            removeBtn.style.alignItems = 'center';
+            removeBtn.style.justifyContent = 'center';
+            removeBtn.innerHTML = '&times;';
+            removeBtn.onclick = () => removeFile(index);
+
+            card.appendChild(removeBtn);
+            previewsContainer.appendChild(card);
+        });
+    }
+
+    function removeFile(index) {
+        selectedFiles.splice(index, 1);
+        updateFileInputAndPreviews();
+    }
+
+    if (fileInput) {
+        fileInput.addEventListener('change', function() {
+            validateAndAddFiles(this.files);
+        });
+        
+        // Escuchar pegado de imágenes desde portapapeles
+        document.addEventListener('paste', function(e) {
+            const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+            for (let index in items) {
+                const item = items[index];
+                if (item.kind === 'file' && item.type.indexOf('image/') !== -1) {
+                    const file = item.getAsFile();
+                    const fileExtension = file.type.split('/')[1] || 'png';
+                    const pastedFile = new File([file], "portapapeles_img_" + Date.now() + "." + fileExtension, { type: file.type });
+                    validateAndAddFiles([pastedFile]);
+                    break;
+                }
+            }
+        });
+    }
+</script>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>
