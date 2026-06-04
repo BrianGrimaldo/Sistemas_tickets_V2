@@ -2,6 +2,9 @@
 // Iniciar la sesión de PHP
 session_start();
 
+// Configurar zona horaria a GMT-6 (Centroamérica)
+date_default_timezone_set('America/El_Salvador');
+
 // Definir controladores y sus rutas
 require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../controllers/TicketController.php';

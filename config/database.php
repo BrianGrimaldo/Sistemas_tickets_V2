@@ -20,6 +20,8 @@ class Database {
                         PDO::ATTR_EMULATE_PREPARES => false,
                     ]
                 );
+                // Configurar zona horaria de MySQL a GMT-6 (Centroamérica)
+                self::$conn->exec("SET time_zone = '-06:00'");
             } catch(PDOException $exception) {
                 die("Error de conexión a la base de datos: " . $exception->getMessage());
             }
