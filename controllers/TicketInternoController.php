@@ -30,6 +30,23 @@ class TicketInternoController {
             }
         }
 
+        // Obtener tickets internos de TODO el equipo (para visibilidad)
+        $allTeamTickets = $this->ticketInternoModel->getAllActiveWithTrabajador();
+        
+        // Agrupar por trabajador para la vista de equipo
+        $teamByWorker = [];
+        foreach ($allTeamTickets as $tt) {
+            $wid = $tt['trabajador_id'];
+            if (!isset($teamByWorker[$wid])) {
+                $teamByWorker[$wid] = [
+                    'nombre' => $tt['trabajador_nombre'],
+                    'puesto' => $tt['trabajador_puesto'],
+                    'tickets' => []
+                ];
+            }
+            $teamByWorker[$wid]['tickets'][] = $tt;
+        }
+
         require_once __DIR__ . '/../views/tickets_internos/index.php';
     }
 

@@ -20,66 +20,118 @@
     <?php if (empty($trabajadores)): ?>
         <p style="text-align: center; padding: 2rem; color: var(--text-secondary);">No hay trabajadores registrados en el sistema.</p>
     <?php else: ?>
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nombre Completo</th>
-                        <th>Correo Electrónico</th>
-                        <th>Puesto / Área de Trabajo</th>
-                        <th>Carga de Trabajo / Estado</th>
-                        <th>Fecha Registro</th>
-                        <th>Acción</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($trabajadores as $t): ?>
-                        <tr>
-                            <td style="font-weight: 500;"><?= htmlspecialchars($t['nombre']) ?></td>
-                            <td style="font-family: monospace; font-size: 0.9rem;"><?= htmlspecialchars($t['correo']) ?></td>
-                            <td>
-                                <span style="background: rgba(43, 58, 142, 0.08); color: var(--accent); padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; border: 1px solid rgba(43, 58, 142, 0.12);">
-                                    <?= htmlspecialchars($t['puesto']) ?>
+        <?php foreach ($trabajadores as $idx => $t): ?>
+            <?php
+                $isOffline = (($t['disponibilidad'] ?? 'Disponible') === 'No Disponible');
+                $totalActive = $t['en_proceso_count'] + $t['soporte_fisico_count'] + ($t['ticket_interno_count'] ?? 0);
+                $hasWork = $totalActive > 0;
+            ?>
+            <div style="<?= $idx > 0 ? 'border-top: 1px solid var(--border-glass);' : '' ?> padding: 1.25rem 1rem; transition: background 0.15s;" onmouseover="this.style.background='var(--accent-light)'" onmouseout="this.style.background=''">
+                <!-- Worker Header Row -->
+                <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <!-- Avatar -->
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: <?= $isOffline ? '#94a3b8' : ($hasWork ? '#f59e0b' : 'var(--success)') ?>; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; position: relative;">
+                        <?= strtoupper(mb_substr($t['nombre'], 0, 2)) ?>
+                        <span style="position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; background: <?= $isOffline ? '#ef4444' : '#22c55e' ?>;"></span>
+                    </div>
+
+                    <!-- Info -->
+                    <div style="flex: 1; min-width: 180px;">
+                        <div style="font-weight: 600; font-size: 1rem; color: var(--text-primary);"><?= htmlspecialchars($t['nombre']) ?></div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.2rem; flex-wrap: wrap;">
+                            <span style="background: rgba(43, 58, 142, 0.08); color: var(--accent); padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.78rem; font-weight: 500; border: 1px solid rgba(43, 58, 142, 0.12);">
+                                <?= htmlspecialchars($t['puesto']) ?>
+                            </span>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);"><?= htmlspecialchars($t['correo']) ?></span>
+                        </div>
+                    </div>
+
+                    <!-- Status badges -->
+                    <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;">
+                        <?php if ($isOffline): ?>
+                            <span class="badge badge-urgente" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem; animation: none;">
+                                🔴 Fuera de Turno
+                            </span>
+                        <?php elseif ($hasWork): ?>
+                            <?php if ($t['en_proceso_count'] > 0): ?>
+                                <span class="badge badge-proceso" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;">
+                                    ⚙️ <?= $t['en_proceso_count'] ?> En proceso
                                 </span>
-                            </td>
-                            <td>
-                                <?php if (($t['disponibilidad'] ?? 'Disponible') === 'No Disponible'): ?>
-                                    <span class="badge badge-urgente" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem; animation: none;">
-                                        🔴 Fuera de Turno
+                            <?php endif; ?>
+                            <?php if ($t['soporte_fisico_count'] > 0): ?>
+                                <span class="badge badge-fisico" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;">
+                                    🛠️ <?= $t['soporte_fisico_count'] ?> Físico
+                                </span>
+                            <?php endif; ?>
+                            <?php if (($t['ticket_interno_count'] ?? 0) > 0): ?>
+                                <span class="badge badge-interno" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;">
+                                    🔓 <?= $t['ticket_interno_count'] ?> Interno<?= $t['ticket_interno_count'] > 1 ? 's' : '' ?>
+                                </span>
+                            <?php endif; ?>
+                        <?php else: ?>
+                            <span class="badge badge-resuelto" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;">
+                                ✅ Disponible
+                            </span>
+                        <?php endif; ?>
+                    </div>
+
+                    <!-- Actions -->
+                    <div style="flex-shrink: 0;">
+                        <a href="index.php?c=usuario&a=edit&id=<?= $t['id'] ?>" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Editar</a>
+                    </div>
+                </div>
+
+                <!-- Active Work Details (expandable section) -->
+                <?php if ($hasWork && !$isOffline): ?>
+                    <div style="margin-top: 0.85rem; margin-left: 3.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        
+                        <!-- Regular Tickets -->
+                        <?php if (!empty($t['active_tickets'])): ?>
+                            <?php foreach ($t['active_tickets'] as $ticket): ?>
+                                <?php
+                                    $prioColor = '#2563eb';
+                                    $prioBg = '#eff6ff';
+                                    $prioBorder = '#bfdbfe';
+                                    if ($ticket['prioridad'] === 'Urgente') { $prioColor = '#dc2626'; $prioBg = '#fef2f2'; $prioBorder = '#fecaca'; }
+                                    elseif ($ticket['prioridad'] === 'Alta') { $prioColor = '#dc2626'; $prioBg = '#fef2f2'; $prioBorder = '#fecaca'; }
+                                    elseif ($ticket['prioridad'] === 'Media') { $prioColor = '#c88a04'; $prioBg = '#fefce8'; $prioBorder = '#fde68a'; }
+                                ?>
+                                <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; background: <?= $prioBg ?>; border: 1px solid <?= $prioBorder ?>; border-radius: 8px; font-size: 0.82rem;">
+                                    <span style="font-family: monospace; font-weight: 700; color: var(--accent); font-size: 0.75rem; white-space: nowrap;"><?= htmlspecialchars($ticket['consecutivo']) ?></span>
+                                    <span style="color: var(--text-primary); font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                        <?= htmlspecialchars($ticket['nombre_solicitante']) ?> — <?= htmlspecialchars($ticket['tipo_solicitud']) ?>
                                     </span>
-                                <?php elseif ($t['en_proceso_count'] > 0 || $t['soporte_fisico_count'] > 0 || ($t['ticket_interno_count'] ?? 0) > 0): ?>
-                                    <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-                                        <?php if ($t['en_proceso_count'] > 0): ?>
-                                            <span class="badge badge-proceso" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;">
-                                                ⚙️ <?= $t['en_proceso_count'] ?> En proceso
-                                            </span>
-                                        <?php endif; ?>
-                                        <?php if ($t['soporte_fisico_count'] > 0): ?>
-                                            <span class="badge badge-fisico" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;">
-                                                🛠️ <?= $t['soporte_fisico_count'] ?> Físico
-                                            </span>
-                                        <?php endif; ?>
-                                        <?php if (($t['ticket_interno_count'] ?? 0) > 0): ?>
-                                            <span class="badge badge-interno" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;" title="Ticket Interno: <?= htmlspecialchars($t['ticket_interno_titulo']) ?>">
-                                                🔓 Interno: <?= htmlspecialchars(strlen($t['ticket_interno_titulo']) > 15 ? substr($t['ticket_interno_titulo'], 0, 15) . '...' : $t['ticket_interno_titulo']) ?>
-                                            </span>
-                                        <?php endif; ?>
-                                    </div>
-                                <?php else: ?>
-                                    <span class="badge badge-resuelto" style="font-size: 0.72rem; text-transform: none; letter-spacing: normal; padding: 0.2rem 0.5rem;">
-                                        ✅ Disponible
+                                    <span style="font-size: 0.7rem; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 600; color: <?= $prioColor ?>; white-space: nowrap;">
+                                        <?= htmlspecialchars($ticket['prioridad']) ?>
                                     </span>
-                                <?php endif; ?>
-                            </td>
-                            <td style="color: var(--text-muted); font-size: 0.9rem;"><?= htmlspecialchars($t['created_at']) ?></td>
-                            <td class="td-actions">
-                                <a href="index.php?c=usuario&a=edit&id=<?= $t['id'] ?>" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Editar</a>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
+                                    <span style="font-size: 0.68rem; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 500; color: <?= $ticket['estado'] === 'Soporte Físico' ? '#d4a017' : '#c88a04' ?>; background: <?= $ticket['estado'] === 'Soporte Físico' ? '#fdf8ec' : 'transparent' ?>; white-space: nowrap;">
+                                        <?= $ticket['estado'] === 'Soporte Físico' ? '🛠️ Físico' : '⚙️ Proceso' ?>
+                                    </span>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+
+                        <!-- Internal Tickets -->
+                        <?php if (!empty($t['active_internos'])): ?>
+                            <?php foreach ($t['active_internos'] as $interno): ?>
+                                <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 8px; font-size: 0.82rem;">
+                                    <span style="font-family: monospace; font-weight: 700; color: #7e22ce; font-size: 0.75rem; white-space: nowrap;"><?= htmlspecialchars($interno['consecutivo']) ?></span>
+                                    <span style="color: var(--text-primary); font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                        <?= htmlspecialchars($interno['titulo']) ?>
+                                    </span>
+                                    <span style="font-size: 0.7rem; color: #7e22ce; background: #f3e8ff; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 600; white-space: nowrap;">
+                                        🔓 Interno
+                                    </span>
+                                    <span style="font-size: 0.68rem; color: var(--text-muted); white-space: nowrap;">
+                                        <?= date('d/m H:i', strtotime($interno['created_at'])) ?>
+                                    </span>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        <?php endforeach; ?>
     <?php endif; ?>
 </div>
 

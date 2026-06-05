@@ -41,7 +41,33 @@ class Usuario {
             GROUP BY u.id
             ORDER BY u.nombre ASC
         ");
-        return $stmt->fetchAll();
+        $workers = $stmt->fetchAll();
+
+        // Enrich each worker with details of active tickets
+        foreach ($workers as &$w) {
+            // Active regular tickets
+            $stmtT = $this->db->prepare("
+                SELECT consecutivo, nombre_solicitante, tipo_solicitud, estado, prioridad
+                FROM tickets 
+                WHERE trabajador_id = :wid AND estado IN ('En proceso', 'Soporte Físico')
+                ORDER BY FIELD(prioridad, 'Urgente', 'Alta', 'Media', 'Baja'), id DESC
+            ");
+            $stmtT->execute(['wid' => $w['id']]);
+            $w['active_tickets'] = $stmtT->fetchAll();
+
+            // Active internal tickets
+            $stmtI = $this->db->prepare("
+                SELECT consecutivo, titulo, descripcion, created_at
+                FROM tickets_internos 
+                WHERE trabajador_id = :wid AND estado = 'En proceso'
+                ORDER BY id DESC
+            ");
+            $stmtI->execute(['wid' => $w['id']]);
+            $w['active_internos'] = $stmtI->fetchAll();
+        }
+        unset($w);
+
+        return $workers;
     }
 
     public function create($nombre, $correo, $contrasena, $puesto) {

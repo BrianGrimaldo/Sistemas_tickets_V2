@@ -114,4 +114,32 @@ class TicketInterno {
         $stmt->execute(['trabajador_id' => $trabajadorId]);
         return $stmt->fetchAll();
     }
+
+    /**
+     * Obtiene TODOS los tickets internos con el nombre del trabajador.
+     * Para vista de equipo completo.
+     */
+    public function getAllWithTrabajador() {
+        $stmt = $this->db->query("
+            SELECT ti.*, u.nombre as trabajador_nombre, u.puesto as trabajador_puesto
+            FROM tickets_internos ti
+            JOIN usuarios u ON ti.trabajador_id = u.id
+            ORDER BY ti.estado ASC, ti.id DESC
+        ");
+        return $stmt->fetchAll();
+    }
+
+    /**
+     * Obtiene todos los tickets internos activos de todos los trabajadores con info.
+     */
+    public function getAllActiveWithTrabajador() {
+        $stmt = $this->db->query("
+            SELECT ti.*, u.nombre as trabajador_nombre, u.puesto as trabajador_puesto
+            FROM tickets_internos ti
+            JOIN usuarios u ON ti.trabajador_id = u.id
+            WHERE ti.estado = 'En proceso'
+            ORDER BY ti.id DESC
+        ");
+        return $stmt->fetchAll();
+    }
 }
