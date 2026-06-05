@@ -1,3 +1,4 @@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
 
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
@@ -161,7 +162,9 @@
                                         ▶ Reanudar
                                     </a>
                                 <?php endif; ?>
-                                <a href="index.php?c=ticketInterno&a=resolve&id=<?= $t['id'] ?>" class="btn btn-primary" style="background: #10b981; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2); padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="return confirm('¿Estás seguro de marcar esta actividad como resuelta?')">
+                                <a href="index.php?c=ticketInterno&a=resolve&id=<?= $t['id'] ?>"
+                                    class="btn btn-primary btn-completar"
+                                    style="background: #10b981; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2); padding: 0.4rem 0.8rem; font-size: 0.85rem;">
                                     ✓ Completar
                                 </a>
                             </td>
@@ -316,6 +319,65 @@
         }
     }
 })();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.querySelectorAll('.btn-completar').forEach(btn => {
+
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            Swal.fire({
+                title: '¿Completar actividad?',
+                html: `
+                    <div style="font-size:14px; color:#64748b;">
+                        La actividad será marcada como <b>resuelta</b> y el tiempo registrado quedará finalizado.
+                    </div>
+                `,
+                icon: 'success',
+                iconColor: '#10b981',
+                showCancelButton: true,
+                confirmButtonText: '✓ Sí, completar',
+                cancelButtonText: 'Cancelar',
+                reverseButtons: true,
+                focusCancel: true,
+                confirmButtonColor: '#10b981',
+                cancelButtonColor: '#64748b',
+                background: '#ffffff',
+                borderRadius: '16px',
+                width: '480px',
+                showClass: {
+                    popup: 'animate__animated animate__fadeInDown'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOutUp'
+                }
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    Swal.fire({
+                        title: 'Completando...',
+                        text: 'Guardando cambios',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+
+                    window.location.href = this.href;
+                }
+
+            });
+        });
+
+    });
+
+});
 </script>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

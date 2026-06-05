@@ -308,6 +308,13 @@ class TicketInterno {
                 $acumulado += $diffSeconds;
             }
         }
+        // Fallback para tickets resueltos antes de la migración (sin acumulado_segundos)
+        if ($ticket['estado'] === 'Resuelto' && $acumulado === 0 && !empty($ticket['resolved_at'])) {
+            $createdDt = new DateTime($ticket['created_at']);
+            $resolvedDt = new DateTime($ticket['resolved_at']);
+            $acumulado = $resolvedDt->getTimestamp() - $createdDt->getTimestamp();
+            if ($acumulado < 0) $acumulado = 0;
+        }
         return $acumulado;
     }
 

@@ -158,3 +158,11 @@
     "status": "Logged & Simulated Successfully (Direct Client notification)"
 }
 ---
+{
+    "timestamp": "2026-06-05 14:00:31",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-009\n• *Empresa:* Einsur\n• *Área:* Almacén\n• *Prioridad:* Media\n• *Solicitante:* Juan (prueba@gmail.com)\n• *Celular:* 9211234589\n• *Detalles:* Asignación",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
