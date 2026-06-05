@@ -10,6 +10,7 @@ class TicketInternoController {
             exit;
         }
         $this->ticketInternoModel = new TicketInterno();
+        $this->ticketInternoModel->checkAndAutoCloseTickets();
     }
 
     /**
@@ -23,10 +24,10 @@ class TicketInternoController {
         $ticketsResueltos = [];
 
         foreach ($todos as $t) {
-            if ($t['estado'] === 'En proceso') {
-                $ticketsEnProceso[] = $t;
-            } else {
+            if ($t['estado'] === 'Resuelto') {
                 $ticketsResueltos[] = $t;
+            } else {
+                $ticketsEnProceso[] = $t;
             }
         }
 
@@ -107,6 +108,65 @@ class TicketInternoController {
             exit;
         } else {
             die('Ocurrió un error al marcar el ticket como resuelto.');
+        }
+    }
+
+    /**
+     * Pausa un ticket interno.
+     */
+    public function pause() {
+        $id = $_GET['id'] ?? null;
+        if (!$id) {
+            header('Location: index.php?c=ticketInterno&a=index');
+            exit;
+        }
+
+        $ticket = $this->ticketInternoModel->getById($id);
+        if (!$ticket) {
+            die('Ticket interno no encontrado.');
+        }
+
+        if ($ticket['trabajador_id'] != $_SESSION['user']['id']) {
+            die('Acción no autorizada.');
+        }
+
+        $paused = $this->ticketInternoModel->pause($id);
+        if ($paused) {
+            header('Location: index.php?c=ticketInterno&a=index');
+            exit;
+        } else {
+            die('Ocurrió un error al pausar el ticket.');
+        }
+    }
+
+    /**
+     * Reanuda un ticket interno.
+     */
+    public function resume() {
+        $id = $_GET['id'] ?? null;
+        if (!$id) {
+            header('Location: index.php?c=ticketInterno&a=index');
+            exit;
+        }
+
+        $ticket = $this->ticketInternoModel->getById($id);
+        if (!$ticket) {
+            die('Ticket interno no encontrado.');
+        }
+
+        if ($ticket['trabajador_id'] != $_SESSION['user']['id']) {
+            die('Acción no autorizada.');
+        }
+
+        // Auto-pausar otros tickets del usuario antes de reanudar
+        $this->ticketInternoModel->pauseActiveTicketsOfUser($_SESSION['user']['id'], $id);
+
+        $resumed = $this->ticketInternoModel->resume($id);
+        if ($resumed) {
+            header('Location: index.php?c=ticketInterno&a=index');
+            exit;
+        } else {
+            die('Ocurrió un error al reanudar el ticket.');
         }
     }
 }

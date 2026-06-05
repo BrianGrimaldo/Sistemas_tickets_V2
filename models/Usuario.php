@@ -34,8 +34,8 @@ class Usuario {
             SELECT u.*, 
                    SUM(CASE WHEN t.estado = 'En proceso' THEN 1 ELSE 0 END) as en_proceso_count,
                    SUM(CASE WHEN t.estado = 'Soporte Físico' THEN 1 ELSE 0 END) as soporte_fisico_count,
-                   (SELECT COUNT(*) FROM tickets_internos ti WHERE ti.trabajador_id = u.id AND ti.estado = 'En proceso') as ticket_interno_count,
-                   (SELECT ti.titulo FROM tickets_internos ti WHERE ti.trabajador_id = u.id AND ti.estado = 'En proceso' ORDER BY ti.id DESC LIMIT 1) as ticket_interno_titulo
+                   (SELECT COUNT(*) FROM tickets_internos ti WHERE ti.trabajador_id = u.id AND ti.estado IN ('En proceso', 'Pausado')) as ticket_interno_count,
+                   (SELECT ti.titulo FROM tickets_internos ti WHERE ti.trabajador_id = u.id AND ti.estado IN ('En proceso', 'Pausado') ORDER BY ti.estado ASC, ti.id DESC LIMIT 1) as ticket_interno_titulo
             FROM usuarios u
             LEFT JOIN tickets t ON u.id = t.trabajador_id
             GROUP BY u.id
@@ -55,12 +55,12 @@ class Usuario {
             $stmtT->execute(['wid' => $w['id']]);
             $w['active_tickets'] = $stmtT->fetchAll();
 
-            // Active internal tickets
+            // Active/Paused internal tickets
             $stmtI = $this->db->prepare("
-                SELECT consecutivo, titulo, descripcion, created_at
+                SELECT consecutivo, titulo, descripcion, estado, created_at
                 FROM tickets_internos 
-                WHERE trabajador_id = :wid AND estado = 'En proceso'
-                ORDER BY id DESC
+                WHERE trabajador_id = :wid AND estado IN ('En proceso', 'Pausado')
+                ORDER BY estado ASC, id DESC
             ");
             $stmtI->execute(['wid' => $w['id']]);
             $w['active_internos'] = $stmtI->fetchAll();

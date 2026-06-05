@@ -114,13 +114,21 @@
                         <!-- Internal Tickets -->
                         <?php if (!empty($t['active_internos'])): ?>
                             <?php foreach ($t['active_internos'] as $interno): ?>
-                                <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 8px; font-size: 0.82rem;">
-                                    <span style="font-family: monospace; font-weight: 700; color: #7e22ce; font-size: 0.75rem; white-space: nowrap;"><?= htmlspecialchars($interno['consecutivo']) ?></span>
+                                <?php
+                                    $isPaused = ($interno['estado'] === 'Pausado');
+                                    $badgeBg = $isPaused ? '#f1f5f9' : '#f3e8ff';
+                                    $badgeColor = $isPaused ? '#475569' : '#7e22ce';
+                                    $badgeText = $isPaused ? '⏸ Pausado' : '🔓 Interno';
+                                    $borderStyle = $isPaused ? '1px solid #cbd5e1' : '1px solid #e9d5ff';
+                                    $divBg = $isPaused ? '#f8fafc' : '#faf5ff';
+                                ?>
+                                <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; background: <?= $divBg ?>; border: <?= $borderStyle ?>; border-radius: 8px; font-size: 0.82rem;">
+                                    <span style="font-family: monospace; font-weight: 700; color: <?= $badgeColor ?>; font-size: 0.75rem; white-space: nowrap;"><?= htmlspecialchars($interno['consecutivo']) ?></span>
                                     <span style="color: var(--text-primary); font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                         <?= htmlspecialchars($interno['titulo']) ?>
                                     </span>
-                                    <span style="font-size: 0.7rem; color: #7e22ce; background: #f3e8ff; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 600; white-space: nowrap;">
-                                        🔓 Interno
+                                    <span style="font-size: 0.7rem; color: <?= $badgeColor ?>; background: <?= $badgeBg ?>; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 600; white-space: nowrap;">
+                                        <?= $badgeText ?>
                                     </span>
                                     <span style="font-size: 0.68rem; color: var(--text-muted); white-space: nowrap;">
                                         <?= date('d/m H:i', strtotime($interno['created_at'])) ?>

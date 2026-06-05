@@ -58,24 +58,14 @@
                     <!-- Worker tickets -->
                     <div style="padding: 0.5rem;">
                         <?php foreach ($worker['tickets'] as $idx => $tt): ?>
-                            <?php
-                                // Calcular tiempo transcurrido
-                                $created = new DateTime($tt['created_at']);
-                                $now = new DateTime();
-                                $diff = $now->diff($created);
-                                if ($diff->days > 0) {
-                                    $elapsed = $diff->days . 'd ' . $diff->h . 'h';
-                                } elseif ($diff->h > 0) {
-                                    $elapsed = $diff->h . 'h ' . $diff->i . 'min';
-                                } else {
-                                    $elapsed = $diff->i . ' min';
-                                }
-                            ?>
                             <div style="padding: 0.65rem 0.75rem; <?= $idx > 0 ? 'border-top: 1px solid rgba(0,0,0,0.05);' : '' ?>">
                                 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
                                     <div style="flex: 1; min-width: 0;">
-                                        <div style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary); margin-bottom: 0.15rem;">
+                                        <div style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary); margin-bottom: 0.15rem; display: flex; align-items: center; gap: 0.4rem;">
                                             <?= htmlspecialchars($tt['titulo']) ?>
+                                            <?php if ($tt['estado'] === 'Pausado'): ?>
+                                                <span style="background: #e2e8f0; color: #475569; font-size: 0.6rem; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 600;">⏸ PAUSADO</span>
+                                            <?php endif; ?>
                                         </div>
                                         <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
                                             <?= htmlspecialchars($tt['descripcion']) ?>
@@ -84,7 +74,7 @@
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.4rem;">
                                     <span style="font-family: monospace; font-size: 0.7rem; color: #7e22ce; font-weight: 600;"><?= htmlspecialchars($tt['consecutivo']) ?></span>
-                                    <span style="font-size: 0.7rem; color: var(--text-muted);">⏱ <?= $elapsed ?></span>
+                                    <span style="font-size: 0.7rem; color: var(--text-muted);">⏱ <?= TicketInterno::formatSegundos(TicketInterno::getTrabajoSegundos($tt)) ?></span>
                                     <span style="font-size: 0.7rem; color: var(--text-muted);"><?= date('d/m H:i', strtotime($tt['created_at'])) ?></span>
                                 </div>
                             </div>
@@ -128,18 +118,6 @@
                 </thead>
                 <tbody>
                     <?php foreach ($ticketsEnProceso as $t): ?>
-                        <?php
-                            $created = new DateTime($t['created_at']);
-                            $now = new DateTime();
-                            $diff = $now->diff($created);
-                            if ($diff->days > 0) {
-                                $elapsed = $diff->days . 'd ' . $diff->h . 'h';
-                            } elseif ($diff->h > 0) {
-                                $elapsed = $diff->h . 'h ' . $diff->i . 'min';
-                            } else {
-                                $elapsed = $diff->i . ' min';
-                            }
-                        ?>
                         <tr>
                             <td class="td-consecutivo" style="color: #7e22ce;"><?= htmlspecialchars($t['consecutivo']) ?></td>
                             <td style="font-weight: 600; font-size: 0.95rem;"><?= htmlspecialchars($t['titulo']) ?></td>
@@ -152,16 +130,37 @@
                                 <?= date('d/m/Y H:i', strtotime($t['created_at'])) ?>
                             </td>
                             <td style="font-size: 0.8rem; white-space: nowrap;">
-                                <span style="background: #fef3c7; color: #92400e; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 600; font-size: 0.75rem;">
-                                    ⏱ <?= $elapsed ?>
-                                </span>
+                                <?php if ($t['estado'] === 'En proceso'): ?>
+                                    <span style="background: #dbeafe; color: #1e40af; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 600; font-size: 0.75rem;">
+                                        ⏱ <?= TicketInterno::formatSegundos(TicketInterno::getTrabajoSegundos($t)) ?>
+                                    </span>
+                                <?php else: ?>
+                                    <span style="background: #f1f5f9; color: #475569; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 600; font-size: 0.75rem;">
+                                        ⏸ <?= TicketInterno::formatSegundos(TicketInterno::getTrabajoSegundos($t)) ?>
+                                    </span>
+                                <?php endif; ?>
                             </td>
                             <td>
-                                <span class="badge badge-interno" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">
-                                    En proceso
-                                </span>
+                                <?php if ($t['estado'] === 'En proceso'): ?>
+                                    <span class="badge badge-interno" style="font-size: 0.75rem; padding: 0.25rem 0.5rem; background: #dbeafe; color: #1e40af;">
+                                        En proceso
+                                    </span>
+                                <?php else: ?>
+                                    <span class="badge badge-interno" style="font-size: 0.75rem; padding: 0.25rem 0.5rem; background: #e2e8f0; color: #475569;">
+                                        Pausado
+                                    </span>
+                                <?php endif; ?>
                             </td>
-                            <td class="td-actions">
+                            <td class="td-actions" style="display: flex; gap: 0.5rem; justify-content: flex-end; align-items: center;">
+                                <?php if ($t['estado'] === 'En proceso'): ?>
+                                    <a href="index.php?c=ticketInterno&a=pause&id=<?= $t['id'] ?>" class="btn" style="background: #f59e0b; color: white; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2); padding: 0.4rem 0.8rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 6px; text-decoration: none; font-weight: 500;">
+                                        ⏸ Pausar
+                                    </a>
+                                <?php else: ?>
+                                    <a href="index.php?c=ticketInterno&a=resume&id=<?= $t['id'] ?>" class="btn" style="background: #3b82f6; color: white; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2); padding: 0.4rem 0.8rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 6px; text-decoration: none; font-weight: 500;">
+                                        ▶ Reanudar
+                                    </a>
+                                <?php endif; ?>
                                 <a href="index.php?c=ticketInterno&a=resolve&id=<?= $t['id'] ?>" class="btn btn-primary" style="background: #10b981; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2); padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="return confirm('¿Estás seguro de marcar esta actividad como resuelta?')">
                                     ✓ Completar
                                 </a>
@@ -190,7 +189,7 @@
         <!-- Date Filter -->
         <div style="display: flex; align-items: center; gap: 0.5rem;">
             <label for="filtro-fecha-resuelto" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap;">📅 Filtrar por fecha:</label>
-            <input type="date" id="filtro-fecha-resuelto" style="padding: 0.35rem 0.6rem; border: 1px solid var(--border-glass); border-radius: 8px; font-family: var(--font-sans); font-size: 0.85rem; color: var(--text-primary); background: #fff; cursor: pointer; outline: none; transition: border-color 0.2s, box-shadow 0.2s;" onfocus="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 0 3px var(--accent-glow)';" onblur="this.style.borderColor='var(--border-glass)'; this.style.boxShadow='none';">
+            <input type="date" id="filtro-fecha-resuelto" value="<?= date('Y-m-d') ?>" style="padding: 0.35rem 0.6rem; border: 1px solid var(--border-glass); border-radius: 8px; font-family: var(--font-sans); font-size: 0.85rem; color: var(--text-primary); background: #fff; cursor: pointer; outline: none; transition: border-color 0.2s, box-shadow 0.2s;" onfocus="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 0 3px var(--accent-glow)';" onblur="this.style.borderColor='var(--border-glass)'; this.style.boxShadow='none';">
             <button id="btn-limpiar-fecha" onclick="limpiarFiltroFecha()" style="display: none; padding: 0.35rem 0.6rem; border: 1px solid var(--border-glass); border-radius: 8px; background: #fff; color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.8rem; cursor: pointer; transition: all 0.2s; white-space: nowrap;" onmouseover="this.style.background='var(--danger-bg)'; this.style.color='var(--danger)'; this.style.borderColor='#fecaca'" onmouseout="this.style.background='#fff'; this.style.color='var(--text-secondary)'; this.style.borderColor='var(--border-glass)'">
                 ✕ Limpiar
             </button>
@@ -226,19 +225,6 @@
                 </thead>
                 <tbody id="resueltos-tbody">
                     <?php foreach ($ticketsResueltos as $t): ?>
-                        <?php
-                            // Calcular duración entre creación y resolución
-                            $createdDt = new DateTime($t['created_at']);
-                            $resolvedDt = new DateTime($t['resolved_at']);
-                            $dur = $createdDt->diff($resolvedDt);
-                            if ($dur->days > 0) {
-                                $duration = $dur->days . 'd ' . $dur->h . 'h';
-                            } elseif ($dur->h > 0) {
-                                $duration = $dur->h . 'h ' . $dur->i . 'min';
-                            } else {
-                                $duration = $dur->i . ' min';
-                            }
-                        ?>
                         <tr data-resolved-date="<?= date('Y-m-d', strtotime($t['resolved_at'])) ?>">
                             <td class="td-consecutivo" style="color: var(--text-muted);"><?= htmlspecialchars($t['consecutivo']) ?></td>
                             <td style="font-weight: 500; font-size: 0.95rem; color: var(--text-secondary);"><?= htmlspecialchars($t['titulo']) ?></td>
@@ -255,7 +241,7 @@
                             </td>
                             <td style="font-size: 0.8rem; white-space: nowrap;">
                                 <span style="background: var(--success-bg); color: var(--success); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 600; font-size: 0.75rem;">
-                                    <?= $duration ?>
+                                    <?= TicketInterno::formatSegundos(TicketInterno::getTrabajoSegundos($t)) ?>
                                 </span>
                             </td>
                             <td>
@@ -286,8 +272,14 @@
         filtrarPorFecha('');
     };
 
+    // Aplicar filtro por defecto en carga
+    if (fechaInput.value) {
+        filtrarPorFecha(fechaInput.value);
+    }
+
     function filtrarPorFecha(fecha) {
         const tbody = document.getElementById('resueltos-tbody');
+        if (!tbody) return;
         const rows = tbody.querySelectorAll('tr[data-resolved-date]');
         const noResults = document.getElementById('resueltos-no-results');
         const tableWrapper = document.getElementById('resueltos-table-wrapper');
@@ -306,11 +298,11 @@
 
         // Show/hide no results message
         if (fecha && visible === 0) {
-            noResults.style.display = 'block';
-            tableWrapper.style.display = 'none';
+            if (noResults) noResults.style.display = 'block';
+            if (tableWrapper) tableWrapper.style.display = 'none';
         } else {
-            noResults.style.display = 'none';
-            tableWrapper.style.display = '';
+            if (noResults) noResults.style.display = 'none';
+            if (tableWrapper) tableWrapper.style.display = '';
         }
 
         // Update count badge
