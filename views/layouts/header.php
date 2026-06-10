@@ -53,9 +53,9 @@
                         </div>
                         <div style="border-left: 1px solid rgba(255, 255, 255, 0.25); padding-left: 0.6rem; margin-left: 0.2rem;">
                             <form method="POST" action="index.php?c=usuario&a=updateDisponibilidad" style="margin: 0; display: flex; align-items: center;">
-                                <select name="disponibilidad" onchange="this.form.submit()" style="background: rgba(0, 0, 0, 0.25); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 4px; padding: 2px 4px; font-size: 0.75rem; outline: none; cursor: pointer; font-weight: 500; font-family: var(--font-sans);">
-                                    <option value="Disponible" style="color: var(--text-primary); background: #ffffff;" <?= ($_SESSION['user']['disponibilidad'] ?? 'Disponible') === 'Disponible' ? 'selected' : '' ?>>🟢 Activo</option>
-                                    <option value="No Disponible" style="color: var(--text-primary); background: #ffffff;" <?= ($_SESSION['user']['disponibilidad'] ?? 'Disponible') === 'No Disponible' ? 'selected' : '' ?>>🔴 Fuera de Turno</option>
+                                <select name="disponibilidad" onchange="this.form.submit()" class="status-selector">
+                                    <option value="Disponible" <?= ($_SESSION['user']['disponibilidad'] ?? 'Disponible') === 'Disponible' ? 'selected' : '' ?>>🟢 Activo</option>
+                                    <option value="No Disponible" <?= ($_SESSION['user']['disponibilidad'] ?? 'Disponible') === 'No Disponible' ? 'selected' : '' ?>>🔴 Fuera de Turno</option>
                                 </select>
                             </form>
                         </div>
