@@ -86,7 +86,8 @@
                     $areas = [
                         'Sistemas', 'RH', 'Gerencia', 'Contabilidad', 'Dirección',
                         'Almacén', 'Atención a Cliente', 'Calidad', 'Compras',
-                        'Finanzas', 'Legal', 'Logística', 'Marketing', 'Operaciones', 'Ventas'
+                        'Finanzas', 'Legal', 'Logística', 'Marketing', 'Operaciones', 'Ventas',
+                        'Administración'
                     ];
                     foreach ($areas as $a):
                     ?>
