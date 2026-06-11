@@ -342,3 +342,59 @@
     "status": "Logged & Simulated Successfully (Direct Client notification)"
 }
 ---
+{
+    "timestamp": "2026-06-11 10:39:54",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-026\n• *Empresa:* Einsur\n• *Área:* Finanzas\n• *Prioridad:* Baja\n• *Solicitante:* Juan (prueba@gmail.com)\n• *Celular:* 9211234589\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-11 10:40:03",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-027\n• *Empresa:* Einsur\n• *Área:* Finanzas\n• *Prioridad:* Baja\n• *Solicitante:* Juan (prueba@gmail.com)\n• *Celular:* 9211234589\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-11 10:42:40",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-028\n• *Empresa:* Einsur\n• *Área:* Finanzas\n• *Prioridad:* Baja\n• *Solicitante:* Juan (prueba@gmail.com)\n• *Celular:* 9211234589\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-11 10:42:50",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-029\n• *Empresa:* Einsur\n• *Área:* Finanzas\n• *Prioridad:* Baja\n• *Solicitante:* Juan (prueba@gmail.com)\n• *Celular:* 9211234589\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-11 10:43:00",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-030\n• *Empresa:* Einsur\n• *Área:* Finanzas\n• *Prioridad:* Baja\n• *Solicitante:* Juan (prueba@gmail.com)\n• *Celular:* 9211234589\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-11 10:43:24",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-031\n• *Empresa:* Einsur\n• *Área:* Finanzas\n• *Prioridad:* Baja\n• *Solicitante:* Juan (prueba@gmail.com)\n• *Celular:* 9211234589\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-11 10:51:21",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-011\n• *Empresa:* Einsur\n• *Área:* Finanzas\n• *Prioridad:* Baja\n• *Solicitante:* Juan (prueba@gmail.com)\n• *Celular:* 9211234589\n• *Detalles:* Falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---

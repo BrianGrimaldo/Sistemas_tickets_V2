@@ -53,7 +53,7 @@
     <?php endif; ?>
 
     <div class="card">
-        <form action="index.php?c=ticket&a=create" method="POST" enctype="multipart/form-data">
+        <form id="create-ticket-form" action="index.php?c=ticket&a=create" method="POST" enctype="multipart/form-data">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
                 <div class="form-group">
                     <label for="nombre_solicitante">Nombre Completo</label>
@@ -198,12 +198,87 @@
             </div>
 
             <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-                <button type="submit" class="btn btn-primary" style="flex: 1;">Enviar Solicitud</button>
-                <a href="index.php" class="btn btn-secondary">Regresar</a>
+                <button type="submit" id="btn-submit-ticket" class="btn btn-primary" style="flex: 1; position: relative;">
+                    <span id="btn-text">Enviar Solicitud</span>
+                    <span id="btn-loader" style="display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spin-anim"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>
+                    </span>
+                </button>
+                <a href="index.php" id="btn-cancel" class="btn btn-secondary">Regresar</a>
             </div>
         </form>
     </div>
 </div>
+
+<!-- Fullscreen Loader Overlay -->
+<div id="fullscreen-loader-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(6px); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+    <div style="background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 15px 50px rgba(0,0,0,0.1); text-align: center; display: flex; flex-direction: column; align-items: center; max-width: 90%; border: 1px solid rgba(0,0,0,0.05); transform: translateY(10px); animation: slideUpFade 0.4s ease forwards;">
+        <div style="position: relative; width: 72px; height: 72px; margin-bottom: 1.5rem;">
+            <!-- Fondo suave -->
+            <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--primary); opacity: 0.1;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+            <!-- Spinner rotando -->
+            <svg class="spin-anim" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 0 1 10 10"></path>
+            </svg>
+            <!-- Icono central estático -->
+            <svg style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--primary); opacity: 0.8;" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+        </div>
+        <h3 style="margin: 0 0 0.5rem 0; font-size: 1.3rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px;">Creando Ticket...</h3>
+        <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary); max-width: 280px; line-height: 1.5;">Estamos notificando al equipo de soporte, por favor espera unos segundos.</p>
+    </div>
+</div>
+
+<style>
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.spin-anim { animation: spin 1s linear infinite; }
+@keyframes slideUpFade {
+    0% { transform: translateY(15px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('create-ticket-form');
+    const submitBtn = document.getElementById('btn-submit-ticket');
+    const overlay = document.getElementById('fullscreen-loader-overlay');
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            // Prevenir doble envío si ya se hizo clic
+            if (form.dataset.submitted === 'true') {
+                e.preventDefault();
+                return;
+            }
+            
+            form.dataset.submitted = 'true';
+            
+            // Usar setTimeout para asegurar que el evento submit no se bloquee en algunos navegadores
+            setTimeout(() => {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.style.opacity = '0.8';
+                    submitBtn.style.cursor = 'wait';
+                }
+                
+                // Mostrar overlay fullscreen
+                if (overlay) {
+                    overlay.style.display = 'flex';
+                    // Pequeño delay para permitir que el display flex aplique antes de la transición de opacidad
+                    setTimeout(() => {
+                        overlay.style.opacity = '1';
+                    }, 10);
+                }
+            }, 10);
+        });
+    }
+});
+</script>
 
 <script>
 window.BASE_URL = '<?= BASE_URL ?>';
