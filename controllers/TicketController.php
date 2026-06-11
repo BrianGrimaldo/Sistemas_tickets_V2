@@ -450,6 +450,30 @@ class TicketController {
         exit;
     }
 
+    public function ajaxMarcarTodasLeidas() {
+        header('Content-Type: application/json');
+        
+        if (!isset($_SESSION['user'])) {
+            echo json_encode(['success' => false, 'error' => 'No autorizado']);
+            exit;
+        }
+
+        $workerId = $_SESSION['user']['id'];
+        
+        try {
+            // Marcar todas las notificaciones de nuevos tickets como leídas
+            $this->notificacionModel->marcarTodasComoLeidas($workerId);
+            
+            // Marcar todos los mensajes nuevos como leídos
+            $this->mensajeModel->marcarTodosComoLeidosPorTrabajador($workerId);
+            
+            echo json_encode(['success' => true]);
+        } catch (Exception $e) {
+            echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+        }
+        exit;
+    }
+
     private function processMultipleUploads($inputName, &$error) {
         if (!isset($_FILES[$inputName])) {
             return null;

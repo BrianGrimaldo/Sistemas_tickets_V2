@@ -101,4 +101,18 @@ class Notificacion {
             'usuario_id' => $usuarioId
         ]);
     }
+
+    /**
+     * Marca como leídas TODAS las notificaciones de nuevos tickets para un trabajador específico.
+     */
+    public function marcarTodasComoLeidas($usuarioId) {
+        $stmt = $this->db->prepare("
+            UPDATE notificaciones_nuevos_tickets 
+            SET leido = 1 
+            WHERE usuario_id = :usuario_id AND leido = 0
+        ");
+        return $stmt->execute([
+            'usuario_id' => $usuarioId
+        ]);
+    }
 }

@@ -126,6 +126,7 @@ function pollNotifications() {
             const countText = document.getElementById('notif-count-text');
             const list = document.getElementById('notif-list');
             const emptyEl = document.getElementById('notif-empty');
+            const btnMarcarLeidas = document.getElementById('btn-marcar-leidas');
             const count = data.count || 0;
 
             // Update badge
@@ -133,9 +134,11 @@ function pollNotifications() {
                 if (count > 0) {
                     badge.style.display = 'block';
                     badge.textContent = count > 99 ? '99+' : count;
+                    if (btnMarcarLeidas) btnMarcarLeidas.style.display = 'flex';
                 } else {
                     badge.style.display = 'none';
                     badge.textContent = '0';
+                    if (btnMarcarLeidas) btnMarcarLeidas.style.display = 'none';
                 }
             }
             if (countText) {
@@ -213,3 +216,32 @@ function pollNotifications() {
 // Iniciar polling cada 5 segundos
 setInterval(pollNotifications, 5000);
 pollNotifications();
+
+/**
+ * Función para marcar todas las notificaciones como leídas
+ */
+function marcarTodasLeidas() {
+    const btn = document.getElementById('btn-marcar-leidas');
+    if (btn) btn.disabled = true;
+    
+    fetch('index.php?c=ticket&a=ajaxMarcarTodasLeidas', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            // Forzar actualización de notificaciones para borrar todo
+            pollNotifications();
+        } else {
+            console.error('Error al marcar notificaciones:', data.error);
+            if (btn) btn.disabled = false;
+        }
+    })
+    .catch(e => {
+        console.error('Error de red:', e);
+        if (btn) btn.disabled = false;
+    });
+}

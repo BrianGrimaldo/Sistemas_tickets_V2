@@ -75,7 +75,13 @@
                         <div id="notif-dropdown" style="display: none; position: absolute; top: calc(100% + 10px); right: 0; width: 360px; background: #ffffff; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.18); z-index: 9999; overflow: hidden; border: 1px solid rgba(0,0,0,0.08);">
                             <div style="padding: 0.9rem 1rem; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center;">
                                 <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--text-primary);">🔔 Notificaciones</h4>
-                                <span id="notif-count-text" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">0 mensajes</span>
+                                <div style="display: flex; gap: 0.75rem; align-items: center;">
+                                    <button onclick="marcarTodasLeidas()" id="btn-marcar-leidas" style="background: var(--accent-light); border: 1px solid rgba(43,58,142,0.1); padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.72rem; color: var(--accent); font-weight: 600; cursor: pointer; transition: all 0.2s; display: none; align-items: center; gap: 0.25rem;" onmouseover="this.style.background='var(--accent)'; this.style.color='#fff'" onmouseout="this.style.background='var(--accent-light)'; this.style.color='var(--accent)'">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        Marcar leídas
+                                    </button>
+                                    <span id="notif-count-text" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">0 mensajes</span>
+                                </div>
                             </div>
                             <div id="notif-list" style="max-height: 320px; overflow-y: auto;">
                                 <div id="notif-empty" style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.85rem;">

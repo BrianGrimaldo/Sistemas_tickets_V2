@@ -129,4 +129,19 @@ class TicketMensaje {
         $stmt->execute(['trabajador_id' => $trabajadorId]);
         return $stmt->fetchAll();
     }
+
+    /**
+     * Marca como leídos todos los mensajes de solicitantes en tickets asignados a un trabajador.
+     */
+    public function marcarTodosComoLeidosPorTrabajador($trabajadorId) {
+        $stmt = $this->db->prepare("
+            UPDATE ticket_mensajes m
+            INNER JOIN tickets t ON m.ticket_id = t.id
+            SET m.leido = 1
+            WHERE t.trabajador_id = :trabajador_id
+              AND m.remitente = 'solicitante'
+              AND m.leido = 0
+        ");
+        return $stmt->execute(['trabajador_id' => $trabajadorId]);
+    }
 }
