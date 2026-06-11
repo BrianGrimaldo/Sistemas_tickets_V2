@@ -74,9 +74,9 @@
                     <div class="detail-value"><?= htmlspecialchars($ticket['empresa'] ?? '') ?></div>
                 </div>
 
-                <div class="detail-section">
+                <div class="detail-section" style="min-width: 0;">
                     <div class="detail-label">Correo Solicitante</div>
-                    <div class="detail-value"><?= htmlspecialchars($ticket['correo_solicitante']) ?></div>
+                    <div class="detail-value" style="word-break: break-all; white-space: normal; overflow-wrap: break-word;"><?= htmlspecialchars($ticket['correo_solicitante']) ?></div>
                 </div>
                 
                 <div class="detail-section">

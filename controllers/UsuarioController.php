@@ -56,6 +56,12 @@ class UsuarioController {
     }
 
     public function edit() {
+        $correos_autorizados = ['sistemas@einsursupply.com', 'aux3.sistemas@einsursupply.com'];
+        if (!in_array($_SESSION['user']['correo'], $correos_autorizados)) {
+            header('Location: index.php?c=usuario&a=index');
+            exit;
+        }
+
         $id = $_GET['id'] ?? null;
         if (!$id) {
             header('Location: index.php?c=usuario&a=index');

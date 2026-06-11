@@ -398,3 +398,27 @@
     "status": "Logged & Simulated Successfully (Direct Client notification)"
 }
 ---
+{
+    "timestamp": "2026-06-11 16:28:52",
+    "recipient_phone": "No provisto",
+    "recipient_name": "Administración de Sistemas",
+    "message": "⚠️ *Einsur Global - Nuevo Ticket* ⚠️\n\n• *Ticket:* EINSUR-2026-IT-012\n• *Empresa:* einsur\n• *Área:* Logística\n• *Prioridad:* Media\n• *Solicitante:* juan (coore@prueba1323123213213213221213121321.com)\n• *Celular:* 11111\n• *Detalles:* falla",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-11 16:53:25",
+    "recipient_phone": "11111",
+    "recipient_name": "coore@prueba1323123213213213221213121321.com",
+    "message": "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-012* ya está siendo atendido por el *Área de Sistemas*.\n\n• *Estado:* En proceso\n\n✅ El equipo de soporte se encuentra listo y comenzará a atender tu reporte de inmediato.\n\nEl equipo de soporte se pondrá en contacto pronto. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---
+{
+    "timestamp": "2026-06-11 16:53:38",
+    "recipient_phone": "11111",
+    "recipient_name": "coore@prueba1323123213213213221213121321.com",
+    "message": "✅ *Einsur Global - Ticket Resuelto* ✅\n\nHola! Te informamos que tu ticket *EINSUR-2026-IT-012* ha sido resuelto con éxito.\n\n• *Detalles de Solución:* solución\n• *Atendido por:* Área de Sistemas\n\nCualquier duda o comentario, puedes responder por esta vía. ¡Gracias!",
+    "status": "Logged & Simulated Successfully (Direct Client notification)"
+}
+---

@@ -13,6 +13,7 @@
 
 .detail-section {
     margin-bottom: 1.5rem;
+    min-width: 0;
 }
 
 .detail-label {
@@ -31,6 +32,8 @@
     border: 1px solid var(--border-glass);
     padding: 0.75rem;
     border-radius: 8px;
+    overflow-wrap: break-word;
+    word-break: break-all;
 }
 
 .detail-value-desc {
