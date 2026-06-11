@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-primary: #f5f7fa;
+    --bg-secondary: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.85);
+    --bg-glass-card: #ffffff;
+    --border-glass: #e2e6ed;
+    --border-focus: #2b3a8e;
+    --text-primary: #1e2a4a;
+    --text-secondary: #5a6580;
+    --text-muted: #8c95a8;
+    --accent: #2b3a8e;
+    --accent-glow: rgba(43, 58, 142, 0.12);
+    --accent-hover: #3a4db0;
+    --accent-light: #eef0f9;
+    --gold: #d4a017;
+    --gold-light: #fdf8ec;
+    --success: #0d9668;
+    --success-bg: #ecfdf5;
+    --warning: #c88a04;
+    --warning-bg: #fefce8;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --info: #2563eb;
+    --info-bg: #eff6ff;
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}

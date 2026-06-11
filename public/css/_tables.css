@@ -1,0 +1,52 @@
+/* Responsive Table */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+th,
+td {
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+th {
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: var(--accent-light);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.td-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.td-consecutivo {
+    font-family: monospace;
+    font-weight: 600;
+    color: var(--accent);
+}

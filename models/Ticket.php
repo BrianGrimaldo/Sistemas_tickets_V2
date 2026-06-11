@@ -218,7 +218,7 @@ class Ticket {
         }
 
         if (!empty($filters['search'])) {
-            $query .= " AND (t.consecutivo LIKE :search OR t.correo_solicitante LIKE :search OR t.nombre_solicitante LIKE :search OR t.empresa LIKE :search OR t.descripcion_soporte LIKE :search OR t.area LIKE :search)";
+            $query .= " AND CONCAT(t.consecutivo, ' ', t.correo_solicitante, ' ', t.nombre_solicitante, ' ', t.empresa, ' ', t.descripcion_soporte, ' ', t.area) LIKE :search";
             $params['search'] = '%' . $filters['search'] . '%';
         }
 

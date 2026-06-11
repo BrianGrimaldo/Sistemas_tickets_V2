@@ -1,0 +1,183 @@
+/* Workers Index Page Inline Styles */
+.workers-index-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Worker Card */
+.workers-card {
+    background: #ffffff;
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.workers-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+}
+
+/* Worker Header */
+.workers-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.workers-avatar-container {
+    position: relative;
+}
+
+.workers-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.workers-online-status {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+/* Worker Info */
+.workers-info {
+    flex: 1;
+    min-width: 180px;
+}
+
+.workers-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.workers-details {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.2rem;
+    flex-wrap: wrap;
+}
+
+.workers-position {
+    background: rgba(43, 58, 142, 0.08);
+    color: var(--accent);
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border: 1px solid rgba(43, 58, 142, 0.12);
+}
+
+.workers-email {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Status Badges */
+.workers-status-badges {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.workers-offline-badge {
+    font-size: 0.72rem;
+    text-transform: none;
+    letter-spacing: normal;
+    padding: 0.2rem 0.5rem;
+    animation: none;
+}
+
+/* Active Tickets Section */
+.workers-tickets-section {
+    margin-top: 1rem;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 1rem;
+}
+
+.workers-tickets-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.workers-tickets-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Internal Ticket Item */
+.workers-interno-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.82rem;
+}
+
+.workers-interno-item.paused {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.workers-interno-item.active {
+    background: #faf5ff;
+    border-color: #e9d5ff;
+}
+
+.workers-interno-number {
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.workers-interno-title {
+    color: var(--text-primary);
+    font-weight: 500;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.workers-interno-status {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.workers-interno-time {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}

@@ -1,0 +1,77 @@
+/* Create Ticket Internal Page Inline Styles */
+.create-interno-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.create-interno-header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.create-interno-title {
+    color: #7e22ce;
+}
+
+.create-interno-description {
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.create-interno-alert {
+    margin-bottom: 1.5rem;
+}
+
+/* Create Ticket Form */
+.create-ticket-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.create-ticket-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.create-ticket-title {
+    margin-bottom: 0.5rem;
+}
+
+.create-ticket-description {
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.create-ticket-alert {
+    margin-bottom: 1.5rem;
+}
+
+/* Edit Worker Page */
+.edit-worker-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.edit-worker-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.edit-worker-title {
+    margin-bottom: 0.5rem;
+}
+
+.edit-worker-description {
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.edit-worker-alert {
+    margin-bottom: 1.5rem;
+}
+
+/* Create Worker Page */
+.create-worker-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
