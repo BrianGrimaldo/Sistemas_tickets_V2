@@ -15,7 +15,7 @@ class UsuarioController {
     public function index() {
         require_once __DIR__ . '/../models/TicketInterno.php';
         $ticketInternoModel = new TicketInterno();
-        $ticketInternoModel->checkAndAutoCloseTickets();
+        $ticketInternoModel->checkAndAutoPauseTickets();
 
         $trabajadores = $this->usuarioModel->getAll();
         require_once __DIR__ . '/../views/trabajadores/index.php';

@@ -257,13 +257,13 @@ class TicketInterno {
     }
 
     /**
-     * Revisa todos los tickets internos activos ('En proceso' o 'Pausado') de todos los usuarios
-     * y los cierra automáticamente si ha pasado su umbral de las 6:00 PM.
+     * Revisa todos los tickets internos activos ('En proceso') de todos los usuarios
+     * y los PAUSA automáticamente si ha pasado su umbral de las 6:00 PM.
      */
-    public function checkAndAutoCloseTickets() {
+    public function checkAndAutoPauseTickets() {
         $stmt = $this->db->query("
             SELECT * FROM tickets_internos 
-            WHERE estado IN ('En proceso', 'Pausado')
+            WHERE estado = 'En proceso'
         ");
         $tickets = $stmt->fetchAll();
         
@@ -273,21 +273,18 @@ class TicketInterno {
             $threshold = $this->getAutoCloseThreshold($t);
             if ($now >= $threshold) {
                 $acumulado = (int)$t['acumulado_segundos'];
-                if ($t['estado'] === 'En proceso') {
-                    $referenceTime = new DateTime($t['resumed_at'] ?? $t['created_at']);
-                    $diffSeconds = $threshold->getTimestamp() - $referenceTime->getTimestamp();
-                    if ($diffSeconds > 0) {
-                        $acumulado += $diffSeconds;
-                    }
+                $referenceTime = new DateTime($t['resumed_at'] ?? $t['created_at']);
+                $diffSeconds = $threshold->getTimestamp() - $referenceTime->getTimestamp();
+                if ($diffSeconds > 0) {
+                    $acumulado += $diffSeconds;
                 }
                 
                 $stmtClose = $this->db->prepare("
                     UPDATE tickets_internos 
-                    SET estado = 'Resuelto', resolved_at = :resolved_at, acumulado_segundos = :acumulado
+                    SET estado = 'Pausado', acumulado_segundos = :acumulado
                     WHERE id = :id
                 ");
                 $stmtClose->execute([
-                    'resolved_at' => $threshold->format('Y-m-d H:i:s'),
                     'acumulado' => $acumulado,
                     'id' => $t['id']
                 ]);

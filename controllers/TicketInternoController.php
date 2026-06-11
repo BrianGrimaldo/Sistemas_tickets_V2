@@ -10,7 +10,7 @@ class TicketInternoController {
             exit;
         }
         $this->ticketInternoModel = new TicketInterno();
-        $this->ticketInternoModel->checkAndAutoCloseTickets();
+        $this->ticketInternoModel->checkAndAutoPauseTickets();
     }
 
     /**
