@@ -7,10 +7,15 @@
 const fechaInput = document.getElementById('filtro-fecha-resuelto');
 
 if (fechaInput) {
-    // Establecer fecha actual como default
+    // Escuchar cambios
     fechaInput.addEventListener('change', function() {
         filtrarPorFecha(this.value);
     });
+    
+    // Filtrar automáticamente al cargar la página con la fecha por defecto
+    setTimeout(() => {
+        filtrarPorFecha(fechaInput.value);
+    }, 100);
 }
 
 /**
