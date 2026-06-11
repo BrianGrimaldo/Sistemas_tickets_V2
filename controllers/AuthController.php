@@ -30,7 +30,8 @@ class AuthController {
                         'nombre' => $user['nombre'],
                         'correo' => $user['correo'],
                         'puesto' => $user['puesto'],
-                        'disponibilidad' => $user['disponibilidad'] ?? 'Disponible'
+                        'disponibilidad' => $user['disponibilidad'] ?? 'Disponible',
+                        'empresa_acceso' => $user['empresa_acceso'] ?? 'Todas'
                     ];
                     header('Location: index.php?c=ticket&a=index');
                     exit;

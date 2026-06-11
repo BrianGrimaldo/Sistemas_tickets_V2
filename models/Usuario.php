@@ -15,6 +15,16 @@ class Usuario {
         } catch (PDOException $e) {
             // Silently ignore
         }
+
+        // Auto-migration: check if empresa_acceso column exists
+        try {
+            $stmt = $this->db->query("SHOW COLUMNS FROM usuarios LIKE 'empresa_acceso'");
+            if ($stmt->rowCount() == 0) {
+                $this->db->exec("ALTER TABLE usuarios ADD COLUMN empresa_acceso VARCHAR(100) NOT NULL DEFAULT 'Todas'");
+            }
+        } catch (PDOException $e) {
+            // Silently ignore
+        }
     }
 
     public function getByCorreo($correo) {
@@ -70,35 +80,38 @@ class Usuario {
         return $workers;
     }
 
-    public function create($nombre, $correo, $contrasena, $puesto) {
+    public function create($nombre, $correo, $contrasena, $puesto, $empresa_acceso = 'Todas') {
         $hashed = password_hash($contrasena, PASSWORD_BCRYPT);
-        $stmt = $this->db->prepare("INSERT INTO usuarios (nombre, correo, contrasena, puesto) VALUES (:nombre, :correo, :contrasena, :puesto)");
+        $stmt = $this->db->prepare("INSERT INTO usuarios (nombre, correo, contrasena, puesto, empresa_acceso) VALUES (:nombre, :correo, :contrasena, :puesto, :empresa_acceso)");
         return $stmt->execute([
             'nombre' => $nombre,
             'correo' => $correo,
             'contrasena' => $hashed,
-            'puesto' => $puesto
+            'puesto' => $puesto,
+            'empresa_acceso' => $empresa_acceso
         ]);
     }
 
-    public function update($id, $nombre, $correo, $puesto, $contrasena = null) {
+    public function update($id, $nombre, $correo, $puesto, $contrasena = null, $empresa_acceso = 'Todas') {
         if (!empty($contrasena)) {
             $hashed = password_hash($contrasena, PASSWORD_BCRYPT);
-            $stmt = $this->db->prepare("UPDATE usuarios SET nombre = :nombre, correo = :correo, contrasena = :contrasena, puesto = :puesto WHERE id = :id");
+            $stmt = $this->db->prepare("UPDATE usuarios SET nombre = :nombre, correo = :correo, contrasena = :contrasena, puesto = :puesto, empresa_acceso = :empresa_acceso WHERE id = :id");
             return $stmt->execute([
                 'id' => $id,
                 'nombre' => $nombre,
                 'correo' => $correo,
                 'contrasena' => $hashed,
-                'puesto' => $puesto
+                'puesto' => $puesto,
+                'empresa_acceso' => $empresa_acceso
             ]);
         } else {
-            $stmt = $this->db->prepare("UPDATE usuarios SET nombre = :nombre, correo = :correo, puesto = :puesto WHERE id = :id");
+            $stmt = $this->db->prepare("UPDATE usuarios SET nombre = :nombre, correo = :correo, puesto = :puesto, empresa_acceso = :empresa_acceso WHERE id = :id");
             return $stmt->execute([
                 'id' => $id,
                 'nombre' => $nombre,
                 'correo' => $correo,
-                'puesto' => $puesto
+                'puesto' => $puesto,
+                'empresa_acceso' => $empresa_acceso
             ]);
         }
     }

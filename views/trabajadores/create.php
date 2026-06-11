@@ -39,6 +39,17 @@
                 <input type="text" name="puesto" id="puesto" class="form-control" placeholder="Ej. Ingeniero de Soporte, Administrador de Redes" required value="<?= isset($_POST['puesto']) ? htmlspecialchars($_POST['puesto']) : '' ?>">
             </div>
 
+            <div class="form-group">
+                <label for="empresa_acceso">Acceso por Empresa</label>
+                <?php $empresas = ['Todas', 'Einsur supply', 'SCG', 'Prosime', 'PSV industrial', 'Cafe valentina', 'La casita do brasil', 'INNOVA', 'CVO', 'JVA', 'Otros']; ?>
+                <select name="empresa_acceso" id="empresa_acceso" class="form-control">
+                    <?php foreach ($empresas as $emp): ?>
+                        <option value="<?= $emp ?>" <?= (isset($_POST['empresa_acceso']) && $_POST['empresa_acceso'] === $emp) ? 'selected' : '' ?>><?= $emp === 'Todas' ? '🏢 Todas las empresas' : $emp ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <small style="color: var(--text-muted); display: block; margin-top: 0.25rem; font-size: 0.8rem;">Selecciona la empresa cuyos tickets podrá ver este trabajador.</small>
+            </div>
+
             <div style="display: flex; gap: 1rem; margin-top: 2rem;">
                 <button type="submit" class="btn btn-primary" style="flex: 1;">Registrar Trabajador</button>
                 <a href="index.php?c=usuario&a=index" class="btn btn-secondary">Cancelar</a>

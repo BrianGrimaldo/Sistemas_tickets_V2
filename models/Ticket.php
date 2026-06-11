@@ -123,6 +123,33 @@ class Ticket {
         return self::$prioridadMap[$tipo_solicitud] ?? 'Media';
     }
 
+    public static function normalizeEmpresa($input) {
+        $input = trim(strtolower($input));
+        if (empty($input)) return 'Otros';
+        
+        $mappings = [
+            'Einsur supply' => ['esu', 'einsur', 'masai'],
+            'SCG' => ['scg', 'servicios y calibraciones', 'servicio'],
+            'Prosime' => ['prosime'],
+            'PSV industrial' => ['psv'],
+            'Cafe valentina' => ['cafe', 'valentina'],
+            'La casita do brasil' => ['la casita'],
+            'INNOVA' => ['innova'],
+            'CVO' => ['cvo'],
+            'JVA' => ['jva']
+        ];
+
+        foreach ($mappings as $company => $keywords) {
+            foreach ($keywords as $keyword) {
+                if (strpos($input, strtolower($keyword)) !== false) {
+                    return $company;
+                }
+            }
+        }
+        
+        return 'Otros';
+    }
+
     public function generateConsecutivo() {
         $year = date('Y');
         $prefix = "EINSUR-" . $year . "-IT-";
@@ -143,6 +170,7 @@ class Ticket {
     public function create($nombre_solicitante, $empresa, $correo_solicitante, $telefono_solicitante, $area, $descripcion_soporte, $tipo_solicitud, $evidencia = null) {
         $consecutivo = $this->generateConsecutivo();
         $prioridad = self::getPrioridadByTipo($tipo_solicitud);
+        $empresa = self::normalizeEmpresa($empresa);
         
         $stmt = $this->db->prepare("
             INSERT INTO tickets (consecutivo, nombre_solicitante, empresa, correo_solicitante, telefono_solicitante, area, descripcion_soporte, prioridad, estado, tipo_solicitud, evidencia) 
@@ -197,6 +225,15 @@ class Ticket {
             WHERE 1=1
         ";
         $params = [];
+
+        // Filtro de empresa por sesión y filtro UI
+        if (isset($_SESSION['user']['empresa_acceso']) && $_SESSION['user']['empresa_acceso'] !== 'Todas') {
+            $query .= " AND t.empresa = :empresa_acceso";
+            $params['empresa_acceso'] = $_SESSION['user']['empresa_acceso'];
+        } elseif (!empty($filters['empresa'])) {
+            $query .= " AND t.empresa = :empresa";
+            $params['empresa'] = $filters['empresa'];
+        }
 
         if (!empty($filters['estado'])) {
             $query .= " AND t.estado = :estado";
@@ -293,7 +330,7 @@ class Ticket {
     }
 
     public function getCounts() {
-        $stmt = $this->db->query("
+        $query = "
             SELECT 
                 COUNT(*) as total,
                 SUM(CASE WHEN estado = 'Abierto' THEN 1 ELSE 0 END) as abiertos,
@@ -302,8 +339,22 @@ class Ticket {
                 SUM(CASE WHEN estado = 'Resuelto' THEN 1 ELSE 0 END) as resueltos,
                 SUM(CASE WHEN estado = 'Reabierto' THEN 1 ELSE 0 END) as reabiertos
             FROM tickets
-        ");
+            WHERE 1=1
+        ";
+        $params = [];
+
+        if (isset($_SESSION['user']['empresa_acceso']) && $_SESSION['user']['empresa_acceso'] !== 'Todas') {
+            $query .= " AND empresa = :empresa_acceso";
+            $params['empresa_acceso'] = $_SESSION['user']['empresa_acceso'];
+        } elseif (!empty($_GET['empresa'])) {
+            $query .= " AND empresa = :empresa";
+            $params['empresa'] = $_GET['empresa'];
+        }
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute($params);
         $res = $stmt->fetch();
+        
         return [
             'total' => (int)($res['total'] ?? 0),
             'abiertos' => (int)($res['abiertos'] ?? 0),

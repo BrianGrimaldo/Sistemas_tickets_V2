@@ -38,6 +38,7 @@ class TicketController {
             'search' => trim($_GET['search'] ?? ''),
             'fecha_desde' => $_GET['fecha_desde'] ?? '',
             'fecha_hasta' => $_GET['fecha_hasta'] ?? '',
+            'empresa' => $_GET['empresa'] ?? '',
         ];
 
         $tickets = $this->ticketModel->getAll($filters);

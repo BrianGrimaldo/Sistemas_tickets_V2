@@ -30,6 +30,7 @@ class UsuarioController {
             $correo = trim($_POST['correo'] ?? '');
             $contrasena = $_POST['contrasena'] ?? '';
             $puesto = trim($_POST['puesto'] ?? '');
+            $empresa_acceso = trim($_POST['empresa_acceso'] ?? 'Todas');
 
             if (empty($nombre) || empty($correo) || empty($contrasena) || empty($puesto)) {
                 $error = 'Todos los campos son obligatorios.';
@@ -41,7 +42,7 @@ class UsuarioController {
                 if ($existing) {
                     $error = 'El correo ya está registrado por otro trabajador.';
                 } else {
-                    $created = $this->usuarioModel->create($nombre, $correo, $contrasena, $puesto);
+                    $created = $this->usuarioModel->create($nombre, $correo, $contrasena, $puesto, $empresa_acceso);
                     if ($created) {
                         header('Location: index.php?c=usuario&a=index');
                         exit;
@@ -81,6 +82,7 @@ class UsuarioController {
             $correo = trim($_POST['correo'] ?? '');
             $contrasena = $_POST['contrasena'] ?? '';
             $puesto = trim($_POST['puesto'] ?? '');
+            $empresa_acceso = trim($_POST['empresa_acceso'] ?? 'Todas');
 
             if (empty($nombre) || empty($correo) || empty($puesto)) {
                 $error = 'Los campos Nombre, Correo y Puesto son obligatorios.';
@@ -92,13 +94,14 @@ class UsuarioController {
                 if ($existing && $existing['id'] != $id) {
                     $error = 'El correo ya está registrado por otro trabajador.';
                 } else {
-                    $updated = $this->usuarioModel->update($id, $nombre, $correo, $puesto, $contrasena ?: null);
+                    $updated = $this->usuarioModel->update($id, $nombre, $correo, $puesto, $contrasena ?: null, $empresa_acceso);
                     if ($updated) {
                         // Si el usuario editado es el actual logueado, actualizar la sesión
                         if ($_SESSION['user']['id'] == $id) {
                             $_SESSION['user']['nombre'] = $nombre;
                             $_SESSION['user']['correo'] = $correo;
                             $_SESSION['user']['puesto'] = $puesto;
+                            $_SESSION['user']['empresa_acceso'] = $empresa_acceso;
                         }
                         
                         header('Location: index.php?c=usuario&a=index');

@@ -1,8 +1,13 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
-
+<?php
+    $empresaActiva = $_SESSION['user']['empresa_acceso'] ?? 'Todas';
+    if ($empresaActiva === 'Todas' && !empty($_GET['empresa'])) {
+        $empresaActiva = $_GET['empresa'];
+    }
+?>
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
     <div>
-        <h1>Tablero de Tickets</h1>
+        <h1>Tablero de Tickets<?php if ($empresaActiva !== 'Todas'): ?> <span style="font-size: 0.6em; font-weight: 500; background: var(--accent-bg); color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 20px; vertical-align: middle; border: 1px solid rgba(43, 58, 142, 0.15);">🏢 <?= htmlspecialchars($empresaActiva) ?></span><?php endif; ?></h1>
         <p style="color: var(--text-secondary); margin-top: 0.25rem;">Visualiza, filtra y da seguimiento a los reportes de soporte.</p>
     </div>
     <a href="index.php?c=ticket&a=create" class="btn btn-primary">
@@ -110,6 +115,20 @@
                     <?php endforeach; ?>
                 </select>
             </div>
+
+            <?php if (($_SESSION['user']['empresa_acceso'] ?? 'Todas') === 'Todas'): ?>
+            <div class="filter-group">
+                <label for="empresa">Empresa</label>
+                <select name="empresa" id="empresa" class="form-control">
+                    <option value="">Todas las empresas</option>
+                    <?php 
+                    $empresasList = ['Einsur supply', 'SCG', 'Prosime', 'PSV industrial', 'Cafe valentina', 'La casita do brasil', 'INNOVA', 'CVO', 'JVA', 'Otros'];
+                    foreach ($empresasList as $emp): ?>
+                        <option value="<?= $emp ?>" <?= ($_GET['empresa'] ?? '') === $emp ? 'selected' : '' ?>><?= $emp ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <?php endif; ?>
         </div>
 
         <!-- Fila Secundaria (Fechas y Acciones) -->
