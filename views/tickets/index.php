@@ -1,4 +1,8 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
+<?php 
+$correos_autorizados = ['sistemas@einsursupply.com', 'aux3.sistemas@einsursupply.com'];
+$isSysAdmin = (isset($_SESSION['user']) && in_array($_SESSION['user']['correo'], $correos_autorizados)); 
+?>
 <?php
     $empresaActiva = $_SESSION['user']['empresa_acceso'] ?? 'Todas';
     if ($empresaActiva === 'Todas' && !empty($_GET['empresa'])) {
@@ -240,8 +244,13 @@
                                     <span style="color: var(--text-muted);">—</span>
                                 <?php endif; ?>
                             </td>
-                            <td class="td-actions">
+                            <td class="td-actions" style="display: flex; gap: 0.5rem; justify-content: flex-end; align-items: center;">
                                 <a href="index.php?c=ticket&a=show&id=<?= $t['id'] ?>" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Ver Detalles</a>
+                                <?php if ($isSysAdmin): ?>
+                                    <button class="btn-eliminar-ticket" data-id="<?= $t['id'] ?>" data-consecutivo="<?= htmlspecialchars($t['consecutivo']) ?>" title="Eliminar ticket" style="background: none; border: none; cursor: pointer; padding: 0.35rem; border-radius: 6px; color: #94a3b8; transition: all 0.2s; display: flex; align-items: center;" onmouseover="this.style.color='#ef4444'; this.style.background='#fef2f2';" onmouseout="this.style.color='#94a3b8'; this.style.background='none';">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                    </button>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -250,5 +259,34 @@
         </div>
     <?php endif; ?>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const deleteBtns = document.querySelectorAll('.btn-eliminar-ticket');
+    deleteBtns.forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const ticketId = this.getAttribute('data-id');
+            const consecutivo = this.getAttribute('data-consecutivo');
+
+            Swal.fire({
+                title: '¿Eliminar Ticket?',
+                text: `Estás a punto de eliminar el ticket ${consecutivo}. Esta acción no se puede deshacer.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = `index.php?c=ticket&a=delete&id=${ticketId}`;
+                }
+            });
+        });
+    });
+});
+</script>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

@@ -375,4 +375,9 @@ class Ticket {
         $stmt->execute(['trabajador_id' => $trabajador_id]);
         return $stmt->fetchAll();
     }
+
+    public function delete($id) {
+        $stmt = $this->db->prepare("DELETE FROM tickets WHERE id = :id");
+        return $stmt->execute(['id' => $id]);
+    }
 }

@@ -2,8 +2,9 @@
 // Iniciar la sesión de PHP
 session_start();
 
-// Definir BASE_URL para rutas absolutas
-define('BASE_URL', '/Sistemas-tickets/');
+// Definir BASE_URL para rutas absolutas dinámicamente (Soporta XAMPP y Banahosting)
+$baseUrl = str_replace('public/index.php', '', $_SERVER['SCRIPT_NAME']);
+define('BASE_URL', $baseUrl);
 
 // Configurar zona horaria a GMT-6 (Centroamérica)
 date_default_timezone_set('America/El_Salvador');

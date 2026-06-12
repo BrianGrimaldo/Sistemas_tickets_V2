@@ -555,6 +555,32 @@ class TicketController {
             return null;
         }
 
-        return json_encode($uploadedPaths, JSON_UNESCAPED_SLASHES);
+    }
+
+    public function delete() {
+        $this->checkAuth();
+
+        $correos_autorizados = ['sistemas@einsursupply.com', 'aux3.sistemas@einsursupply.com'];
+        if (!isset($_SESSION['user']) || !in_array($_SESSION['user']['correo'], $correos_autorizados)) {
+            die('Acción no autorizada.');
+        }
+
+        $id = $_GET['id'] ?? null;
+        if (!$id) {
+            header('Location: index.php?c=ticket&a=index');
+            exit;
+        }
+
+        $ticket = $this->ticketModel->getById($id);
+        if (!$ticket) {
+            die('Ticket no encontrado.');
+        }
+
+        if ($this->ticketModel->delete($id)) {
+            header('Location: index.php?c=ticket&a=index');
+            exit;
+        } else {
+            die('Error al eliminar el ticket.');
+        }
     }
 }

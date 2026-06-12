@@ -7,15 +7,15 @@
 const fechaInput = document.getElementById('filtro-fecha-resuelto');
 
 if (fechaInput) {
-    // Escuchar cambios
+    // Establecer fecha actual como default
     fechaInput.addEventListener('change', function() {
         filtrarPorFecha(this.value);
     });
     
-    // Filtrar automáticamente al cargar la página con la fecha por defecto
-    setTimeout(() => {
+    // Ejecutar filtro al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
         filtrarPorFecha(fechaInput.value);
-    }, 100);
+    });
 }
 
 /**
