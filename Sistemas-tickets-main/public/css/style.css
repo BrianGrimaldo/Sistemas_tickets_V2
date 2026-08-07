@@ -1,0 +1,52 @@
+/* Main stylesheet - Imports all modular CSS files */
+
+/* Base styles */
+@import url('_base.css');
+
+/* Layout components */
+@import url('_layout.css');
+
+/* Typography */
+@import url('_typography.css');
+
+/* UI Components */
+@import url('_components.css');
+
+/* Tables */
+@import url('_tables.css');
+
+/* Dashboard specific styles */
+@import url('_dashboard.css');
+
+/* Ticket details view */
+@import url('_ticket_details.css');
+
+/* Login page specific */
+@import url('_login.css');
+
+/* Login and Consultar pages */
+@import url('_login-consultar.css');
+
+/* Show Ticket page */
+@import url('_show-ticket.css');
+
+/* Consultar Detalle page */
+@import url('_consultar-detalle.css');
+
+/* Tickets Internos page */
+@import url('_tickets-internos.css');
+
+/* Workers page */
+@import url('_workers.css');
+
+/* Tutorial page */
+@import url('_tutorial.css');
+
+/* Forms pages */
+@import url('_forms.css');
+
+/* Utilities and animations */
+@import url('_utilities.css');
+
+/* Responsive overrides (must be last) */
+@import url('_responsive.css');

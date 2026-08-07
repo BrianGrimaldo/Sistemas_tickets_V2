@@ -1,0 +1,197 @@
+/* Show Ticket Page Inline Styles */
+.show-ticket-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.show-ticket-description {
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.show-ticket-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Evidence & File Handling */
+.show-evidence-preview {
+    width: 140px;
+    height: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.show-evidence-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.show-evidence-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: underline;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Timeline History Styles */
+.show-timeline-item {
+    display: flex;
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 1.25rem;
+}
+
+.show-timeline-icon {
+    position: absolute;
+    left: -31px;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    z-index: 2;
+    border: 2px solid;
+}
+
+.show-timeline-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.show-timeline-description {
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.show-timeline-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: monospace;
+}
+
+.show-timeline-status {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+/* Chat Message Styles */
+.show-chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow-y: auto;
+    background: #f9fafb;
+}
+
+.show-chat-message {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    padding: 0 1rem;
+}
+
+.show-message-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.show-message-text {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.show-message-time {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.show-chat-message img {
+    max-width: 100%;
+    max-height: 150px;
+    border-radius: 6px;
+    display: block;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.show-chat-file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: inherit;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+/* Message Input */
+.show-message-input {
+    width: 100%;
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.show-message-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.show-message-send-btn {
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* WhatsApp Link */
+.show-whatsapp-link {
+    background: #25d366;
+    color: #ffffff;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.5rem;
+    border: none;
+    box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+}

@@ -1,0 +1,304 @@
+/* Header & Nav */
+header {
+    background: linear-gradient(135deg, var(--header-bg-start) 0%, var(--header-bg-end) 100%);
+    border-bottom: 4px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(43, 58, 142, 0.2), 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 3rem;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-header,
+.sidebar-close-btn,
+.sidebar-divider,
+.notif-text {
+    display: none;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: transform 0.3s ease;
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: unset;
+    white-space: nowrap;
+}
+
+.logo:hover {
+    transform: scale(1.02);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+.nav-links a.active {
+    color: var(--accent);
+    background-color: var(--bg-secondary);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.user-info {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.4rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.user-info span {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.btn-logout {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #fecaca !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-logout:hover {
+    background: var(--danger) !important;
+    color: #fff !important;
+}
+
+/* Main Layout */
+main {
+    flex: 1;
+    width: 100%;
+    margin: 2rem 0;
+    padding: 0 2rem;
+}
+
+/* Footer styling */
+footer {
+    margin-top: auto;
+    padding: 1.5rem 0;
+    text-align: center;
+    border-top: 1px solid var(--border-glass);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    background: var(--bg-secondary);
+}
+
+/* ========================= */
+/* Responsive Layout         */
+/* ========================= */
+
+/* Laptops (1025px to 1400px) - Compress header so everything fits */
+@media (max-width: 1400px) and (min-width: 1025px) {
+    .nav-container {
+        padding: 1rem 1.5rem;
+        gap: 1.5rem;
+    }
+    
+    .nav-links {
+        gap: 0.5rem;
+    }
+    
+    .nav-links a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Mobile/Tablets (max 1024px) - Sidebar Menu */
+@media (max-width: 1024px) {
+    .nav-container {
+        padding: 1rem 1.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+    }
+
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 1040;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .sidebar-overlay.open {
+        display: block;
+        opacity: 1;
+    }
+
+    .sidebar-menu {
+        position: fixed;
+        top: 0;
+        left: -300px;
+        width: 280px;
+        height: 100vh;
+        background: linear-gradient(180deg, var(--header-bg-start) 0%, var(--header-bg-end) 100%);
+        box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+        z-index: 1050;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 0;
+        overflow-y: auto;
+    }
+
+    .sidebar-menu.open {
+        left: 0;
+    }
+
+    .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 1.2rem 1.5rem;
+        box-sizing: border-box;
+    }
+
+    .sidebar-close-btn {
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 8px;
+        color: #fff;
+        cursor: pointer;
+        padding: 0.35rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+    }
+
+    .sidebar-close-btn:hover {
+        background: rgba(255,255,255,0.25);
+    }
+
+    .sidebar-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(255,255,255,0.15);
+        margin-bottom: 0.5rem;
+    }
+
+    .nav-links {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin-bottom: 1.5rem;
+        padding: 0 1rem;
+        box-sizing: border-box;
+    }
+
+    .nav-links a {
+        width: 100%;
+        text-align: left;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+    }
+
+    #mobile-menu-btn {
+        display: flex !important;
+    }
+
+    main {
+        padding: 0 1rem;
+        margin: 1.5rem 0;
+    }
+}
+
+/* Responsive 2 Columns Grid */
+.grid-2-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .grid-2-cols {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Profile Dropdown Desktop Styles */
+.profile-dropdown-wrapper {
+    position: relative;
+}
+
+.dropdown-menu-content {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 250px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    z-index: 9999;
+    border: 1px solid var(--border-glass);
+    padding: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.dropdown-menu-content.show {
+    display: flex;
+    animation: slideUpFade 0.2s ease forwards;
+}
+
+.dropdown-header {
+    margin-bottom: 0.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-glass);
+}
