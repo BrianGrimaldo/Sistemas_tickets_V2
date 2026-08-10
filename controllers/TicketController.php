@@ -233,12 +233,16 @@ class TicketController {
                                 NotificationService::notifyTicketReopened($ticket);
                                 $success .= ' Se notificó la reapertura al solicitante por correo y WhatsApp.';
                             }
-                            // 7. Si se asignó un trabajador nuevo (y no está resuelto ni reabierto), notificar
-                            elseif (!empty($trabajador_id) && $trabajador_id != $oldTrabajadorId && $newEstado !== 'Resuelto' && $newEstado !== 'Reabierto') {
-                                $trabajador = $this->usuarioModel->getById($trabajador_id);
+                            // 7. Si se cambió de estado (y no está resuelto ni reabierto), notificar
+                            elseif ($newEstado !== $oldEstado && $newEstado !== 'Resuelto' && $newEstado !== 'Reabierto') {
+                                $trabajador = null;
+                                if (!empty($ticket['trabajador_id'])) {
+                                    $trabajador = $this->usuarioModel->getById($ticket['trabajador_id']);
+                                }
                                 if ($trabajador) {
                                     NotificationService::notifyTicketAssigned($ticket, $trabajador);
-                                    $success .= ' Se notificó la asignación al solicitante por correo y WhatsApp.';
+                                } else {
+                                    NotificationService::notifyTicketAssigned($ticket, null);
                                 }
                             }
 
@@ -276,6 +280,11 @@ class TicketController {
         // Cargar historial de cambios para mostrar en la vista
         $historial = $this->historialModel->getByTicketId($id);
 
+        $colaTrabajador = [];
+        if (!empty($ticket['trabajador_id'])) {
+            $colaTrabajador = $this->ticketModel->getActiveTicketsByWorker($ticket['trabajador_id']);
+        }
+
         // Load messages for the ticket and mark customer messages as read
         $chatMensajes = $this->mensajeModel->getMensajesPorTicket($id);
         $this->mensajeModel->marcarComoLeidos($id, 'solicitante');
@@ -299,6 +308,8 @@ class TicketController {
                 }
             }
         }
+        // Pasar historial de tickets visitados a la vista
+        $ticketsRecientes = $_SESSION['tickets_visitados'] ?? [];
         require_once __DIR__ . '/../views/tickets/consultar.php';
     }
 
@@ -313,6 +324,18 @@ class TicketController {
         if (!$ticket) {
             die('Ticket no encontrado.');
         }
+
+        // Guardar en historial de sesión para acceso rápido
+        $visitados = $_SESSION['tickets_visitados'] ?? [];
+        // Eliminar si ya existía para reinsertarlo al inicio
+        $visitados = array_filter($visitados, fn($v) => $v['id'] != $ticket['id']);
+        array_unshift($visitados, [
+            'id'          => $ticket['id'],
+            'consecutivo' => $ticket['consecutivo'],
+            'estado'      => $ticket['estado'],
+        ]);
+        // Mantener solo los últimos 5
+        $_SESSION['tickets_visitados'] = array_values(array_slice($visitados, 0, 5));
 
         $chatMensajes = $this->mensajeModel->getMensajesPorTicket($id);
         $this->mensajeModel->marcarComoLeidos($id, 'soporte');
@@ -379,6 +402,11 @@ class TicketController {
 
         $inserted = $this->mensajeModel->create($ticketId, $remitente, $nombreRemitente, $mensaje, $archivo_db);
         if ($inserted) {
+            // Si es soporte quien escribe, notificar al solicitante por correo
+            if ($remitente === 'soporte' && !empty($ticket['correo_solicitante'])) {
+                require_once __DIR__ . '/../services/NotificationService.php';
+                NotificationService::notifyNewChatMessage($ticket, $nombreRemitente, $mensaje);
+            }
             echo json_encode(['success' => true]);
         } else {
             echo json_encode(['success' => false, 'error' => 'Error al guardar el mensaje.']);

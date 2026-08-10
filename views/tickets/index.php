@@ -70,101 +70,82 @@ $isSysAdmin = (isset($_SESSION['user']) && in_array($_SESSION['user']['correo'],
 </div>
 
 <!-- Filter Bar -->
-<div class="card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
-    <form method="GET" action="index.php" class="filters-container">
+<div class="card" style="padding: 1.2rem; margin-bottom: 1.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+    <form method="GET" action="index.php" class="filters-container" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr 1fr auto auto; gap: 0.75rem; align-items: end;">
         <input type="hidden" name="c" value="ticket">
         <input type="hidden" name="a" value="index">
         
-        <!-- Fila Principal (Filtros Principales) -->
-        <div class="filters-row-main">
-            <div class="filter-group">
-                <label for="search" style="display: flex; align-items: center; gap: 0.35rem;">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    Buscador
-                </label>
-                <input type="text" name="search" id="search" class="form-control" placeholder="Consecutivo, correo, solicitante..." value="<?= htmlspecialchars($_GET['search'] ?? '') ?>">
-            </div>
-
-            <div class="filter-group">
-                <label for="estado">Estado</label>
-                <select name="estado" id="estado" class="form-control">
-                    <option value="">Todos los estados</option>
-                    <option value="Abierto" <?= ($_GET['estado'] ?? '') === 'Abierto' ? 'selected' : '' ?>>Abierto</option>
-                    <option value="En proceso" <?= ($_GET['estado'] ?? '') === 'En proceso' ? 'selected' : '' ?>>En proceso</option>
-                    <option value="Soporte Físico" <?= ($_GET['estado'] ?? '') === 'Soporte Físico' ? 'selected' : '' ?>>Soporte Físico</option>
-                    <option value="Reabierto" <?= ($_GET['estado'] ?? '') === 'Reabierto' ? 'selected' : '' ?>>Reabierto</option>
-                    <option value="Resuelto" <?= ($_GET['estado'] ?? '') === 'Resuelto' ? 'selected' : '' ?>>Resuelto</option>
-                </select>
-            </div>
-
-            <div class="filter-group">
-                <label for="prioridad">Prioridad</label>
-                <select name="prioridad" id="prioridad" class="form-control">
-                    <option value="">Todas las prioridades</option>
-                    <option value="Alta" <?= ($_GET['prioridad'] ?? '') === 'Alta' ? 'selected' : '' ?>>Alta</option>
-                    <option value="Media" <?= ($_GET['prioridad'] ?? '') === 'Media' ? 'selected' : '' ?>>Media</option>
-                    <option value="Baja" <?= ($_GET['prioridad'] ?? '') === 'Baja' ? 'selected' : '' ?>>Baja</option>
-                </select>
-            </div>
-
-            <div class="filter-group">
-                <label for="trabajador_id">Asignado a</label>
-                <select name="trabajador_id" id="trabajador_id" class="form-control">
-                    <option value="">Cualquier trabajador</option>
-                    <option value="none" <?= ($_GET['trabajador_id'] ?? '') === 'none' ? 'selected' : '' ?>>Sin Asignar</option>
-                    <?php foreach ($trabajadores as $trabajador): ?>
-                        <option value="<?= $trabajador['id'] ?>" <?= (isset($_GET['trabajador_id']) && $_GET['trabajador_id'] == $trabajador['id']) ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($trabajador['nombre']) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-
-            <?php if (($_SESSION['user']['empresa_acceso'] ?? 'Todas') === 'Todas'): ?>
-            <div class="filter-group">
-                <label for="empresa">Empresa</label>
-                <select name="empresa" id="empresa" class="form-control">
-                    <option value="">Todas las empresas</option>
-                    <?php 
-                    $empresasList = ['Einsur supply', 'SCG', 'Prosime', 'PSV industrial', 'Cafe valentina', 'La casita do brasil', 'INNOVA', 'CVO', 'JVA', 'Otros'];
-                    foreach ($empresasList as $emp): ?>
-                        <option value="<?= $emp ?>" <?= ($_GET['empresa'] ?? '') === $emp ? 'selected' : '' ?>><?= $emp ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            <?php endif; ?>
+        <div class="filter-group" style="margin: 0;">
+            <label for="search" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.2rem; display: block;">Buscador</label>
+            <input type="text" name="search" id="search" class="form-control" placeholder="Consecutivo, correo..." value="<?= htmlspecialchars($_GET['search'] ?? '') ?>" style="height: 36px; padding: 0.4rem 0.6rem; font-size: 0.85rem;">
         </div>
 
-        <!-- Fila Secundaria (Fechas y Acciones) -->
-        <div class="filters-row-sub">
-            <div class="date-range-group">
-                <div class="filter-group" style="margin: 0;">
-                    <label for="fecha_desde" style="display: flex; align-items: center; gap: 0.35rem;">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        Fecha Desde
-                    </label>
-                    <input type="date" name="fecha_desde" id="fecha_desde" class="form-control" value="<?= htmlspecialchars($_GET['fecha_desde'] ?? '') ?>">
-                </div>
+        <div class="filter-group" style="margin: 0;">
+            <label for="estado" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.2rem; display: block;">Estado</label>
+            <select name="estado" id="estado" class="form-control" style="height: 36px; padding: 0.4rem 0.6rem; font-size: 0.85rem;">
+                <option value="">Todos</option>
+                <option value="Abierto" <?= ($_GET['estado'] ?? '') === 'Abierto' ? 'selected' : '' ?>>Abierto</option>
+                <option value="En proceso" <?= ($_GET['estado'] ?? '') === 'En proceso' ? 'selected' : '' ?>>En proceso</option>
+                <option value="Soporte Físico" <?= ($_GET['estado'] ?? '') === 'Soporte Físico' ? 'selected' : '' ?>>Soporte Físico</option>
+                <option value="Reabierto" <?= ($_GET['estado'] ?? '') === 'Reabierto' ? 'selected' : '' ?>>Reabierto</option>
+                <option value="Resuelto" <?= ($_GET['estado'] ?? '') === 'Resuelto' ? 'selected' : '' ?>>Resuelto</option>
+            </select>
+        </div>
 
-                <div class="filter-group" style="margin: 0;">
-                    <label for="fecha_hasta" style="display: flex; align-items: center; gap: 0.35rem;">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        Fecha Hasta
-                    </label>
-                    <input type="date" name="fecha_hasta" id="fecha_hasta" class="form-control" value="<?= htmlspecialchars($_GET['fecha_hasta'] ?? '') ?>">
-                </div>
-            </div>
+        <div class="filter-group" style="margin: 0;">
+            <label for="prioridad" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.2rem; display: block;">Prioridad</label>
+            <select name="prioridad" id="prioridad" class="form-control" style="height: 36px; padding: 0.4rem 0.6rem; font-size: 0.85rem;">
+                <option value="">Todas</option>
+                <option value="Alta" <?= ($_GET['prioridad'] ?? '') === 'Alta' ? 'selected' : '' ?>>Alta</option>
+                <option value="Media" <?= ($_GET['prioridad'] ?? '') === 'Media' ? 'selected' : '' ?>>Media</option>
+                <option value="Baja" <?= ($_GET['prioridad'] ?? '') === 'Baja' ? 'selected' : '' ?>>Baja</option>
+            </select>
+        </div>
 
-            <div class="filter-actions">
-                <button type="submit" class="btn btn-primary" style="padding: 0.7rem 1.5rem;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-                    Filtrar
-                </button>
-                <a href="index.php?c=ticket&a=index" class="btn btn-secondary" style="padding: 0.7rem 1.25rem;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
-                    Limpiar
-                </a>
-            </div>
+        <div class="filter-group" style="margin: 0;">
+            <label for="trabajador_id" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.2rem; display: block;">Asignado a</label>
+            <select name="trabajador_id" id="trabajador_id" class="form-control" style="height: 36px; padding: 0.4rem 0.6rem; font-size: 0.85rem;">
+                <option value="">Cualquiera</option>
+                <option value="none" <?= ($_GET['trabajador_id'] ?? '') === 'none' ? 'selected' : '' ?>>Sin Asignar</option>
+                <?php foreach ($trabajadores as $trabajador): ?>
+                    <option value="<?= $trabajador['id'] ?>" <?= (isset($_GET['trabajador_id']) && $_GET['trabajador_id'] == $trabajador['id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars(explode(' ', trim($trabajador['nombre']))[0]) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+
+        <?php if (($_SESSION['user']['empresa_acceso'] ?? 'Todas') === 'Todas'): ?>
+        <div class="filter-group" style="margin: 0;">
+            <label for="empresa" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.2rem; display: block;">Empresa</label>
+            <select name="empresa" id="empresa" class="form-control" style="height: 36px; padding: 0.4rem 0.6rem; font-size: 0.85rem;">
+                <option value="">Todas</option>
+                <?php 
+                $empresasList = ['Einsur supply', 'SCG', 'Prosime', 'PSV industrial', 'Cafe valentina', 'La casita do brasil', 'INNOVA', 'CVO', 'JVA', 'Otros'];
+                foreach ($empresasList as $emp): ?>
+                    <option value="<?= $emp ?>" <?= ($_GET['empresa'] ?? '') === $emp ? 'selected' : '' ?>><?= $emp ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <?php endif; ?>
+
+        <div class="filter-group" style="margin: 0;">
+            <label for="fecha_desde" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.2rem; display: block;">Desde</label>
+            <input type="date" name="fecha_desde" id="fecha_desde" class="form-control" value="<?= htmlspecialchars($_GET['fecha_desde'] ?? '') ?>" style="height: 36px; padding: 0.4rem 0.6rem; font-size: 0.85rem;">
+        </div>
+
+        <div class="filter-group" style="margin: 0;">
+            <label for="fecha_hasta" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.2rem; display: block;">Hasta</label>
+            <input type="date" name="fecha_hasta" id="fecha_hasta" class="form-control" value="<?= htmlspecialchars($_GET['fecha_hasta'] ?? '') ?>" style="height: 36px; padding: 0.4rem 0.6rem; font-size: 0.85rem;">
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; height: 36px;">
+            <button type="submit" class="btn btn-primary" style="padding: 0 1rem; height: 100%; border-radius: 6px; font-size: 0.85rem;">
+                Filtrar
+            </button>
+            <a href="index.php?c=ticket&a=index" class="btn btn-secondary" style="padding: 0 1rem; height: 100%; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center;">
+                Limpiar
+            </a>
         </div>
     </form>
 </div>

@@ -51,6 +51,40 @@
             </button>
         </form>
     </div>
+
+    <?php if (!empty($ticketsRecientes)): ?>
+    <div style="margin-top: 2rem;">
+        <p style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.75rem; text-align: center;">⚡ Acceso rápido — Tickets recientes</p>
+        <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+            <?php foreach ($ticketsRecientes as $tr):
+                $badgeColor = '#6b7280';
+                if ($tr['estado'] === 'En proceso') $badgeColor = '#2563eb';
+                elseif ($tr['estado'] === 'Soporte Físico') $badgeColor = '#7c3aed';
+                elseif ($tr['estado'] === 'Resuelto') $badgeColor = '#059669';
+                elseif ($tr['estado'] === 'Reabierto') $badgeColor = '#d97706';
+                elseif ($tr['estado'] === 'Abierto') $badgeColor = '#dc2626';
+            ?>
+            <a href="index.php?c=ticket&a=consultarDetalle&id=<?= $tr['id'] ?>"
+               style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: #ffffff; border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; text-decoration: none; color: var(--text-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: box-shadow 0.2s, transform 0.15s;"
+               onmouseover="this.style.boxShadow='0 4px 12px rgba(43,58,142,0.12)'; this.style.transform='translateY(-1px)'"
+               onmouseout="this.style.boxShadow='0 1px 3px rgba(0,0,0,0.05)'; this.style.transform='translateY(0)'">
+                <div>
+                    <div style="font-weight: 700; font-size: 0.9rem; font-family: monospace; color: var(--accent); letter-spacing: 0.5px;"><?= htmlspecialchars($tr['consecutivo']) ?></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                    <span style="font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 20px; background: <?= $badgeColor ?>18; color: <?= $badgeColor ?>; border: 1px solid <?= $badgeColor ?>40;">
+                        <?= htmlspecialchars($tr['estado']) ?>
+                    </span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </div>
+            </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <?php endif; ?>
     
     <div style="text-align: center; margin-top: 2rem;">
         <a href="index.php" style="color: var(--accent); font-weight: 500; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">

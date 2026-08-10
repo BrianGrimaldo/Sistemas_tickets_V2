@@ -166,6 +166,8 @@
                         'Revisión de respaldos',
                         'Configuración personalizada',
                         'Solicitud de mejora de sistema',
+                        'Registro de huellas',
+                        'Registro de personal',
                     ];
                     
                     // Ordenamos alfabéticamente para que sea súper fácil de ubicar para el usuario

@@ -70,6 +70,8 @@ class Ticket {
         'Revisión de respaldos' => 'Baja',
         'Configuración personalizada' => 'Baja',
         'Solicitud de mejora de sistema' => 'Baja',
+        'Registro de huellas' => 'Baja',
+        'Registro de personal' => 'Baja',
     ];
 
     public function __construct() {

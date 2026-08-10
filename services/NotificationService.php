@@ -127,16 +127,20 @@ class NotificationService {
     }
     
     /**
-     * Envía notificaciones al solicitante/cliente cuando se le asigna un trabajador a su ticket.
+     * Envía notificaciones al solicitante/cliente cuando cambia el estado de su ticket.
      */
     public static function notifyTicketAssigned($ticket, $trabajador) {
         $to = $ticket['correo_solicitante'];
-        $subject = "Tu Ticket " . $ticket['consecutivo'] . " está siendo atendido";
+        $subject = "Tu Ticket " . $ticket['consecutivo'] . " ha sido actualizado";
 
         // Obtener la cola de tickets del trabajador
         require_once __DIR__ . '/../models/Ticket.php';
         $ticketModel = new Ticket();
-        $activeTickets = $ticketModel->getActiveTicketsByWorker($trabajador['id']);
+        
+        $activeTickets = [];
+        if ($trabajador) {
+            $activeTickets = $ticketModel->getActiveTicketsByWorker($trabajador['id']);
+        }
         
         $turn = 1;
         $ticketsBefore = 0;
@@ -186,20 +190,19 @@ class NotificationService {
         <body>
             <div class='container'>
                 <div class='header'>
-                    <h2>¡Tu solicitud ya está siendo atendida!</h2>
+                    <h2>¡Tu solicitud ha sido actualizada!</h2>
                 </div>
                 <div class='content'>
                     <p>Hola,</p>
-                    <p>Te informamos que tu ticket de soporte <strong>{$ticket['consecutivo']}</strong> ha sido asignado para su atención.</p>
-                    
+                    <p>Te informamos que el estado de tu ticket de soporte <strong>{$ticket['consecutivo']}</strong> ha cambiado a: <strong>" . htmlspecialchars($ticket['estado']) . "</strong>.</p>
+                    " . ($trabajador ? "
                     <div class='card-trabajador'>
                         <h4 style='margin-top: 0; color: #2b3a8e; margin-bottom: 5px;'>Soporte Técnico Asignado:</h4>
                         <p style='margin: 5px 0;'><strong>Área:</strong> Área de Sistemas (TI)</p>
                     </div>
-
+                    " : "") . "
                     {$colaHtml}
                     
-                    <p>El estado del ticket ha cambiado a: <strong>" . htmlspecialchars($ticket['estado']) . "</strong>.</p>
                     <p>Se pondrán en contacto contigo pronto al correo <strong>{$ticket['correo_solicitante']}</strong> o al número celular provisto: <strong>" . htmlspecialchars($ticket['telefono_solicitante'] ?? 'No provisto') . "</strong>.</p>
                 </div>
                 <div class='footer'>
@@ -216,7 +219,7 @@ class NotificationService {
         // 2. Notificación AUTOMÁTICA de WhatsApp al solicitante
         if (!empty($ticket['telefono_solicitante'])) {
             $waClientMsg = "🛠️ *Einsur Global - Soporte Técnico* 🛠️\n\n";
-            $waClientMsg .= "Hola! Te informamos que tu ticket *{$ticket['consecutivo']}* ya está siendo atendido por el *Área de Sistemas*.\n\n";
+            $waClientMsg .= "Hola! Te informamos que tu ticket *{$ticket['consecutivo']}* ha sido actualizado por el *Área de Sistemas*.\n\n";
             $waClientMsg .= "• *Estado:* " . htmlspecialchars($ticket['estado']) . "";
             $waClientMsg .= $colaWa . "\n\n";
             $waClientMsg .= "El equipo de soporte se pondrá en contacto pronto. ¡Gracias!";
@@ -608,5 +611,65 @@ class NotificationService {
         $message .= "Ingresa al panel administrativo para gestionarlo.";
         
         return "https://api.whatsapp.com/send?phone=" . urlencode($phone) . "&text=" . urlencode($message);
+    }
+
+    /**
+     * Notifica al solicitante que recibió un nuevo mensaje de soporte en el chat del ticket.
+     */
+    public static function notifyNewChatMessage($ticket, $nombreAgente, $mensajeTexto) {
+        $to = $ticket['correo_solicitante'];
+        $subject = "💬 Nuevo mensaje en tu ticket " . $ticket['consecutivo'];
+
+        // Construir el link directo al ticket
+        $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+        $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+        $baseUrl = str_replace('public/index.php', '', $_SERVER['SCRIPT_NAME'] ?? '/');
+        $ticketLink = $protocol . '://' . $host . $baseUrl . 'index.php?c=ticket&a=consultarDetalle&id=' . $ticket['id'];
+
+        $preview = htmlspecialchars(mb_substr($mensajeTexto, 0, 200) . (mb_strlen($mensajeTexto) > 200 ? '...' : ''));
+
+        $message = "
+        <html>
+        <head>
+            <title>Nuevo Mensaje de Soporte</title>
+            <style>
+                body { font-family: 'Segoe UI', sans-serif; color: #1e2a4a; line-height: 1.6; margin: 0; padding: 0; }
+                .container { padding: 24px; border: 1px solid #e2e6ed; border-radius: 10px; max-width: 580px; margin: 24px auto; background: #ffffff; }
+                .header { background: linear-gradient(135deg, #2b3a8e 0%, #1a2563 100%); color: #ffffff; padding: 20px; border-radius: 8px 8px 0 0; text-align: center; }
+                .header h2 { margin: 0; font-size: 1.25rem; }
+                .content { padding: 24px; }
+                .bubble { background: #f0f4ff; border-left: 4px solid #2b3a8e; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 16px 0; font-size: 0.95rem; color: #1e2a4a; }
+                .agent { font-size: 0.8rem; color: #5a6580; margin-bottom: 6px; font-weight: 600; }
+                .btn-link { display: inline-block; background: #2b3a8e; color: #ffffff !important; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; margin-top: 12px; }
+                .footer { font-size: 0.78rem; color: #8c95a8; text-align: center; margin-top: 24px; border-top: 1px solid #e2e6ed; padding-top: 12px; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h2>💬 Nuevo Mensaje de Soporte Técnico</h2>
+                </div>
+                <div class='content'>
+                    <p>Hola <strong>" . htmlspecialchars($ticket['nombre_solicitante'] ?? '') . "</strong>,</p>
+                    <p>El equipo de soporte ha respondido en tu ticket <strong>" . htmlspecialchars($ticket['consecutivo']) . "</strong>:</p>
+                    <div class='bubble'>
+                        <div class='agent'>🖥️ " . htmlspecialchars($nombreAgente) . " — Área de Sistemas</div>
+                        {$preview}
+                    </div>
+                    <p style='text-align:center; margin-top: 20px;'>
+                        <a href='" . $ticketLink . "' class='btn-link'>Ver conversación completa →</a>
+                    </p>
+                    <p style='font-size:0.85rem; color:#5a6580; margin-top: 16px;'>O copia este enlace en tu navegador:<br>
+                        <span style='color:#2b3a8e; word-break:break-all;'>" . $ticketLink . "</span>
+                    </p>
+                </div>
+                <div class='footer'>
+                    Einsur Global — Soporte Técnico &bull; No respondas a este correo directamente.
+                </div>
+            </div>
+        </body>
+        </html>";
+
+        self::sendEmail($to, $subject, $message);
     }
 }

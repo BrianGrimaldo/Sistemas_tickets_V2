@@ -359,6 +359,33 @@
             </form>
         </div>
 
+        <!-- Lista de Cola -->
+        <?php if (!empty($colaTrabajador)): ?>
+        <div class="card" style="margin-top: 1.5rem;">
+            <h2 style="font-size: 1.05rem; margin-top: 0; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; color: var(--text-primary);">Lista de Cola del Trabajador</h2>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <?php foreach ($colaTrabajador as $index => $t): ?>
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem; border-radius: 6px; <?= $t['id'] == $ticket['id'] ? 'background-color: #fffbeb; border: 1px solid #fcd34d;' : 'background-color: var(--bg-secondary); border: 1px solid var(--border);' ?>">
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary);">
+                                Turno #<?= $index + 1 ?>
+                                <?php if ($t['id'] == $ticket['id']): ?>
+                                    <span style="font-size: 0.75rem; color: #b45309; margin-left: 4px; font-weight: bold;">(Actual)</span>
+                                <?php endif; ?>
+                            </div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">
+                                <?= htmlspecialchars($t['consecutivo']) ?> - <?= htmlspecialchars($t['estado']) ?>
+                            </div>
+                        </div>
+                        <?php if ($t['id'] != $ticket['id']): ?>
+                            <a href="index.php?c=ticket&a=show&id=<?= $t['id'] ?>" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Ver</a>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php endif; ?>
+
         <!-- Chat con el Cliente -->
         <div class="card" style="padding: 0; display: flex; flex-direction: column; height: 420px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); box-shadow: var(--shadow-sm); margin-top: 1.5rem;">
             <!-- Header del Chat -->
